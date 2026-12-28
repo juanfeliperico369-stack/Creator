@@ -1,0 +1,9 @@
+Copyright (c) 2026 OneZero. Todos los derechos reservados. All rights reserved.
+
+El código, los textos, el arte, la música y el nombre de God of the Existence son de su autor. Que este repositorio
+sea público permite leerlo, no copiarlo, modificarlo, venderlo ni publicarlo sin permiso escrito.
+Se puede jugar, grabar y transmitir partidas, también con ingresos por publicidad.
+Las partidas y crónicas que genera cada persona son de esa persona.
+
+Lo de terceros conserva su licencia: Londrina Solid y Andika, SIL Open Font License 1.1 (src/letras/OFL-*.txt).
+Para compilar se usa esbuild (MIT), que no va dentro del juego.

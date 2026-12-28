@@ -52,7 +52,7 @@ nv:['El primer trazo|¿Qué se pone primero cuando no hay nada?','Tierra firme|�
 'Cinco faros|¿Un faro sabe a quién salvó?','Manos quietas|¿Amar es no tocar?','Los que vienen detrás|¿Y si ellos también inventan un dios?','Un día cualquiera|¿Hay algo más raro que un martes tranquilo?','Todas las respuestas|¿Se puede vivir con dos verdades?','Más lejos|¿Hasta dónde llega lo tuyo?','Lo que no planeaste|¿No fue eso lo mejor?','El coro|¿Oyes una voz o las oyes todas?','La silla vacía|¿Te extrañan?','La última pregunta|¿Qué hace un dios cuando ya no lo necesitan?'],
 finP:'Nona te mira. No hay respuesta mala.',fin1:'Quedarme',fin2:'Soltarlos',fin3:'Nacer entre ellos',
 fin1T:'Te quedas. No como dueño: como el que deja la luz prendida del corredor. Nona se ríe. «Eso hacía yo con el faro.» A veces, en un mundo pequeño, alguien mira arriba sin pedir nada, y saluda.',
-fin2T:'Abres la mano. Los mundos siguen girando igual, y eso duele y alegra. Nona te agarra el brazo. «Bien. Ahora sí eres abuelo.» El Borrón llega a la orilla, encuentra a tanta gente contando historias, y no sabe por dónde empezar.',
+fin2T:'Abres la mano. Los mundos siguen girando igual, y eso duele y alegra. Nona te agarra el brazo. «Bien. Ahora sí eres de la familia.» El Borrón llega a la orilla, encuentra a tanta gente contando historias, y no sabe por dónde empezar.',
 fin3T:'Escoges un pueblo cualquiera, una noche de lluvia. Lloras al nacer, como todos. Una vieja que nadie conoce te recibe y te pone un nombre. «Llegas tarde», dice. Creces sin recordar nada. A veces, mirando el cielo, sientes que dejaste algo encendido.',
 finSigue:'La página sigue abierta. Desde ahora las preguntas no se acaban.',
 // colección

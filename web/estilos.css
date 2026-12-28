@@ -29,7 +29,7 @@ h1,h2,h3{font-family:var(--tit);font-weight:900;line-height:1.02;letter-spacing:
 .placa span{font-size:.8rem;color:var(--ten);white-space:nowrap}
 .al{flex:1;max-width:230px;margin-left:auto;background:var(--fondo);border:3px solid var(--lin);height:46px;padding:5px 10px;position:relative;overflow:hidden}
 .al i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--acc);transform-origin:left;opacity:.95}
-.al span{position:absolute;inset:0;display:flex;align-items:center;gap:6px;padding:0 10px;font:900 1.05rem/1 var(--tit);color:var(--txt);text-shadow:0 0 0 var(--ink),-1.5px 0 var(--ink),1.5px 0 var(--ink),0 1.5px var(--ink),0 -1.5px var(--ink)}
+.al span{position:absolute;inset:0;display:flex;align-items:center;gap:6px;padding:0 10px;font:900 1.05rem/1 var(--tit);color:var(--txt);text-shadow:0 0 3px var(--ink),0 0 3px var(--ink),0 0 2px var(--ink),0 0 2px var(--ink),0 1px 1px var(--ink)}
 [data-u=papel] .al span{text-shadow:-1.5px 0 #fff,1.5px 0 #fff,0 1.5px #fff,0 -1.5px #fff}
 .cua{width:46px;height:46px;display:grid;place-items:center;background:var(--fondo);border:3px solid var(--lin);flex:none}
 .cua[aria-pressed=true],.cua.si{background:var(--acc);color:var(--acct)}
@@ -107,7 +107,7 @@ label.fila{cursor:pointer}
 .portada h1{font-size:clamp(3.4rem,15.500vw,8.500rem);line-height:.82;color:#fff;-webkit-text-stroke:0;filter:drop-shadow(0 0 0 #000);text-shadow:4px 4px 0 #17132a,-2px -2px 0 #17132a,2px -2px 0 #17132a,-2px 2px 0 #17132a;pointer-events:none}
 .portada h1 small{display:block;font-size:.4em;color:#ffd44d;margin-left:.12em}
 .portada h1 i{font-style:normal;color:#ffd44d}
-.portada p{color:#fff;font-size:1.1rem;margin-top:12px;max-width:24em;text-shadow:0 0 6px #17132a,0 0 2px #17132a}
+.portada p{color:#fff;font-size:1.1rem;margin-top:12px;max-width:24em;width:fit-content;background:#17132ae6;padding:5px 10px;margin-left:-2px}
 .menu{display:grid;gap:9px;max-width:430px;width:100%}
 .menu .bot{justify-content:flex-start;text-align:left;min-height:58px;font-size:1.45rem;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
 .menu .bot small{display:block;font:400 .9rem/1.2 var(--cue);opacity:.85}

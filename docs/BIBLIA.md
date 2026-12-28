@@ -1,0 +1,62 @@
+# Biblia de God of the Existence
+
+## La idea
+Eres un dios recién nacido. Todo lo que haces se vuelve la religión de alguien. El juego no te dice si fuiste bueno: te muestra lo que escribieron. La historia está en `HISTORIA.md`.
+
+## Un minuto de juego
+Escoges un poder → tocas el mundo → gastas Aliento → el mundo responde → un pueblo lo interpreta → te pide algo o escribe un mandamiento → decides si contestas.
+
+## Las piezas
+
+| Pieza | Regla |
+|---|---|
+| **Tiempo** | 10 latidos son 1 año. Se puede pausar y actuar en pausa |
+| **Mapa** | 256 × 128 casillas por mundo, unidas de este a oeste. Hasta 9 mundos |
+| **Tipos de mundo** | 11: blanco, templado, océano, selva, desierto, violeta, cristal, volcán, roca, hielo, tóxico |
+| **Leyes** | Evolución, Fe, Guerra, Magia, Ciencia, Desastres, Hambre, Vejez y Borrón. Cada mundo tiene las suyas |
+| **Vida** | 15 especies de partida. Nueve genes: tamaño, velocidad, dieta, temperatura, agua, cría, mente, tono y defensa. Mutan y se separan en especies nuevas |
+| **Mente** | Una especie con mente alta puede despertar y fundar aldeas; no solo la humana |
+| **Pueblos** | Hasta 90 por mundo. Crecen, enferman, se rebelan y se arruinan |
+| **Reinos** | Nacen por fundación o rebelión. Guerra, paz, alianza y unión |
+| **Épocas** | Fuego, Siembra, Bronce, Hierro, Imprenta, Vapor, Átomo, Red y Estrellas. Con magia: Runas, Torres, Éter, Espejos y Portales |
+| **Clima propio** | Desde Vapor, la industria calienta el mundo. Se puede bajar con bosque |
+| **Fe** | Temor, gratitud y duda. De ahí salen los mandamientos |
+| **Plegarias** | Lluvia, comida, salud, paz o señal. Se atienden usando el poder cerca |
+| **Colonias** | Un reino en la última época puede llegar a otro mundo tuyo |
+| **Borrón** | Olvido. Solo la Luz lo limpia |
+| **Crónica** | Todo lo importante queda escrito y se exporta como libro |
+
+## Poderes (31)
+- **Tierra:** subir, bajar, montaña, subir el mar, bajar el mar, terremoto, volcán.
+- **Clima:** lluvia, sol, calor, frío, rayo.
+- **Vida:** bosque, siembra, fertilidad, curar, chispa, peste, extinguir.
+- **Gente:** señal, maná, inspirar, profeta, valor, paz, discordia, luz.
+- **Fin:** fuego, diluvio, meteoro, borrón, grieta.
+
+Costos y radios: `src/poderes.js`. En Mundo libre el Aliento es infinito. Un poder que no afecta a nadie no se cobra.
+
+## Avance
+Cien niveles en diez temporadas; cada uno entrega algo. Hay 30 hitos. Después del 100 las metas se generan. Los destellos compran cosméticos o adelantan premios. En web y en la versión de pago todo viene abierto.
+
+## El código
+
+| Archivo | Hace |
+|---|---|
+| `src/azar.js` | Azar con semilla, nombres inventados |
+| `src/mundo.js` | Capas del mapa, clima, biomas, ríos |
+| `src/vida.js` | Animales, genes y especies |
+| `src/pueblos.js` | Aldeas, reinos, épocas, diplomacia y fe |
+| `src/poderes.js` | Los 31 poderes |
+| `src/historia.js` | Niveles, hitos y catálogo de premios |
+| `src/cosmos.js` | El universo, las metas, guardar y abrir |
+| `src/dibujos.js` · `iconos.js` | Dibujos hechos por código |
+| `src/pintor.js` | WebGL, cámara y estilos |
+| `src/sonido.js` | Música y efectos generados |
+| `src/textos.js` · `src/idiomas/` | Los nueve idiomas |
+| `src/app.js` | Pantallas, entrada y ciclo |
+
+**Rendimiento:** la simulación usa como máximo unos 9 ms por cuadro. Si el equipo no alcanza, el tiempo del mundo va más lento, no el dibujo. Hay topes de aldeas y animales. Tres calidades de dibujo.
+
+**Guardado:** IndexedDB `gote`, almacén `p`, clave `partida`, comprimido. No cambies esos nombres. Si agregas un campo, dale un valor al abrir partidas viejas.
+
+**Canales:** `web` y `suelto` (todo abierto, sin anuncios), `gratis` (Android), `premium` (todo abierto, sin anuncios).

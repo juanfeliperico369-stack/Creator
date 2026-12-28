@@ -1,0 +1,38 @@
+plugins { id 'com.android.application' }
+def pkg = new groovy.json.JsonSlurper().parse(file('../../package.json'))
+def partes = pkg.version.tokenize('.')*.toInteger()
+def llave = System.getenv('GE_LLAVE')
+android {
+    // Los nueve idiomas van dentro del juego
+    bundle { language { enableSplit = false } }
+    namespace 'com.onezero.existence'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.onezero.existence'
+        minSdk 24
+        targetSdk 36
+        versionName pkg.version
+        versionCode partes[0] * 10000 + partes[1] * 100 + partes[2]
+        resValue 'string', 'app', pkg.nombre
+    }
+    signingConfigs {
+        // La llave nunca va en el repositorio: llega por variables de entorno (docs/LLAVES.md)
+        if (llave) oficial {
+            storeFile file(llave)
+            storePassword System.getenv('GE_CLAVE')
+            keyAlias System.getenv('GE_ALIAS') ?: 'existence'
+            keyPassword System.getenv('GE_CLAVE')
+        }
+    }
+    buildTypes {
+        debug { applicationIdSuffix '.prueba'; versionNameSuffix '-prueba' }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'reglas.pro'
+            if (llave) signingConfig signingConfigs.oficial
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false; checkOnly 'NewApi', 'InlinedApi', 'MissingPermission'; abortOnError true }
+}
