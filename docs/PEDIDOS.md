@@ -17,9 +17,9 @@ Estados: **Completado** · **En proceso** · **No completado** (con motivo) · *
 | Un anuncio por nivel superado | En proceso | El espacio existe en Android y muestra las apps hermanas. Anuncios reales: **Del autor** (cuenta de AdMob) |
 | Desbloquear todo por US$5 y cosméticos de pago | No completado | Falta la cuenta de Play Console para crear los productos y conectar los cobros |
 | Donación | En proceso | El botón aparece al poner el enlace en `config.json`: **Del autor** |
-| Web gratis con todo desbloqueado | Completado | Falta publicarla: sale al unir a `main` |
+| Web gratis con todo desbloqueado | Completado | Publicada: https://juanfeliperico369-stack.github.io/Creator/ |
 | Descarga para Windows, Mac y Linux | En proceso | Un HTML que abre en cualquier navegador. No hay ejecutable nativo; hace falta para Steam (fase 7) |
-| APK y AAB firmados | Completado | Compilados y con firma verificada. **Sin probar en un celular real** |
+| APK y AAB firmados | Completado | Compilados y con firma verificada. **Sin probar en un celular real.** Falta que el autor suba el APK a Releases |
 | iOS | No completado | Exige un Mac y cuenta de Apple. Hoy: agregar a inicio desde Safari |
 | Versión de pago sin anuncios | En proceso | El canal `premium` existe en el código; falta el empaque de cada tienda |
 | Sin internet y datos del jugador en su equipo | Completado | Android ni siquiera pide internet |

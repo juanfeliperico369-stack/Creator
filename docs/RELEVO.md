@@ -13,7 +13,7 @@
 > **Trabaja así:** haz el siguiente punto de «Lo que sigue», comprueba con `npm run construir && npm run prueba`, juega lo que tocaste, actualiza `PEDIDOS.md`, `BITACORA.md` y este relevo, y entrega. Investiga antes de diseñar. Di con honestidad lo que no probaste. Si algo depende del autor, déjalo en `PREGUNTAS.md` y sigue con lo demás.
 
 ## Dónde quedó
-El juego está completo de principio a fin, en nueve idiomas, con página, APK y AAB firmados, y todos los documentos. Está en la rama `claude/eager-johnson-7e9yev`; no se ha unido a `main`, así que la página pública aún no lo muestra.
+El juego está completo de principio a fin, en nueve idiomas, con página, APK y AAB firmados, y todos los documentos. Está en `main` y la página es pública. El botón de Android lleva a Releases, que sigue vacío: lo debe subir el autor.
 
 **Comprobado:** 25 pruebas (niveles, poderes, mil años en los 11 tipos de mundo, guardar y abrir, idiomas); un recorrido en navegador sin errores; la firma del APK.
 
@@ -21,7 +21,7 @@ El juego está completo de principio a fin, en nueve idiomas, con página, APK y
 
 ## Lo que sigue
 1. Instalar el APK en dos celulares, uno modesto. Mirar calor, fluidez, botón atrás, guardar y abrir copia.
-2. Unir a `main` (con permiso del autor) y revisar la página.
+2. Subir el APK a Releases (el autor; desde la nube no se permite).
 3. Jugar los cien niveles y ajustar los lentos.
 4. Ejecutable de escritorio y Steam (`PUBLICAR.md`).
 5. Anuncios y compras, cuando existan las cuentas.

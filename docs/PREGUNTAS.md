@@ -8,7 +8,6 @@ Mientras contestas, el juego funciona con la decisión de la segunda columna.
 | Si la web trae todo gratis, ¿qué lleva de más la versión de pago? | Igual contenido; se propone comodidad y logros |
 | ¿Enlace para donar? | Botón escondido |
 | ¿Cuenta de Play personal o de empresa? La personal nueva pide 12 probadores | Nada creado |
-| ¿Unimos a `main` para publicar la página? | Todo está en la rama |
 | ¿Queda público el código? | Público, con todos los derechos reservados |
 | ¿Se puede hablar de muerte y guerra así, para todo público? | Sí, sin sangre |
 | ¿Quién revisa inglés, chino, ruso, japonés e hindi? | Traducción sin revisión nativa |
