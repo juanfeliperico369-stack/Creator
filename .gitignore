@@ -1,0 +1,14 @@
+node_modules/
+dist/
+entrega/
+llave-privada/
+*.apk
+*.aab
+*.jks
+*.p12
+*.keystore
+local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/

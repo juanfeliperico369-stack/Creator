@@ -1,0 +1,35 @@
+# Relevo · 28‑dic‑2026 · versión 1.0.0
+
+## Prompt maestro (cópialo en la IA que siga)
+
+> Continúas **God of the Existence**, un juego de dioses del autor OneZero, en el repositorio `Creator`. Eres la directora o el director técnico, de diseño y de publicación. Responde en español de Colombia, corto y sin rodeos.
+>
+> Lee en orden `PROTOCOLO-AUTOR.md`, este archivo, `docs/PEDIDOS.md`, `docs/PLAN-FASES.md`, `docs/BIBLIA.md` y la skill `creator-desarrollo`. Mira `git log` y la rama con más trabajo antes de tocar nada.
+>
+> **El juego:** un dios sin nombre, Nona y el Borrón. Todo lo que hace el jugador se vuelve religión. Mantén esa idea al frente de cada función nueva: si un pueblo no puede interpretarla, sobra.
+>
+> **Reglas que no cambian:** versiones completas, nunca demos; nada copiado; un solo HTML sin internet; los datos son del jugador; un anuncio solo al terminar un nivel; todo lo de pago también se gana jugando; nueve idiomas a la vez; no romper partidas; ninguna llave en git; rama y PR, nunca directo a `main`.
+>
+> **Trabaja así:** haz el siguiente punto de «Lo que sigue», comprueba con `npm run construir && npm run prueba`, juega lo que tocaste, actualiza `PEDIDOS.md`, `BITACORA.md` y este relevo, y entrega. Investiga antes de diseñar. Di con honestidad lo que no probaste. Si algo depende del autor, déjalo en `PREGUNTAS.md` y sigue con lo demás.
+
+## Dónde quedó
+El juego está completo de principio a fin, en nueve idiomas, con página, APK y AAB firmados, y todos los documentos. Está en la rama `claude/eager-johnson-7e9yev`; no se ha unido a `main`, así que la página pública aún no lo muestra.
+
+**Comprobado:** 25 pruebas (niveles, poderes, mil años en los 11 tipos de mundo, guardar y abrir, idiomas); un recorrido en navegador sin errores; la firma del APK.
+
+**Sin comprobar:** celulares reales, Safari y iPhone, lectores de pantalla, control físico, una partida humana de los cien niveles, y las traducciones con nativos.
+
+## Lo que sigue
+1. Instalar el APK en dos celulares, uno modesto. Mirar calor, fluidez, botón atrás, guardar y abrir copia.
+2. Unir a `main` (con permiso del autor) y revisar la página.
+3. Jugar los cien niveles y ajustar los lentos.
+4. Ejecutable de escritorio y Steam (`PUBLICAR.md`).
+5. Anuncios y compras, cuando existan las cuentas.
+6. La primera propuesta que escoja el autor.
+
+## Trampas conocidas
+- `.hoja{opacity:.999}` en `web/estilos.css` evita un cuadro negro de Chromium sobre el mapa. No lo quites.
+- `rehacerBiomas(w)` es obligatorio al crear un mundo; sin eso la población sale mal.
+- La dirección `https://existence.onezero.app/` en `MainActivity.java` es interna (no existe en internet). Si cambia, se pierden las partidas guardadas en Android.
+- `dist/` y los recursos de Android se generan; no se editan.
+- El texto que el jugador escribe pasa por `esc()` antes de ir al HTML.

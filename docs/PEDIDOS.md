@@ -1,0 +1,34 @@
+# Pedidos y estado
+
+Estados: **Completado** · **En proceso** · **No completado** (con motivo) · **Del autor** (solo él puede hacerlo). Corte: 28‑dic‑2026, versión 1.0.0.
+
+| Pedido | Estado | Dónde o por qué |
+|---|---|---|
+| Juego de dioses sin límite de época | Completado | Nueve épocas, de Fuego a Estrellas; la simulación sigue después |
+| Varios planetas, cada uno con sus reglas | Completado | Hasta 9 mundos, 11 tipos, 9 leyes por mundo |
+| Magia y ciencia opcionales | Completado | Leyes de Magia y Ciencia; una época mágica paralela |
+| Vista cósmica con planetas cercanos que se expanden | Completado | Una sola cámara, del cosmos a la calle |
+| 2D, texto, píxel, vectorial y 3D | Completado | Siete estilos sobre la misma esfera 3D |
+| Estética de novela gráfica | Completado | `docs/ARTE.md` |
+| Sandbox, simulación, gestión, construcción, exploración | En proceso | Las cinco están; la gestión y la construcción son indirectas (los pueblos construyen). Ver `PROPUESTAS.md` |
+| Historia completa y mundo libre | Completado | Cien niveles, tres finales, modo libre |
+| Contenido procedural para siempre | Completado | Especies, nombres, crónicas y metas sin fin tras el nivel 100 |
+| Cosméticos obtenibles jugando | Completado | Con destellos |
+| Un anuncio por nivel superado | En proceso | El espacio existe en Android y muestra las apps hermanas. Anuncios reales: **Del autor** (cuenta de AdMob) |
+| Desbloquear todo por US$5 y cosméticos de pago | No completado | Falta la cuenta de Play Console para crear los productos y conectar los cobros |
+| Donación | En proceso | El botón aparece al poner el enlace en `config.json`: **Del autor** |
+| Web gratis con todo desbloqueado | Completado | Falta publicarla: sale al unir a `main` |
+| Descarga para Windows, Mac y Linux | En proceso | Un HTML que abre en cualquier navegador. No hay ejecutable nativo; hace falta para Steam (fase 7) |
+| APK y AAB firmados | Completado | Compilados y con firma verificada. **Sin probar en un celular real** |
+| iOS | No completado | Exige un Mac y cuenta de Apple. Hoy: agregar a inicio desde Safari |
+| Versión de pago sin anuncios | En proceso | El canal `premium` existe en el código; falta el empaque de cada tienda |
+| Sin internet y datos del jugador en su equipo | Completado | Android ni siquiera pide internet |
+| Nueve idiomas | En proceso | Completos. Falta la revisión de hablantes nativos |
+| Accesibilidad | En proceso | Texto grande, contraste, menos movimiento, zurdos, teclado, control, lectura en voz alta. Falta probar con lectores de pantalla y con personas |
+| Guiños a otros proyectos del autor | Completado | Cinco, dentro de la crónica |
+| Página oficial | Completado | Español e inglés |
+| Documentos pedidos | Completado | Lista en `README.md` |
+| Todo el proyecto en un HTML | Completado | `npm run todo` |
+| Skill compartida con otras IA | Completado | `docs/SKILLS.md` |
+| Skill copiada a los otros repositorios | No completado | No se tocaron para no mezclar trabajo ajeno a este pedido; se copia con un comando |
+| Mudar a un repositorio privado | Del autor | Pasos en `docs/LLAVES.md` |

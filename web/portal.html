@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>God of the Existence · juego de dioses gratis y sin internet</title>
+<meta name="description" content="Dibuja un planeta, siembra vida y mira cómo se inventan una religión con lo que haces. Gratis, sin internet y sin cuentas.">
+<meta name="theme-color" content="#131028">
+<meta property="og:title" content="God of the Existence"><meta property="og:description" content="Dibuja un mundo. Míralo inventarte a ti."><meta property="og:type" content="website"><meta property="og:image" content="https://juanfeliperico369-stack.github.io/Creator/portada.jpg">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<style>
+/*LETRAS*/
+:root{--ink:#17132a;--sol:#ffd44d;--noche:#131028;--papel:#f3effe}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--noche);color:#fff;font:400 1.1rem/1.55 Andika,system-ui,sans-serif}
+h1,h2,.b{font-family:Londrina,Andika,sans-serif;font-weight:900;line-height:.95}
+a{color:inherit}
+:focus-visible{outline:4px solid #59d6d0;outline-offset:3px}
+.port{min-height:min(92svh,900px);background:linear-gradient(90deg,#131028e0 0,#13102800 62%),url(cosmos.jpg) center/cover;padding:22px clamp(18px,6vw,90px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;border-bottom:6px solid var(--ink)}
+.idi{align-self:flex-end;background:var(--ink);color:#fff;border:3px solid #6d62a8;padding:9px 16px;min-height:44px;font:700 1rem Andika,sans-serif;cursor:pointer}
+h1{font-size:clamp(4rem,14vw,10.5rem);text-shadow:5px 5px 0 var(--ink)}
+h1 small{display:block;font-size:.42em;color:var(--sol)}
+.port p{font-size:1.35rem;max-width:22em;margin:14px 0 24px;width:fit-content;background:#17132ae6;padding:6px 12px;margin-left:-4px}
+.fila{display:flex;flex-wrap:wrap;gap:12px}
+.b{display:inline-flex;align-items:center;min-height:56px;padding:12px 26px 12px 20px;font-size:1.55rem;text-decoration:none;color:#fff;background:#2b2350;border:4px solid var(--ink);clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.b.p{background:var(--sol);color:var(--ink)}
+.b:hover{background:#59d6d0;color:var(--ink)}
+main{background:var(--papel);color:var(--ink)}
+section{padding:clamp(44px,8vw,96px) clamp(18px,6vw,90px);max-width:1360px;margin:auto}
+h2{font-size:clamp(2.6rem,6vw,4.8rem);max-width:13em;margin-bottom:.35em}
+section p{max-width:38em}
+.vin{display:grid;grid-template-columns:7fr 5fr;gap:14px;margin-top:30px}
+.vin figure{border:5px solid var(--ink);background:var(--ink);overflow:hidden;position:relative;min-height:260px}
+.vin img{width:100%;height:100%;object-fit:cover;display:block}
+.vin figcaption{position:absolute;left:0;bottom:0;background:#fff;border:solid var(--ink);border-width:4px 4px 0 0;padding:8px 14px;font-weight:700;max-width:92%}
+.vin .an{grid-column:1/-1;aspect-ratio:3/2;min-height:0}.vin .an img{height:auto}
+.ley{border-top:5px solid var(--ink)}
+.ley div{display:grid;grid-template-columns:minmax(130px,1fr) 3fr;gap:8px 30px;padding:18px 0;border-bottom:3px solid var(--ink)}
+.ley b{font:900 1.7rem/1 Londrina,sans-serif}
+.osc{background:var(--noche);color:#fff}
+.osc .ley,.osc .ley div{border-color:#4c4283}
+.osc .b{margin-top:6px}
+footer{background:var(--ink);padding:34px clamp(18px,6vw,90px);display:flex;flex-wrap:wrap;gap:8px 28px;font-size:1rem;align-items:center}
+footer a{padding:10px 0}
+@media(max-width:760px){.vin{grid-template-columns:1fr}.ley div{grid-template-columns:1fr}.port{background:linear-gradient(0deg,#131028 12%,#13102844 60%),url(cosmos.jpg) 58% center/cover}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+[lang=es] .en,[lang=en] .es{display:none!important}
+</style>
+</head>
+<body>
+<header class="port">
+  <button class="idi" id="i"><span class="es" lang="en">English</span><span class="en">Español</span></button>
+  <div>
+    <h1><small>God of the</small>Existence</h1>
+    <p class="es">Dibuja un mundo. Míralo inventarte a ti.</p><p class="en">Draw a world. Watch it invent you.</p>
+    <div class="fila"><a class="b p" href="jugar/"><span class="es">Jugar ahora</span><span class="en">Play now</span></a><a class="b" href="#bajar"><span class="es">Descargar</span><span class="en">Download</span></a></div>
+  </div>
+</header>
+<main>
+<section>
+  <h2><span class="es">Todo lo que haces se vuelve su religión</span><span class="en">Everything you do becomes their religion</span></h2>
+  <p class="es">Lanza un rayo y alguien escribirá «no mires al cielo sin bajar la voz». Manda lluvia y aprenderán a compartir el agua. Quédate callado cien años y dudarán de ti. Nadie te da esas frases: salen de lo que pasó en tu mundo.</p>
+  <p class="en">Throw lightning and someone will write “do not look at the sky without lowering your voice”. Send rain and they will learn to share water. Stay silent for a hundred years and they will doubt you. It all comes from what happened in your world.</p>
+  <div class="vin">
+    <figure><img src="ciudad.jpg" alt="" loading="lazy" width="1200" height="675"><figcaption><span class="es">Acércate hasta una calle</span><span class="en">Zoom in to a single street</span></figcaption></figure>
+    <figure><img style="object-position:88% 50%" src="portada.jpg" alt="" loading="lazy" width="1200" height="675"><figcaption><span class="es">Aléjate hasta el cosmos</span><span class="en">Zoom out to the cosmos</span></figcaption></figure>
+    <figure class="an"><img src="estilos.jpg" alt="" loading="lazy" width="1200" height="800"><figcaption><span class="es">El mismo mundo en seis de sus siete estilos</span><span class="en">One world in six of its seven styles</span></figcaption></figure>
+  </div>
+</section>
+<section>
+  <h2><span class="es">Qué puedes hacer</span><span class="en">What you can do</span></h2>
+  <div class="ley">
+    <div><b class="es">Moldear</b><b class="en">Shape</b><p class="es">Treinta y un poderes: tierra, clima, vida, gente y finales. Hasta nueve planetas, de once tipos.</p><p class="en">Thirty-one powers: land, weather, life, people and endings. Up to nine planets of eleven types.</p></div>
+    <div><b class="es">Mirar</b><b class="en">Watch</b><p class="es">Especies que cambian y pueblos que van del fuego a las estrellas, con guerras, alianzas, profetas y herejes.</p><p class="en">Species that change and peoples who go from fire to the stars, with wars, alliances, prophets and heretics.</p></div>
+    <div><b class="es">Legislar</b><b class="en">Rule</b><p class="es">Magia, ciencia, guerra, vejez. Cada mundo tiene sus propias leyes y tú decides cuáles.</p><p class="en">Magic, science, war, old age. Each world has its own laws, and you set them.</p></div>
+    <div><b class="es">Responder</b><b class="en">Answer</b><p class="es">Una historia de cien niveles con Nona, la última persona del universo anterior. Después, el juego sigue sin fin.</p><p class="en">A hundred-level story with Nona, the last person of the previous universe. After that, it never ends.</p></div>
+    <div><b class="es">Guardar</b><b class="en">Keep</b><p class="es">La crónica de tu mundo se guarda como un libro que puedes leer y compartir.</p><p class="en">Your world’s chronicle can be saved as a book to read and share.</p></div>
+  </div>
+</section>
+</main>
+<div class="osc"><section id="bajar">
+  <h2><span class="es">Llévatelo</span><span class="en">Take it with you</span></h2>
+  <p class="es">Gratis aquí, con todo desbloqueado y sin anuncios. Después de abrirlo una vez, funciona sin internet. Está en español, inglés, francés, portugués, italiano, ruso, japonés, chino e hindi.</p>
+  <p class="en">Free here, with everything unlocked and no ads. After opening it once, it works offline. Available in English, Spanish, French, Portuguese, Italian, Russian, Japanese, Chinese and Hindi.</p>
+  <div class="ley" style="margin-top:28px">
+    <div><b>Windows, Mac, Linux</b><div style="display:block;border:0;padding:0"><p class="es">Un solo archivo. Ábrelo con Chrome, Edge, Firefox o Safari.</p><p class="en">A single file. Open it with Chrome, Edge, Firefox or Safari.</p><a class="b p" href="God-of-the-Existence.html" download><span class="es">Bajar archivo</span><span class="en">Get the file</span></a></div></div>
+    <div><b>Android</b><div style="display:block;border:0;padding:0"><p class="es">Instalador APK, para Android 7 o más nuevo. No pide permiso de internet.</p><p class="en">APK installer for Android 7 or newer. It does not ask for internet access.</p><a class="b" href="__APK__"><span class="es">Ver versiones</span><span class="en">See releases</span></a></div></div>
+    <div><b>iPhone, iPad</b><p class="es">Abre el juego en Safari, toca Compartir y elige «Agregar a inicio».</p><p class="en">Open the game in Safari, tap Share and choose “Add to Home Screen”.</p></div>
+  </div>
+</section></div>
+<footer><span>© 2026 OneZero · <span class="es">versión</span><span class="en">version</span> __VER__</span><a href="privacidad.html"><span class="es">Privacidad</span><span class="en">Privacy</span></a><a href="https://github.com/juanfeliperico369-stack/Creator/issues"><span class="es">Contar un error o una idea</span><span class="en">Report a bug or an idea</span></a></footer>
+<script>
+const h=document.documentElement;let l='';try{l=localStorage.getItem('gote.web')||''}catch{}
+const pon=x=>{h.lang=x;try{localStorage.setItem('gote.web',x)}catch{}};pon(l||((navigator.language||'es').startsWith('es')?'es':'en'));
+document.getElementById('i').onclick=()=>pon(h.lang==='es'?'en':'es');
+</script>
+</body></html>
