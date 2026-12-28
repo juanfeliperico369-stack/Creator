@@ -52,12 +52,14 @@ export function vivir(w){
     if(!L.hambre&&c.e<25)c.e=25;
     if(c.e<=0||(L.muerte&&c.a>32+g[0]*50+(s.mag?120:0))){c.x0=1;if(az()<.05&&!w.ob[i]&&!agua(w,i))w.ob[i]=O.HUESOS;continue}
     // criar
-    if(c.e>88+g[0]*32&&c.a>4+g[0]*8&&az()<(.16+g[5]*.5)*(1-lleno)*(cerca(c.x,c.y).length>26?.2:1)){
+    if(c.e>88+g[0]*32&&c.a>4+g[0]*8&&az()<(.16+g[5]*.5)*(1-lleno)*(s.pob>n*.3?.45:s.pob<n*.06?1.7:1)*(cerca(c.x,c.y).length>26?.2:1)){
       c.e*=.52;const z=.028*L.evo,h=g.map((v,t)=>lim(v+(az()-.5)*z*(t===7?2.4:1)+(t===6?.0065*L.evo:0),0,1));
       let e=s;
-      if(L.evo&&lejosG(h,s.g)>.21&&s.pob>9&&w.esp.length<150&&w.esp.reduce((a,b)=>a+(b.pob>0),0)<34){
+      // de vez en cuando un hijo sale muy distinto: así se abre una rama
+      const salto=az()<.0015*L.evo/(1+w.esp.length/60);if(salto){const t=[0,1,2,3,4,5,8][ent(7)],m=(az()<.5?-1:1)*(.24+az()*.14);h[t]=lim(h[t]+(h[t]+m<0||h[t]+m>1?-m:m),0,1);h[7]=(h[7]+.2+az()*.6)%1}
+      if(L.evo&&(salto||lejosG(h,s.g)>.21)&&s.pob>9&&w.esp.length<1500&&w.esp.reduce((a,b)=>a+(b.pob>0),0)<34){
         e={id:w.esp.length,k:'',n:palabra(w.len||(w.len=lengua(w.sem)),2),f:mudar(s.f,h),g:[...h],nace:w.anio,pob:0,pico:0,fin:0,pad:s.id+1,des:0,mag:s.mag};w.esp.push(e);
-        for(const o of cerca(c.x,c.y))if(o.s===s.id&&!o.x0&&lejosG(o.g,h)<.17){o.s=e.id;s.pob--;e.pob++}
+        for(const o of cerca(c.x,c.y))if(o.s===s.id&&!o.x0&&(salto?e.pob<7&&puede(h,agua(w,ix(o.x,o.y))):lejosG(o.g,h)<.17)){if(salto)o.g=h.map(v=>lim(v+(az()-.5)*.03,0,1));o.s=e.id;s.pob--;e.pob++}
         cuento(w,'especie',{e:'#'+e.id,p:'#'+s.id},2,i);w.m.nuevas=(w.m.nuevas||0)+1}
       const y=criatura(w,e,c.x,c.y,h);y.a=0;y.e=c.e*.8;y.px=c.x;y.py=c.y;
     }

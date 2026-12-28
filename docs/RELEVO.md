@@ -1,4 +1,4 @@
-# Relevo · 28‑dic‑2026 · versión 1.0.0
+# Relevo · 28‑dic‑2026 · versión 1.1.0
 
 ## Prompt maestro (cópialo en la IA que siga)
 
@@ -15,14 +15,14 @@
 ## Dónde quedó
 El juego está completo de principio a fin, en nueve idiomas, con página, APK y AAB firmados, y todos los documentos. Está en `main` y la página es pública. El botón de Android lleva a Releases, que sigue vacío: lo debe subir el autor.
 
-**Comprobado:** 25 pruebas (niveles, poderes, mil años en los 11 tipos de mundo, guardar y abrir, idiomas); un recorrido en navegador sin errores; la firma del APK.
+**Comprobado:** 28 pruebas (niveles, poderes, mil años en los 11 tipos de mundo, guardar y abrir, idiomas); un recorrido en navegador sin errores; la firma del APK.
 
 **Sin comprobar:** celulares reales, Safari y iPhone, lectores de pantalla, control físico, una partida humana de los cien niveles, y las traducciones con nativos.
 
 ## Lo que sigue
 1. Instalar el APK en dos celulares, uno modesto. Mirar calor, fluidez, botón atrás, guardar y abrir copia.
 2. Subir el APK a Releases (el autor; desde la nube no se permite).
-3. Jugar los cien niveles y ajustar los lentos.
+3. Jugar los cien niveles a mano. El jugador automático (`node pruebas/niveles.mjs 1 280 t`) ya llegó al 100 en tres partidas distintas, en 25 a 46 minutos a velocidad ×8 (una persona tardará bastante más).
 4. Ejecutable de escritorio y Steam (`PUBLICAR.md`).
 5. Anuncios y compras, cuando existan las cuentas.
 6. La primera propuesta que escoja el autor.

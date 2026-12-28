@@ -14,7 +14,7 @@ Escoges un poder → tocas el mundo → gastas Aliento → el mundo responde →
 | **Mapa** | 256 × 128 casillas por mundo, unidas de este a oeste. Hasta 9 mundos |
 | **Tipos de mundo** | 11: blanco, templado, océano, selva, desierto, violeta, cristal, volcán, roca, hielo, tóxico |
 | **Leyes** | Evolución, Fe, Guerra, Magia, Ciencia, Desastres, Hambre, Vejez y Borrón. Cada mundo tiene las suyas |
-| **Vida** | 15 especies de partida. Nueve genes: tamaño, velocidad, dieta, temperatura, agua, cría, mente, tono y defensa. Mutan y se separan en especies nuevas |
+| **Vida** | 15 especies de partida. Nueve genes: tamaño, velocidad, dieta, temperatura, agua, cría, mente, tono y defensa. Mutan poco a poco y, a veces, un hijo sale muy distinto y abre una rama. Las especies raras crían más y las muy numerosas, menos |
 | **Mente** | Una especie con mente alta puede despertar y fundar aldeas; no solo la humana |
 | **Pueblos** | Hasta 90 por mundo. Crecen, enferman, se rebelan y se arruinan |
 | **Reinos** | Nacen por fundación o rebelión. Guerra, paz, alianza y unión |
@@ -24,6 +24,9 @@ Escoges un poder → tocas el mundo → gastas Aliento → el mundo responde →
 | **Plegarias** | Lluvia, comida, salud, paz o señal. Se atienden usando el poder cerca |
 | **Colonias** | Un reino en la última época puede llegar a otro mundo tuyo |
 | **Borrón** | Olvido. Solo la Luz lo limpia |
+| **Seguir a una persona** | En la ficha de un pueblo, «Conocer a alguien». Una a la vez. Su vida dura de 52 a 89 años y se escribe con lo que pasa y con lo que haces cerca. Al morir se puede seguir a su descendencia |
+| **Ruinas** | Al tocarlas se lee qué pueblo hubo, de quién y qué lo acabó |
+| **Planetas por archivo** | `.planeta`: se guarda desde la ficha del mundo y se abre desde Mundos |
 | **Crónica** | Todo lo importante queda escrito y se exporta como libro |
 
 ## Poderes (31)
@@ -36,7 +39,7 @@ Escoges un poder → tocas el mundo → gastas Aliento → el mundo responde →
 Costos y radios: `src/poderes.js`. En Mundo libre el Aliento es infinito. Un poder que no afecta a nadie no se cobra.
 
 ## Avance
-Cien niveles en diez temporadas; cada uno entrega algo. Hay 30 hitos. Después del 100 las metas se generan. Los destellos compran cosméticos o adelantan premios. En web y en la versión de pago todo viene abierto.
+Cien niveles en diez temporadas; cada uno entrega algo. Hay 30 hitos. Después del 100 las metas se generan. **Ningún nivel empieza ganado:** si tu mundo ya pasó la meta, la meta crece (`CRECE` en `cosmos.js`); si no puede crecer, se cambia por otra, de preferencia estrenar un poder. Los destellos compran cosméticos o adelantan premios. En web y en la versión de pago todo viene abierto.
 
 ## El código
 
@@ -49,6 +52,7 @@ Cien niveles en diez temporadas; cada uno entrega algo. Hay 30 hitos. Después d
 | `src/poderes.js` | Los 31 poderes |
 | `src/historia.js` | Niveles, hitos y catálogo de premios |
 | `src/cosmos.js` | El universo, las metas, guardar y abrir |
+| `src/persona.js` | La vida de la persona que sigues |
 | `src/dibujos.js` · `iconos.js` | Dibujos hechos por código |
 | `src/pintor.js` | WebGL, cámara y estilos |
 | `src/sonido.js` | Música y efectos generados |

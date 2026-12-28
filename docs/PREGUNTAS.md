@@ -11,4 +11,4 @@ Mientras contestas, el juego funciona con la decisión de la segunda columna.
 | ¿Queda público el código? | Público, con todos los derechos reservados |
 | ¿Se puede hablar de muerte y guerra así, para todo público? | Sí, sin sangre |
 | ¿Quién revisa inglés, chino, ruso, japonés e hindi? | Traducción sin revisión nativa |
-| ¿Cuál propuesta va primero? | Seguir a una persona |
+| ¿Cuál propuesta va ahora? | Construir tú (número 2) |

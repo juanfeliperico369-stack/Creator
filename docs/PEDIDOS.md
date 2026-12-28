@@ -1,6 +1,6 @@
 # Pedidos y estado
 
-Estados: **Completado** · **En proceso** · **No completado** (con motivo) · **Del autor** (solo él puede hacerlo). Corte: 28‑dic‑2026, versión 1.0.0.
+Estados: **Completado** · **En proceso** · **No completado** (con motivo) · **Del autor** (solo él puede hacerlo). Corte: 28‑dic‑2026, versión 1.1.0.
 
 | Pedido | Estado | Dónde o por qué |
 |---|---|---|
@@ -26,6 +26,8 @@ Estados: **Completado** · **En proceso** · **No completado** (con motivo) · *
 | Nueve idiomas | En proceso | Completos. Falta la revisión de hablantes nativos |
 | Accesibilidad | En proceso | Texto grande, contraste, menos movimiento, zurdos, teclado, control, lectura en voz alta. Falta probar con lectores de pantalla y con personas |
 | Guiños a otros proyectos del autor | Completado | Cinco, dentro de la crónica |
+| Revisar los 100 niveles | En proceso | Un jugador automático los recorre (`pruebas/niveles.mjs`); falta jugarlos a mano |
+| Seguir a una persona, ruinas con memoria y planetas por archivo | Completado | Versión 1.1.0 |
 | Página oficial | Completado | Español e inglés |
 | Documentos pedidos | Completado | Lista en `README.md` |
 | Todo el proyecto en un HTML | Completado | `npm run todo` |

@@ -66,9 +66,10 @@ export function anio(w,U){
     let p=0;for(const v of vs)p+=v.p;r.p=p;r.nv=vs.length;const enG=Object.keys(r.gue).length;
     // la vía: ciencia, magia o las dos según las leyes
     if(!r.via&&r.ep>=3){r.via=L.magia>L.ciencia||(L.magia===L.ciencia&&L.magia&&az()<r.eth[0])?'m':'c'}
+    else if(r.via==='c'&&L.magia>L.ciencia&&az()<.012*(L.magia-L.ciencia)){r.via='m';if(r.ep>=4)cuento(w,'epoca5m',{r:r.n},2,ix(vs[0].x,vs[0].y))}
     const ley=[0,.55,1,1.7][Math.max(r.via==='m'?L.magia:L.ciencia,r.ep<3?1:0)]||0,lid=r.lid;
     let s=0;for(const o of R)if(o!==r&&o.tec>r.tec+8&&(r.rel[o.id]||0)>-20)s=.05;
-    r.tec=Math.min(100,r.tec+(.052*(.55+.24*Math.log10(p+10))*ley*(lid&&lid.q===1?1.3:1)*(r.img.duda>20?1.15:1)+s*(ley>0?1:0)));
+    r.tec=Math.min(100,r.tec+(.038*(.55+.24*Math.log10(p+10))*ley*(lid&&lid.q===1?1.3:1)*(r.img.duda>20?1.15:1)+s*(ley>0?1:0)));
     const e=epoca(r.tec);if(e>r.ep){r.ep=e;cuento(w,'epoca'+e+(e>4&&r.via==='m'?'m':''),{r:r.n},e>(w.m.epocaMax||0)?3:1,ix(vs[0].x,vs[0].y));w.m.epocaMax=Math.max(w.m.epocaMax||0,e);if(e===4)huevo(w,r,vs[0])}
     if(e>maxE)maxE=e;
     if(r.via!=='m'&&r.ep>=5)w.co+=(r.ep>7?-.03:.055*Math.min(1,p/60000)*(1.4-r.eth[3]));
@@ -85,7 +86,7 @@ export function anio(w,U){
       if(v.p<1.6){arruinar(w,v,'abandono');continue}
       if(az()<.55)obras(w,v,r);
       pob+=v.p;fe+=v.fe*v.p;fel+=v.f*v.p;
-      if(v.p>v.K*.62&&v.p>14&&w.vil.length<TOPEV&&az()<.09&&(!w.ligero||w.vil.length<40))colonia(w,v,r);
+      if(v.p>v.K*.62&&v.p>14&&w.vil.length<TOPEV&&az()<.04&&(!w.ligero||w.vil.length<40))colonia(w,v,r);
     }
     if(lejos){lideres(w,r,vs);if(vs.length>4&&az()<.1&&R.length<TOPER){const v=vs.reduce((a,b)=>a.f<b.f?a:b);if(v.id!==r.cap&&v.f<56+vs.length*.6)rebelar(w,r,v,vs)}}
     if(r.ep===8&&az()<.03&&U)w.sal=(w.sal||[]).concat(r.id);
@@ -99,7 +100,7 @@ export function anio(w,U){
 }
 function huevo(w,r,v){if(az()<.5)cuento(w,uno(['huevo1','huevo2','huevo3','huevo4','huevo5']),{r:r.n,v:v.n},1,ix(v.x,v.y))}
 function caer(w,r){r.vivo=0;for(const o of w.rei){delete o.gue[r.id];delete o.rel[r.id]}cuento(w,'cae',{r:r.n,a:w.anio-r.nac},3);w.m.caidos=(w.m.caidos||0)+1}
-export function arruinar(w,v,k){for(const i of v.ed)w.ob[i]=az()<.6?O.RUINA:0;w.vil=w.vil.filter(o=>o!==v);const r=w.rei[v.r];if(k)cuento(w,k,{v:v.n,r:r.n},2,ix(v.x,v.y));w.ple=w.ple.filter(p=>p.v!==v.id);
+export function arruinar(w,v,k){for(const i of v.ed)w.ob[i]=az()<.6?O.RUINA:0;w.vil=w.vil.filter(o=>o!==v);const r=w.rei[v.r];(w.tum=w.tum||[]).push([Math.round(v.x),Math.round(v.y),v.n,r.n,v.nac,w.anio,k||'abandono',r.ep,r.via]);if(w.tum.length>120)w.tum.shift();if(k)cuento(w,k,{v:v.n,r:r.n},2,ix(v.x,v.y));w.ple=w.ple.filter(p=>p.v!==v.id);
   const q=w.vil.filter(o=>o.r===r.id);if(!q.length){if(r.vivo)caer(w,r)}else if(r.cap===v.id)r.cap=q.reduce((a,b)=>a.p>b.p?a:b).id}
 function colonia(w,v,r){
   const esp=w.esp[r.esp],lar=r.ep>=2&&az()<.45;let m=lar?2:3.2,p=null;
@@ -165,7 +166,7 @@ export function sentir(w,k,signo,x,y,rad=9){
   if(q)w.calla=0;return q}
 function creencias(w){
   for(const r of vivos(w)){if(w.calla>120)r.img.duda=Math.min(100,r.img.duda+.12);r.img.temor*=.999;r.img.grat*=.9992;
-    const k=w.calla>170?'silencio':r.ult;if(k&&MANDATOS[k]&&r.man.length<5&&!r.man.includes(k)&&r.ep>0&&az()<.05){r.man.push(k);const n=persona(w,r,'profeta');n.h.push(MANDATOS[k]);cuento(w,'mandato',{n:n.n,r:r.n,m:'@'+MANDATOS[k]},3);w.m.mandatos=(w.m.mandatos||0)+1}}}
+    const k=w.calla>170?'silencio':r.ult;if(k&&MANDATOS[k]&&!r.man.includes(k)&&r.ep>0&&az()<(r.man.length<5?.05:.012)){if(r.man.length>4)r.man.shift();r.man.push(k);const n=persona(w,r,'profeta');n.h.push(MANDATOS[k]);cuento(w,'mandato',{n:n.n,r:r.n,m:'@'+MANDATOS[k]},3);w.m.mandatos=(w.m.mandatos||0)+1}}}
 function plegarias(w){
   w.ple=w.ple.filter(p=>{const v=w.vil.find(v=>v.id===p.v);if(!v)return 0;if(w.anio-p.a>70){v.fe=Math.max(0,v.fe-9);w.rei[v.r].img.duda=Math.min(100,w.rei[v.r].img.duda+3);w.m.calladas=(w.m.calladas||0)+1;return 0}return 1});
   if(w.ple.length>=4||az()>.09||!w.leyes.voz)return;const v=uno(w.vil),r=w.rei[v.r];if(v.fe<8||w.ple.some(p=>p.v===v.id))return;

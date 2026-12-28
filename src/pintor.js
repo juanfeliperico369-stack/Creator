@@ -1,6 +1,7 @@
 // El pintor: un solo acercamiento continuo, del cosmos a la casilla. La esfera se desenrolla y se vuelve mapa.
 import{huella,lim}from'./azar.js';
 import{AN,AL,NC,ix,cy,dx,TIPOS,B,O,CAPV,agua}from'./mundo.js';
+import{donde}from'./persona.js';
 import{atlas,letras,criaturaImg,genteImg,PALREI,colRei,DECO}from'./dibujos.js';
 import{ESTILOS,AROS,CIELOS}from'./historia.js';
 import{vivos,ATIENDE}from'./pueblos.js';
@@ -191,6 +192,7 @@ export class Pintor{
     }
     for(const n of w.nav){const[X,Y]=this.aPantalla(n.x+.5,n.y+.5);if(!ve(X,Y))continue;const g=Math.max(7,s*.8);x.fillStyle='#17132a';x.fillRect(X-g*.55,Y-g*.12,g*1.1,g*.36);x.fillStyle='#8a5a3a';x.fillRect(X-g*.45,Y-g*.05,g*.9,g*.2);x.fillStyle='#17132a';x.beginPath();x.moveTo(X-g*.1,Y-g*.95);x.lineTo(X+g*.55,Y-g*.12);x.lineTo(X-g*.1,Y-g*.12);x.fill();x.fillStyle=colRei(w.rei[n.r].c);x.beginPath();x.moveTo(X-g*.02,Y-g*.75);x.lineTo(X+g*.38,Y-g*.2);x.lineTo(X-g*.02,Y-g*.2);x.fill()}
     for(const e of w.eje){const[X,Y]=this.aPantalla(e.x+.5,e.y+.5);if(!ve(X,Y))continue;const r=w.rei[e.r],q=w.esp[r.esp],n=Math.min(6,2+Math.log10(1+e.f)*1.6|0),g=Math.max(8,s*.7);for(let k=0;k<n;k++)x.drawImage(genteImg(q,colRei(r.c),r.ep,(T*5+k|0)&1,1),X+(k%3-1)*g*.55-g/2,Y+(k/3|0)*g*.4-g,g,g*1.16);x.fillStyle='#17132a';x.fillRect(X-1,Y-g*2.1,2,g*1.2);x.fillStyle=colRei(r.c);x.fillRect(X+1,Y-g*2.1,g*.7,g*.45)}
+    if(U.sigo&&!U.sigo.fin&&U.sigo.w===w.id&&s>4&&this.nombres!==false){const q=donde(U.sigo,w,this.quieto?0:T);if(q){const[X,Y]=this.aPantalla(q[0],q[1]);if(ve(X,Y,s*3)){const r=w.rei[U.sigo.r],g=Math.max(20,s*.95);x.fillStyle='#ffd44d';x.strokeStyle='#17132a';x.lineWidth=2.5;x.beginPath();x.ellipse(X,Y,g*.5,g*.2,0,0,7);x.fill();x.stroke();x.drawImage(genteImg(w.esp[U.sigo.esp],colRei(r.c),r.ep,(T*4|0)&1,0),X-g/2,Y-g*1.08,g,g*1.16);this.letrero(U.sigo.n.split(' ')[0],X,Y-g*1.16,14,'#ffd44d')}}}
     // nombres y plegarias
     if(s>5&&this.nombres!==false){const o=[];for(const v of w.vil)if(s>11||w.rei[v.r].cap===v.id){const[X,Y]=this.aPantalla(v.x+.5,v.y+.5);if(ve(X,Y))o.push([X,Y,v])}o.sort((a,b)=>b[2].p-a[2].p);const oc=[];for(const[X,Y,v]of o){const L=v.n.length*4+16,yy=Y+s*1.2+10;if(oc.some(p=>Math.abs(p[0]-X)<p[2]+L&&Math.abs(p[1]-yy)<15))continue;oc.push([X,yy,L]);const cap=w.rei[v.r].cap===v.id;this.letrero((cap?'★ ':'')+v.n,X,yy,cap?14:12,v.pes?'#b9f06a':'#fff')}}
     for(const p of w.ple){const v=w.vil.find(v=>v.id===p.v);if(!v)continue;const[X,Y0]=this.aPantalla(v.x+.5,v.y);if(!ve(X,Y0,60))continue;const Y=Y0-s*.7-(this.quieto?0:Math.abs(Math.sin(T*2.4))*4),r=17;x.fillStyle='#17132a';x.beginPath();x.ellipse(X,Y-r,r+3,r+1,0,0,7);x.moveTo(X-8,Y-6);x.lineTo(X+1,Y+8);x.lineTo(X+9,Y-7);x.fill();x.fillStyle='#fff';x.beginPath();x.ellipse(X,Y-r,r,r-2,0,0,7);x.moveTo(X-5,Y-6);x.lineTo(X+1,Y+3);x.lineTo(X+6,Y-7);x.fill();this.icono?.(x,p.k==='mana'?'mana':p.k,X,Y-r,20)}
