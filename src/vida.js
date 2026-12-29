@@ -28,12 +28,16 @@ export const puede=(g,mar)=>mar?g[4]>.25:g[4]<.75;
 // un puente deja pasar a cualquiera; una muralla, a nadie que camine
 const pasa=(w,g,j)=>{const o=w.ob[j];return o===O.MURALLA?false:o===O.PUENTE||o===O.PUENTEV||puede(g,agua(w,j))};
 let cel=null;const CX=32,CY=16;
-export function vecindario(w){cel=Array.from({length:CX*CY},()=>[]);for(const c of w.cri)cel[(c.y>>3)*CX+(((c.x%AN+AN)%AN)>>3)].push(c)}
+// cada mundo tiene su propia lista de quién está cerca
+const celdasDe=new WeakMap();
+export function vecindario(w){cel=Array.from({length:CX*CY},()=>[]);celdasDe.set(w,cel);for(const c of w.cri)cel[(c.y>>3)*CX+(((c.x%AN+AN)%AN)>>3)].push(c)}
 const cerca=(x,y)=>cel[(cy(y)>>3)*CX+(((x%AN+AN)%AN)>>3)]||[];
+// quién anda por aquí (r: cuántas celdas de 8 alrededor)
+export const cercanos=(w,x,y,r)=>{cel=celdasDe.get(w);if(!cel)return[];if(!r)return cerca(x|0,y|0);const o=[];for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++){const Y=(y|0)+b*8;if(Y>=0&&Y<AL)o.push(...cerca((x|0)+a*8,Y))}return o};
 const lejosG=(a,b)=>{let s=0;for(let i=0;i<9;i++)if(i!==6){const d=a[i]-b[i];s+=d*d*(i===7?.35:1)}return Math.sqrt(s)};
 
 export function vivir(w){
-  const L=w.leyes,n=w.cri.length,P=5,k=w.tick%P;if(!k)vecindario(w);if(!cel)vecindario(w);
+  const L=w.leyes,n=w.cri.length,P=5,k=w.tick%P;cel=celdasDe.get(w);if(!k||!cel)vecindario(w);
   const tope=topeCri(w),lleno=n/tope;
   for(let q=k;q<n;q+=P){const c=w.cri[q];if(c.x0)continue;const s=w.esp[c.s],g=c.g;c.px=c.x;c.py=c.y;c.a+=.5;
     let i=ix(c.x,c.y);const carne=g[2]>.62;

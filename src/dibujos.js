@@ -5,7 +5,8 @@ const lienzo=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height
 function contorno(x,X,Y,w,h,col=TIN){const d=x.getImageData(X,Y,w,h),p=d.data,o=new Uint8Array(w*h);for(let i=0;i<w*h;i++)o[i]=p[i*4+3]>90?1:0;const r=parseInt(col.slice(1,3),16),g=parseInt(col.slice(3,5),16),b=parseInt(col.slice(5),16);
   for(let y=0;y<h;y++)for(let a=0;a<w;a++){const i=y*w+a;if(o[i])continue;if((a&&o[i-1])||(a<w-1&&o[i+1])||(y&&o[i-w])||(y<h-1&&o[i+w])){p[i*4]=r;p[i*4+1]=g;p[i*4+2]=b;p[i*4+3]=255}}x.putImageData(d,X,Y)}
 // Atlas: 16 columnas por 8 filas, casillas de 16×24. Las 8 filas de arriba tapan la casilla del norte.
-export const DECO={PASTO:9,PASTO2:10,ARBOL:11,ARBOL2:12,PINO:13,PALMA:14,ACACIA:15,CACTUS:16,JUNCO:17,MONTE:18,CUMBRE:19,ROCA:20,OLA:21,TEMPANO:22,FLOR:23,MATA:47,PINO2:48,MONTE2:49,CORAL:50,GRIETA:51,FUEGO:52,TINTA:53,SELVA:54};
+import{DECO}from'./suelo.js';
+export{DECO};
 export function atlas(){
   const c=lienzo(256,192),x=c.getContext('2d',{willReadFrequently:true});
   const D=(k,f,bor=1)=>{const X=k%16*16,Y=(k>>4)*24;f((col,a,b,w=1,h=1)=>{x.fillStyle=col;x.fillRect(X+a,Y+b,w,h)});if(bor)contorno(x,X,Y,16,24)};
@@ -17,7 +18,7 @@ export function atlas(){
   D(O.CULTIVO,r=>{for(let i=0;i<4;i++){r('#c99a3a',1,9+i*4,14,1);r(A,2,10+i*4,12,1);r('#6f9c3c',1,11+i*4,14,1)}},0);
   D(O.HUESOS,r=>{r(W,4,17,7,1);r(W,3,16,1,3);r(W,11,16,1,3);r(W,6,14,3,2)});
   D(O.CRISTAL,r=>{r('#8ff0ea',6,8,3,13);r(W,6,9,1,9);r('#4fb6d8',9,13,3,8);r('#c58cff',3,15,3,6)});
-  D(O.CAMINO,r=>{r('#c9b48a',0,14,16,4)},0);
+  D(O.CAMINO,r=>{r('#b89a6a',1,9,14,14);r('#b89a6a',0,11,16,10);r('#cbb083',2,11,5,2);r('#cbb083',9,16,4,2);r('#9c8056',5,19,3,1);r('#9c8056',11,12,2,1)},0);
   D(DECO.PASTO,r=>{r('#5fae50',3,17,1,3);r('#5fae50',5,18,1,2);r('#5fae50',11,12,1,3);r('#5fae50',13,13,1,2)},0);
   D(DECO.PASTO2,r=>{r('#4f9a48',8,19,1,3);r('#4f9a48',10,20,1,2);r('#4f9a48',3,11,1,2)},0);
   D(DECO.ARBOL,r=>{r(M,7,17,2,5);r(g,3,9,10,8);r(G,4,7,8,8);r(L,5,8,4,3)});
@@ -41,7 +42,10 @@ export function atlas(){
   D(DECO.GRIETA,r=>{r('#5d5670',3,12,5,1);r('#5d5670',7,13,1,4);r('#5d5670',8,16,5,1)},0);
   D(DECO.FUEGO,r=>{r('#ff5a2b',3,11,10,11);r('#ff5a2b',6,6,4,6);r(A,5,14,6,8);r(W,7,18,3,4)});
   D(DECO.TINTA,r=>{r('#0c0818',0,8,16,16);r('#2b1d52',3,12,4,2);r('#2b1d52',10,18,3,2)},0);
-  // casas
+  // obra: estacas y andamio; luego, muros a medio subir. Y el tocón que deja un hacha
+  D(O.OBRA,r=>{r('#c9b48a',2,17,12,5);r(M,2,11,1,11);r(M,13,11,1,11);r(M,2,14,12,1);r('#c98f4e',5,19,4,2)});
+  D(O.OBRA2,r=>{r('#d9c39a',3,13,10,9);r('#c9b48a',3,13,4,2);r(M,1,7,1,15);r(M,14,7,1,15);r(M,1,10,14,1);r(M,1,15,14,1);r(N,7,18,2,4)});
+  D(O.TOCON,r=>{r(M,6,18,4,3);r('#e0b27a',6,17,4,1);r('#c98f4e',11,20,2,1)});
   D(O.CHOZA,r=>{r('#c98f4e',3,15,10,7);r('#a86f3a',4,12,8,3);r('#a86f3a',6,10,4,2);r(N,7,18,2,4)});
   D(O.CHOZA2,r=>{r('#e0b27a',3,15,10,7);r('#8a5a3a',2,12,12,3);r('#8a5a3a',4,10,8,2);r(N,7,17,3,5);r('#ff8a3c',12,20,2,2)});
   D(O.CASA,r=>{r('#f0d9ae',3,14,10,8);r(T,2,11,12,3);r(t,4,9,8,2);r(N,7,18,2,4);r(A,4,16,2,2);r(A,10,16,2,2)});
@@ -99,10 +103,14 @@ export function criaturaImg(e,pose){const g=e.g,k=[e.f,g[0]*4|0,g[7]*24|0,g[2]>.
 const T0='#e2574c',M0='#8a5a3a';
 // La gente: la piel y la cabeza salen de la especie; la ropa, del reino.
 const memo2=new Map();
-export function genteImg(e,col,ep,pose,mil){const k=[e.f,e.g[7]*20|0,col,ep>5?2:ep>2?1:0,pose,mil?1:0].join();let c=memo2.get(k);if(c)return c;if(memo2.size>400)memo2.clear();
+export function genteImg(e,col,ep,pose,mil,ca=0,he=0,ni=0){const k=[e.f,e.g[7]*20|0,col,ep>5?2:ep>2?1:0,pose,mil?1:0,ca,he,ni].join();let c=memo2.get(k);if(c)return c;if(memo2.size>900)memo2.clear();
   c=lienzo(12,14);const x=c.getContext('2d',{willReadFrequently:true}),r=(q,X,Y,w=1,H=1)=>{x.fillStyle=q;x.fillRect(X,Y,w,H)},h=e.g[7],a=e.k==='humano'?['#8d5a3b','#c98b60','#f0c39a'][Math.round(h*97)%3]:hsl(h,60,64),b=hsl(h,55,42);
   r(b,4,11,1,2-pose);r(b,7,11,1,1+pose);r(col,3,6,6,5);r(a,3,1,6,5);if(e.f===2||e.f===6)r(b,2,2,1,3);if(e.f===3)r('#ffb23c',9,3,2,1);if(e.f===4){r(b,3,0,1,1);r(b,8,0,1,1)}if(e.f===7)r('#3f9b57',2,0,8,2);if(e.f===8)r(b,3,1,6,1);if(e.f===1)r('#3a2a3a',3,0,6,2);if(e.f===0){r(b,2,0,2,2);r(b,8,0,2,2)}
   r(TIN,5,3);r(TIN,7,3);r(a,2,7+pose,1,2);r(a,9,8-pose,1,2);if(mil){r('#e8e6f5',10,2,1,7);r('#b9b4cc',3,0,6,1)}
+  // herramienta (sube y baja con el gesto) y carga
+  const y=pose?1:4;if(he===1){r('#8a5a3a',10,y,1,6);r('#d9d3e4',8,y,3,2)}else if(he===2){r('#8a5a3a',10,y,1,6);r('#8e88a8',8,y,4,1)}else if(he===3){r('#8a5a3a',10,y,1,6);r('#cfc8dc',9,y,3,1);r('#ffd44d',2,10,2,2)}else if(he===4){r('#8a5a3a',10,0,1,8);r('#7fd0ff',11,6+pose*2,1,3)}else if(he===5){r('#8a5a3a',10,y,1,6);r('#6b6585',9,y,3,3)}else if(he===6){r('#8a5a3a',10,1,1,9);r('#e8e6f5',10,0,1,2)}else if(he===7)r('#7fd0ff',9,4+pose,3,3);
+  if(ca===1){r('#ffd44d',2,6,8,3);r('#c99a3a',2,8,8,1);r('#fff0b0',3,6,3,1)}else if(ca===2){r('#8a5a3a',0,7,12,2);r('#e0b27a',0,7,1,2);r('#a97b4b',2,7,8,1)}else if(ca===3){r('#8e88a8',3,6,6,4);r('#c9c4d6',3,6,3,1)}else if(ca===4){r('#e2574c',3,6,6,3);r('#f4f1ff',9,7,2,1)}else if(ca===5){r('#8fd4f5',2,7,7,2);r('#8fd4f5',9,6,1,4)}else if(ca===6){r('#c98f4e',2,6,8,5);r('#17132a',5,6,1,5)}
+  if(ni){const q=lienzo(12,14),z=q.getContext('2d',{willReadFrequently:true});z.imageSmoothingEnabled=false;z.drawImage(c,2,5,8,9);contorno(z,0,0,12,14);memo2.set(k,q);return q}
   contorno(x,0,0,12,14);memo2.set(k,c);return c}
 export const PALREI=(()=>{const l=[[0,0,0]];for(let i=0;i<63;i++){const h=(i*.381966+.02)%1,s=.72-(i%3)*.12,v=.62-(i%4)*.07,f=n=>{const k=(n+h*12)%12,a=s*Math.min(v,1-v);return Math.round(255*(v-a*Math.max(-1,Math.min(k-3,9-k,1))))};l.push([f(0),f(8),f(4)])}return l})();
 export const colRei=c=>`rgb(${PALREI[c]})`;

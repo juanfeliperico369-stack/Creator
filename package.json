@@ -9,7 +9,7 @@
     "construir": "node tools/construir.mjs",
     "escritorio": "node tools/escritorio.mjs",
     "todo": "node tools/todo.mjs",
-    "prueba": "node --test pruebas/unidad.mjs"
+    "prueba": "node pruebas/todas.mjs"
   },
   "devDependencies": { "esbuild": "0.25.0" }
 }

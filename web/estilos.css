@@ -133,3 +133,4 @@ label.fila{cursor:pointer}
 @media(max-height:560px){.pod{min-height:56px;flex-basis:66px}.sub{display:none}.meta em{display:none}}
 @media(min-width:900px){.con .bajo{left:calc((100vw - 440px)/2);width:min(1010px,calc(100vw - 456px))}.pods{justify-content:center;flex-wrap:wrap}.bajo{left:50%;right:auto;transform:translateX(-50%);width:min(1010px,96vw);transition:left .2s,width .2s;border:3px solid var(--lin);border-bottom:0}.avisos{bottom:auto;top:calc(196px + var(--sa));max-width:330px}.izq .avisos{left:auto;right:8px}}
 .ojo{color:var(--rojo)}.bot:disabled{opacity:.42;cursor:default}.hoja .glo{color:#17132a}
+@media(min-width:900px) and (max-width:1100px){.con .sec span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}

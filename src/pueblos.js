@@ -1,6 +1,7 @@
 // Los pueblos: aldeas, reinos, guerras, fe, inventos y personas con nombre.
 import{az,ent,uno,lim,lengua,palabra}from'./azar.js';
 import{AN,AL,NC,ix,cy,dx,dist,agua,temp,cuento,enRadio,O,B,ALIM,crater,volcan}from'./mundo.js';
+import{proyecto,terminada,reclutar,combate,golpear}from'./gente.js';
 import{SEMILLAS,tOpt,especieDe}from'./vida.js';
 export const EPOCAS=[0,9,20,32,45,57,70,83,95];
 export const epoca=t=>{let e=0;while(e<8&&t>=EPOCAS[e+1])e++;return e};
@@ -22,7 +23,7 @@ export function nuevoReino(w,esp,madre){
   r.ep=epoca(r.tec);w.rei.push(r);return r;
 }
 export function fundar(w,x,y,r,p=6){
-  const v={id:w.sig++,n:palabra(r.len),x:((x%AN)+AN)%AN,y,r:r.id,p,f:62,fe:r.fe0||20,ed:[],nac:w.anio,K:0,esp:r.esp,ham:0};
+  const v={id:w.sig++,n:palabra(r.len),x:((x%AN)+AN)%AN,y,r:r.id,p,f:62,fe:r.fe0||20,ed:[],nac:w.anio,K:0,esp:r.esp,ham:0,pes:0,rad:2.2,sec:0,al:undefined,ma:undefined,pi:undefined,gn:undefined,site:null,otra:0,sig:0,mur:0,far:0};
   w.vil.push(v);construir(w,v,O.CHOZA);if(r.cap<0){r.cap=v.id;r.lid=persona(w,r,'lider')}terreno(w);capac(w,v,r);return v;
 }
 export function despertar(w,esp,x,y){
@@ -35,22 +36,26 @@ export function persona(w,r,rol){const n={id:w.not.length,n:palabra(r.len)+(az()
   if(w.not.length>240){const p=w.not.findIndex(o=>o.fin&&o.rol!=='fundador');if(p>=0&&p<w.not.length-1)w.not.splice(p,1)}return n}
 
 const VUELTA=[];for(let b=-4;b<=4;b++)for(let a=-4;a<=4;a++)VUELTA.push([a,b,Math.hypot(a,b)+((a*7+b*13)&3)*.12]);VUELTA.sort((a,b)=>a[2]-b[2]);
-export function construir(w,v,k){
+// entre casa y casa queda por dónde caminar
+const calle=(v,a,b)=>((a+v.id%3+30)%3===0)||((b+(v.id>>1)%4+40)%4===0&&a);
+export function lote(w,v,k){
   const ma=w.esp[v.esp].g[4]>.7;
-  for(const[a,b]of VUELTA){const y=v.y+b;if(y<1||y>=AL-1)continue;const i=ix(v.x+a,y);if(w.ob[i]>=24||w.ob[i]===O.RIO||w.ob[i]===O.LAVA||agua(w,i)!==ma&&k!==O.PUERTO)continue;w.ob[i]=k;w.veg[i]=Math.min(w.veg[i],40);v.ed.push(i);return i}
+  for(const[a,b]of VUELTA){const y=v.y+b;if(y<1||y>=AL-1||(a||b)&&calle(v,a,b))continue;const i=ix(v.x+a,y);if(w.ob[i]>=24&&w.ob[i]!==O.TOCON||w.ob[i]===O.RIO||w.ob[i]===O.LAVA||agua(w,i)!==ma&&k!==O.PUERTO)continue;return i}
   return -1;
 }
+// de una vez: solo cuando llega gente con todo encima (fundar, aterrizar)
+export function construir(w,v,k){const i=lote(w,v,k);if(i>=0){w.ob[i]=k;w.veg[i]=Math.min(w.veg[i],40);v.ed.push(i)}return i}
 const CASAS={c:[O.CHOZA,O.CHOZA2,O.CASA,O.PIEDRA,O.PIEDRA,O.FABRICA,O.EDIFICIO,O.RASCACIELO,O.CUPULA],m:[O.CHOZA,O.CHOZA2,O.CASA,O.PIEDRA,O.TORRE,O.MAGA,O.MAGA,O.JARDIN,O.PORTAL]};
 const casaDe=(r,e)=>{const l=CASAS[r.via==='m'?'m':'c'];const q=Math.max(0,e-(az()<.4?1:0)-(az()<.15?1:0));return q>=5&&az()<.3?O.EDIFICIO:l[q]};
 const ESPECIAL=[[O.ALTAR,0],[O.CULTIVO,1],[O.TEMPLO,2],[O.CASTILLO,3],[O.MOLINO,3],[O.BIBLIO,4],[O.MONUMENTO,4],[O.REACTOR,6],[O.ANTENA,7],[O.COHETE,8]];
 const cuantos=v=>Math.min(26,1+Math.floor(Math.log2(1+v.p/5)*2.6));
 function obras(w,v,r){
-  v.ed=v.ed.filter(i=>w.ob[i]>=24||w.ob[i]===O.CULTIVO);const e=r.ep,q=cuantos(v),hay=k=>v.ed.some(i=>w.ob[i]===k);
+  v.ed=v.ed.filter(i=>w.ob[i]>=24&&w.ob[i]<O.TOCON||w.ob[i]===O.CULTIVO);const k0=terminada(w,v);if(k0===O.TEMPLO)w.m.templos=(w.m.templos||0)+1;if(k0===O.MONUMENTO)cuento(w,'monumento',{v:v.n,r:r.n},1,ix(v.x,v.y));if(v.site)return;const e=r.ep,q=cuantos(v),hay=k=>v.ed.some(i=>w.ob[i]===k);
   if(v.ed.length<q){let k=casaDe(r,e);
     if(v.ed.length>2&&az()<.45){const l=ESPECIAL.filter(([o,m])=>m<=e&&!hay(o)&&!(o===O.ALTAR&&e>1)&&!(o===O.TEMPLO&&v.fe<30)&&!(r.via==='m'&&(o===O.REACTOR||o===O.ANTENA||o===O.COHETE))&&!(o===O.CASTILLO&&v.id!==r.cap));if(l.length)k=uno(l)[0]}
-    construir(w,v,k);if(k===O.TEMPLO)w.m.templos=(w.m.templos||0)+1;if(k===O.MONUMENTO){cuento(w,'monumento',{v:v.n,r:r.n},1,ix(v.x,v.y))}
+    proyecto(w,v,lote(w,v,k),k)
   }else if(v.ed.length>q+3){const i=v.ed.pop();w.ob[i]=O.RUINA}
-  else if(az()<.4){const i=uno(v.ed);const o=w.ob[i];if(o>=24&&o<=O.PIEDRA||(o===O.TORRE||o===O.FABRICA)&&e>6)w.ob[i]=casaDe(r,e);else if(o===O.ALTAR&&e>1)w.ob[i]=O.TEMPLO}
+  else if(az()<.4){const i=uno(v.ed);const o=w.ob[i];if(o>=24&&o<=O.PIEDRA||(o===O.TORRE||o===O.FABRICA)&&e>6){const c=casaDe(r,e);if(c!==o)proyecto(w,v,i,c,1)}else if(o===O.ALTAR&&e>1)proyecto(w,v,i,O.TEMPLO,1)}
 }
 export function terreno(w){w.due.fill(0);const f=new Float32Array(NC).fill(99);
   for(const v of w.vil){const r=2.2+Math.min(6.5,Math.log2(1+v.p)*.75),c=w.rei[v.r].c;v.rad=r;enRadio(v.x,v.y,r,(i,d)=>{if(d<f[i]&&!(agua(w,i)&&d>r*.6)){f[i]=d;w.due[i]=c}})}}
@@ -76,12 +81,12 @@ export function anio(w,U){
     const lejos=w.anio%7===r.id%7;
     for(const v of vs){
       if((w.anio+v.id)%8===0)capac(w,v,r);
-      const i=ix(v.x,v.y);if(L.hambre)v.p+=v.p*.045*(1-v.p/Math.max(1,v.K))*(v.f/60);else v.p+=v.p*.03*(1-v.p/(v.K*1.6));
-      if(v.p>v.K*1.25){v.p*=.965;v.ham=1}else v.ham=0;
+      const i=ix(v.x,v.y);if(L.hambre)v.p+=v.ham?0:v.p*.045*(1-v.p/Math.max(1,v.K))*(v.f/60);else v.p+=v.p*.03*(1-v.p/(v.K*1.6));
+      if(v.ham>1)v.p*=.965;
       if(!L.muerte)v.p+=.02;
       if(v.pes){v.p*=.955;v.pes--;if(!v.pes)cuento(w,'pestefin',{v:v.n},1,i)}
       const T=62+(v.ham?-26:6)-enG*7-(v.pes?18:0)+(v.fe-30)*.12+(lid&&lid.q===2?8:0)-Math.min(14,Math.max(0,vs.length-9)*.6)+r.eth[2]*6;v.f=lim(v.f+(T-v.f)*.08,0,100);
-      v.fe=lim(v.fe+(Math.max(3,24-r.ep*2.6+r.eth[0]*10)-v.fe)*.004*Math.max(1,L.voz)+(v.ed.some(j=>w.ob[j]===O.TEMPLO)?.2:0)+(w.calla>150?-.05:0),0,100);
+      v.fe=lim(v.fe+(Math.max(3,24-r.ep*2.6+r.eth[0]*10)-v.fe)*.004*Math.max(1,L.voz)+(w.calla>150?-.05:0),0,100);
       if(w.tin[i])v.p*=.9;
       if(v.p<1.6){arruinar(w,v,'abandono');continue}
       if(az()<.55)obras(w,v,r);
@@ -105,8 +110,9 @@ export function arruinar(w,v,k){for(const i of v.ed)w.ob[i]=az()<.6?O.RUINA:0;w.
 function colonia(w,v,r){
   const esp=w.esp[r.esp],lar=v.far?az()<.75:r.ep>=2&&az()<.45;let m=lar?2:3.2,p=null;
   for(let t=0;t<14;t++){const a=az()*6.283,d=lar?14+az()*30:6+az()*8,x=Math.round(v.x+Math.cos(a)*d),y=Math.round(v.y+Math.sin(a)*d);if(y<4||y>AL-5)continue;const i=ix(x,y);if(w.due[i]&&w.due[i]!==r.c)continue;const s=apto(w,x,y,esp);if(s>m){m=s;p=[x,y]}}
-  if(!p)return;if(lar){w.nav.push({x:v.x,y:v.y,ax:v.x,ay:v.y,bx:p[0],by:p[1],r:r.id,t:0,d:dist(v.x,v.y,p[0],p[1])/1.6});v.p*=.8;return}
-  const n=v.p*.25;v.p-=n;const h=fundar(w,p[0],p[1],r,Math.max(4,n));h.fe=v.fe;if(az()<.3)cuento(w,'funda',{v:h.n,r:r.n},1,ix(h.x,h.y));
+  if(!p)return;if(lar){v.al=Math.max(0,(v.al||0)-4);w.nav.push({x:v.x,y:v.y,ax:v.x,ay:v.y,bx:p[0],by:p[1],r:r.id,t:0,d:dist(v.x,v.y,p[0],p[1])/1.6});v.p*=.8;return}
+  // los colonos salen a pie, con sus bultos, y fundan cuando llegan
+  const n=v.p*.25;v.p-=n;v.al=Math.max(0,(v.al||0)-3);w.nav.push({x:v.x,y:v.y,ax:v.x,ay:v.y,bx:p[0],by:p[1],r:r.id,t:0,d:dist(v.x,v.y,p[0],p[1]),pie:1,p:Math.max(4,n),fe:v.fe,o:v.id});
 }
 function lideres(w,r,vs){const l=r.lid;if(l&&!l.fin&&w.anio-l.nac<58+ent(34))return;if(l&&!l.fin){l.fin=w.anio;cuento(w,'muerelider',{n:l.n,r:r.n,a:l.fin-l.nac},1)}
   r.lid=persona(w,r,'lider');if(az()<.35)r.eth=r.eth.map(v=>lim(v+(az()-.5)*.35,0,1));
@@ -132,27 +138,27 @@ function diplomacia(w){
   for(const a of R)for(const k in a.gue){const b=w.rei[k];if(!b||!b.vivo){delete a.gue[k];continue}if(a.id>b.id)continue;const g=a.gue[k];g.t++;
     if(!w.leyes.guerra||g.t>14+ent(50)||w.pazx>0){paces(w,a,b);continue}
     if(w.eje.length<26)for(const[p,q]of[[a,b],[b,a]])if(az()<.32){const A=w.vil.filter(v=>v.r===p.id&&v.p>7),C=w.vil.filter(v=>v.r===q.id);if(!A.length||!C.length)continue;let m=1e9,o=null,s=null;for(let t=0;t<12;t++){const x=uno(A),y=uno(C),d=dist(x.x,x.y,y.x,y.y);if(d<m){m=d;o=x;s=y}}
-      const f=o.p*.22;o.p-=f;w.eje.push({x:o.x,y:o.y,px:o.x,py:o.y,r:p.id,q:q.id,v:s.id,o:o.id,f})}
+      const f=o.p*.22,id=(w.eid=(w.eid||0)+1);if(!reclutar(w,o,{id}))continue;o.p-=f;w.eje.push({id,x:o.x,y:o.y,px:o.x,py:o.y,r:p.id,q:q.id,v:s.id,o:o.id,f})}
     if(a.ep>=6&&b.ep>=6&&(a.via!=='m'||b.via!=='m')&&g.t>8&&w.leyes.guerra>1&&az()<.018)nuclear(w,a,b);
   }
 }
 export function declarar(w,a,b){a.gue[b.id]={t:0};b.gue[a.id]={t:0};a.rel[b.id]=b.rel[a.id]=-80;cuento(w,'guerra',{r:a.n,s:b.n},3);w.m.guerras=(w.m.guerras||0)+1;w.guerra0=w.anio}
 export function paces(w,a,b){delete a.gue[b.id];delete b.gue[a.id];a.rel[b.id]=b.rel[a.id]=-8;cuento(w,'paz',{r:a.n,s:b.n},2);w.m.paces=(w.m.paces||0)+1;w.eje=w.eje.filter(e=>{if((e.r===a.id&&e.q===b.id)||(e.r===b.id&&e.q===a.id)){const v=w.vil.find(v=>v.id===e.o);if(v)v.p+=e.f;return 0}return 1})}
 function nuclear(w,a,b){const vs=w.vil.filter(v=>v.r===b.id);const v=vs.reduce((x,y)=>x.p>y.p?x:y);estallar(w,v.x,v.y,4);cuento(w,'bomba',{r:a.n,v:v.n},3,ix(v.x,v.y));w.cal-=1.5;w.m.bombas=(w.m.bombas||0)+1}
-export function estallar(w,x,y,r){crater(w,x,y,r*.7);enRadio(x,y,r+2,(i,d)=>{if(d>r*.5&&w.veg[i]>30)w.fue[i]=4;if(w.ob[i]>=24)w.ob[i]=O.RUINA});
+export function estallar(w,x,y,r){golpear(w,x,y,r+2.5,150);crater(w,x,y,r*.7);enRadio(x,y,r+2,(i,d)=>{if(d>r*.5&&w.veg[i]>30)w.fue[i]=4;if(w.ob[i]>=24&&w.ob[i]!==O.TOCON)w.ob[i]=O.RUINA});
   for(const v of[...w.vil]){const d=dist(x,y,v.x,v.y);if(d<r)arruinar(w,v,'borrada');else if(d<r+3)v.p*=.5}
   for(const c of w.cri)if(dist(x,y,c.x,c.y)<r+1)c.x0=1;(w.fx=w.fx||[]).push({k:'bum',x,y,r})}
 
 export function mover(w){ // ejércitos y barcos, en cada latido
-  if(w.tick%2)return;
+  if(w.tick%2)return;for(const e of w.eje)e.id??=(w.eid=(w.eid||0)+1);
   for(const e of w.eje){const v=w.vil.find(o=>o.id===e.v);e.px=e.x;e.py=e.y;if(!v||w.rei[v.r].id!==e.q){e.fin=1;const o=w.vil.find(o=>o.id===e.o);if(o)o.p+=e.f;continue}
     const d=dist(e.x,e.y,v.x,v.y),s=.16+w.rei[e.r].ep*.05;if(d>1.2){e.x+=dx(e.x,v.x)/d*s;e.y+=(v.y-e.y)/d*s;if(e.x<0){e.x+=AN;e.px+=AN}if(e.x>=AN){e.x-=AN;e.px-=AN}continue}
-    e.fin=1;const a=w.rei[e.r],b=w.rei[e.q],A=e.f*(1+a.tec*.035)*(.7+az()*.6)*(a.val?1.6:1),D=(v.p*.34+3)*(1+b.tec*.035)*(.7+az()*.6)*(v.ed.some(i=>w.ob[i]===O.CASTILLO)?1.4:1)*(v.mur?1.5:1)*(b.val?1.6:1);
-    (w.fx=w.fx||[]).push({k:'choque',x:v.x,y:v.y});
-    if(A>D){v.p=Math.max(2,v.p*.62);if(az()<.8){const era=v.id===b.cap;v.r=a.id;v.f=38;v.p+=e.f*.4;cuento(w,'toma',{r:a.n,v:v.n,s:b.n},2,ix(v.x,v.y));terreno(w);const q=w.vil.filter(o=>o.r===b.id);if(!q.length)caer(w,b);else if(era){b.cap=q.reduce((x,y)=>x.p>y.p?x:y).id}}else arruinar(w,v,'arrasa')}
-    else{v.p=Math.max(2,v.p*.88);if(az()<.25)cuento(w,'resiste',{v:v.n,r:a.n},1,ix(v.x,v.y))}}
+    const a=w.rei[e.r],b=w.rei[e.q],A=e.f*(1+a.tec*.035)*(.7+az()*.6)*(a.val?1.6:1),D=(v.p*.34+3)*(1+b.tec*.035)*(.7+az()*.6)*(v.ed.some(i=>w.ob[i]===O.CASTILLO)?1.4:1)*(v.mur?1.5:1)*(b.val?1.6:1);
+    const z=combate(w,e,v,A,D);if(!z)continue;e.fin=1;for(const s of w.gen)if(s.eje===e.id){s.eje=0;if(z>0)s.v=v.id}
+    if(z>0){if(az()<.8){const era=v.id===b.cap;v.r=a.id;v.f=38;v.p+=e.f*.4;cuento(w,'toma',{r:a.n,v:v.n,s:b.n},2,ix(v.x,v.y));terreno(w);const q=w.vil.filter(o=>o.r===b.id);if(!q.length)caer(w,b);else if(era){b.cap=q.reduce((x,y)=>x.p>y.p?x:y).id}}else arruinar(w,v,'arrasa')}
+    else{if(az()<.4)cuento(w,'resiste',{v:v.n,r:a.n},1,ix(v.x,v.y))}}
   w.eje=w.eje.filter(e=>!e.fin);
-  for(const n of w.nav){n.t+=.22;const q=Math.min(1,n.t/n.d);n.x=n.ax+dx(n.ax,n.bx)*q;n.y=n.ay+(n.by-n.ay)*q;if(q>=1){n.fin=1;const r=w.rei[n.r];if(r.vivo&&w.vil.length<TOPEV&&apto(w,n.bx,n.by,w.esp[r.esp])>0){const v=fundar(w,n.bx,n.by,r,6);v.fe=30;const i=ix(v.x,v.y);if(az()<.3&&vivos(w).length<TOPER){const h=nuevoReino(w,w.esp[r.esp],r);v.r=h.id;h.cap=v.id;h.lid=persona(w,h,'lider');terreno(w);cuento(w,'nacereino',{v:v.n,r:r.n,n:h.n},2,i)}else cuento(w,'ultramar',{v:v.n,r:r.n},1,i)}}}
+  for(const n of w.nav){n.t+=n.pie?.3:.22;const q=Math.min(1,n.t/n.d);n.x=n.ax+dx(n.ax,n.bx)*q;n.y=n.ay+(n.by-n.ay)*q;if(q>=1){n.fin=1;const r=w.rei[n.r];if(n.pie){if(r.vivo&&w.vil.length<TOPEV&&apto(w,n.bx,n.by,w.esp[r.esp])>0){const h=fundar(w,n.bx,n.by,r,n.p);h.fe=n.fe;if(az()<.3)cuento(w,'funda',{v:h.n,r:r.n},1,ix(h.x,h.y))}else{const v=w.vil.find(v=>v.id===n.o);if(v)v.p+=n.p}continue}if(r.vivo&&w.vil.length<TOPEV&&apto(w,n.bx,n.by,w.esp[r.esp])>0){const v=fundar(w,n.bx,n.by,r,6);v.fe=30;const i=ix(v.x,v.y);if(az()<.3&&vivos(w).length<TOPER){const h=nuevoReino(w,w.esp[r.esp],r);v.r=h.id;h.cap=v.id;h.lid=persona(w,h,'lider');terreno(w);cuento(w,'nacereino',{v:v.n,r:r.n,n:h.n},2,i)}else cuento(w,'ultramar',{v:v.n,r:r.n},1,i)}}}
   w.nav=w.nav.filter(n=>!n.fin);
 }
 // Lo que haces se vuelve su religión: cada acto pesa en la imagen que tienen de ti.

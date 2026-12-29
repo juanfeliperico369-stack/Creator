@@ -30,6 +30,8 @@ Estados: **Completado** · **En proceso** · **No completado** (con motivo) · *
 | Seguir a una persona, ruinas con memoria y planetas por archivo | Completado | Versión 1.1.0 |
 | Recursos de renderizado (28‑dic): luz, materiales, cielo, 3D y acabado sin perder el cómic | Completado | Versión 1.2.0. El detalle, uno por uno, en `ARTE.md`. Falta medirlo en celulares reales |
 | Construir tú: puente, muralla, santuario, estatua y faro, con interpretación de cada reino | Completado | Versión 1.3.0 |
+| Que la simulación funcione a fondo y no sea un dibujo (29‑dic, con WorldBox como referencia de comportamiento) | Completado | Versión 1.4.0, `src/gente.js`. Todo es código y arte propios. Falta medirlo en celulares |
+| Dioses vecinos y religiones que se dividen | Completado | Versión 1.4.0, `src/vecino.js` |
 | Página oficial | Completado | Español e inglés |
 | Documentos pedidos | Completado | Lista en `README.md` |
 | Todo el proyecto en un HTML | Completado | `npm run todo` |

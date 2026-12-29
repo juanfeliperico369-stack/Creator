@@ -1,9 +1,11 @@
-# Estado del proyecto · 29‑dic‑2026 · versión 1.3.1
+# Estado del proyecto · 29‑dic‑2026 · versión 1.4.0
 
 | Área | Estado | Detalle |
 |---|---|---|
 | Juego completo | Hecho | Cien niveles, tres finales, mundo libre, metas sin fin, 36 poderes, once tipos de planeta |
 | Pueblos y religión | Hecho | Reinos, guerras, fe, plegarias, mandamientos, crónica que se guarda como libro |
+| Gente de verdad | Hecho (1.4.0) | Cada figura come, trabaja, carga, construye, comercia, pelea y muere. Nada es decorado |
+| Dioses vecinos y religiones que se dividen | Hecho (1.4.0) | Cuatro temperamentos; saludar, pactar, retar y despedir |
 | Construir tú | Hecho (1.3.0) | Cinco obras y 25 lecturas |
 | Seguir una vida, ruinas, planetas por archivo | Hecho (1.1.0) | |
 | Arte, luz y 3D | Hecho (1.2.0) | Falta medir fluidez y calor en celulares |
@@ -19,14 +21,14 @@
 
 ## Lo que solo puede hacer el autor, en orden
 1. Probar en un celular y en un computador con Windows.
-2. Subir los archivos a Releases con la etiqueta `v1.3.1`.
+2. Subir los archivos a Releases con la etiqueta `v1.4.0`.
 3. Dar el enlace de donación.
 4. Abrir Google Play (US$25) y, después, Steam (US$100).
 
 ## Lo que sigue en el juego
-Dioses vecinos, línea del tiempo o una religión que se divide (`PROPUESTAS.md`). Conviene escoger después de ver jugar a unas veinte personas.
+Barcos y caravanas con carga propia, animales domésticos, y minas con metal que se acaba (`PROPUESTAS.md`). Conviene escoger después de ver jugar a unas veinte personas.
 
 ## Riesgos conocidos
 - No sabemos cómo va el 3D en celulares modestos. Si va lento, el juego baja la calidad solo.
-- Los lagos que forman los ríos se ven con borde cuadrado.
+- La simulación de personas exige más que antes: en un mundo lleno (90 pueblos, unas 990 personas) cada latido toma alrededor de medio milisegundo en el servidor de pruebas. Falta medirlo en un celular.
 - Sin firma de pago, Windows y Mac muestran una advertencia al abrir.
