@@ -16,3 +16,6 @@ Cambia cuando haga falta. No es una línea recta: se puede volver a una fase.
 | 10. Comunidad y largo plazo | Intercambio de mundos por archivo, iOS, concursos | No completado |
 
 **Lo siguiente, en orden:** probar el APK en dos celulares (uno modesto) → corregir → subir el APK a Releases → veinte jugadores desconocidos → fase 7.
+
+## Puente entre las historias (29‑dic)
+Pedido del autor: conectar los universos sin que ninguna historia dependa de otra. Estado: **En proceso**. Las reglas, el mapa y el texto propuesto para este juego están en `PUENTE.md`; falta que el autor lo apruebe para ponerlo.
