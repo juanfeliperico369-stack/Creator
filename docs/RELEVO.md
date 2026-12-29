@@ -13,6 +13,8 @@
 > **Trabaja así:** haz el siguiente punto de «Lo que sigue», comprueba con `npm run construir && npm run prueba`, juega lo que tocaste, actualiza `PEDIDOS.md`, `BITACORA.md` y este relevo, y entrega. Investiga antes de diseñar. Di con honestidad lo que no probaste. Si algo depende del autor, déjalo en `PREGUNTAS.md` y sigue con lo demás.
 
 ## Dónde quedó
+**Cierre de la IA de apoyo: `docs/CIERRE-PARA-IA-CENTRAL.md`.** Empieza por ahí para verificar.
+
 El juego está completo de principio a fin, en nueve idiomas, con página, APK y AAB firmados, y todos los documentos. La 1.4.0 está en `main` (PR 4) y en la página pública. La 1.5.0 está en la rama. El botón de Android lleva a Releases, que sigue vacío: lo debe subir el autor.
 
 **Luz y 3D (1.2.0):** `src/luz.js` tiene los sombreadores y la hora; `src/pintor.js`, la cámara. Tres niveles (`P.luz` 0, 1, 2); con 0 se usa el dibujo clásico y también si un sombreador falla. Si el equipo va lento, baja solo.
