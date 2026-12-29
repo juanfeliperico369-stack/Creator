@@ -3,7 +3,7 @@ import{readFileSync as lee,writeFileSync as pon,readdirSync,existsSync}from'node
 const R=new URL('../',import.meta.url).pathname,e=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 if(!existsSync(R+'dist/God-of-the-Existence.html'))execSync('node tools/construir.mjs',{cwd:R});
 const lista=execSync('git ls-files -co --exclude-standard',{cwd:R}).toString().trim().split('\n').filter(f=>existsSync(R+f));
-const orden=['README.md','docs/RELEVO.md','docs/PEDIDOS.md','docs/PLAN-FASES.md','docs/HISTORIA.md','docs/BIBLIA.md','docs/ARTE.md','docs/NEGOCIO.md','docs/COMUNIDAD.md','docs/INVESTIGACION.md','docs/DERECHOS.md','docs/LLAVES.md','docs/PUBLICAR.md','docs/ACTUALIDAD.md','docs/PROPUESTAS.md','docs/PREGUNTAS.md','docs/AUDITORIA.md','docs/SKILLS.md','docs/BITACORA.md'];
+const orden=['README.md','docs/ESTADO.md','docs/RELEVO.md','docs/PEDIDOS.md','docs/PLAN-FASES.md','docs/HISTORIA.md','docs/BIBLIA.md','docs/ARTE.md','docs/NEGOCIO.md','docs/COMUNIDAD.md','docs/INVESTIGACION.md','docs/DERECHOS.md','docs/LLAVES.md','docs/PUBLICAR.md','docs/ACTUALIDAD.md','docs/PROPUESTAS.md','docs/PREGUNTAS.md','docs/AUDITORIA.md','docs/SKILLS.md','docs/BITACORA.md'];
 const cod=lista.filter(f=>/\.(m?js|css|html|java|xml|gradle|pro|properties|sh|yml|json|webmanifest|svg|txt)$|^LICENSE$/.test(f)&&f!=='package-lock.json');
 const en=s=>e(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*]+)\*/g,'$1<i>$2</i>').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
 function md(t){let o='',m='';const c=()=>{if(m)o+=`</${m}>`;m=''},ab=x=>{if(m!==x){c();o+=`<${x}>`;m=x}};
