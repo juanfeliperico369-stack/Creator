@@ -39,7 +39,7 @@ void main(){vec2 w=uO+a*uSt;w.y=clamp(w.y,.5,127.5);vT=w;vec2 p=w-uT2;float z=al
 // ── dibujos de pie: árboles, casas y rocas miran a la cámara ──
 export const VSD=`attribute vec4 a;uniform float uLe,uSo;uniform vec3 uS3;varying vec3 vQ;varying vec2 vB;varying vec3 vP;varying float vW;${PROY}
 float ha(vec2 p){p=fract(p*vec2(.1234,.4562));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-void main(){float k=a.w,cx=mod(a.z,2.),cy=floor(a.z*.5);bool pl=k<23.5||k>46.5;vec2 b=a.xy+vec2(.5,.82);float r=ha(a.xy);if(pl)b+=vec2(r-.5,ha(a.yx)-.7)*.5;float s=pl?1.05+r*.4:1.18;
+void main(){float k=a.w,cx=mod(a.z,2.),cy=floor(a.z*.5);bool pl=k<23.5||k>46.5&&k<54.5;vec2 b=a.xy+vec2(.5,.82);float r=ha(a.xy);if(pl)b+=vec2(r-.5,ha(a.yx)-.7)*.5;float s=pl?1.05+r*.4:1.18;
   vec2 p=b-uT2;vB=b;vec3 q;vec3 lado=uR3*(cx-.5)*s;
   if(uSo>.5){vec2 h=-uS3.xy/max(.55,uS3.z)*1.05*s*cy;vec2 l=vec2(uS3.y,-uS3.x);l=normalize(l)*(cx-.5)*s;l*=sign(dot(l,uR3.xy)*(cx-.5)+1e-4);p+=h+l;q=vec3(p,alz(b+h+l)+.04+curva(p));}
   else{vec3 up=normalize(mix(vec3(0.,0.,1.),uU3,uLe));float z=alz(b);q=vec3(p,0.)+lado+up*cy*1.5*s;q.z=(q.z+z-.05)*uRf+curva(p);if(uRf<0.)q.z=-(up.z*cy*1.5*s+z)+curva(p);}
@@ -55,7 +55,7 @@ void main(){vec2 u=vQ.xy;float k=floor(vQ.z+.5);
   // lo que estorba delante de la cámara se deshace en puntos
   float ce=smoothstep(.52,.30,vW/(uNi-6.));if(ce>0.&&tramaL(gl_FragCoord.xy)>.72-ce*.8)discard;
   vec4 lz=texture2D(tL,vB/DM);vec3 alb=pow(d.rgb,vec3(2.2));float so=dot(uS3,uR3);bool tin=max(d.r,max(d.g,d.b))<.2;
-  bool pl=(k>10.5&&k<17.5)||k==47.||k==48.||k==54.,casa=k>23.5&&k<46.5;
+  bool pl=(k>10.5&&k<17.5)||k==47.||k==48.||k==54.,casa=k>23.5&&k<46.5||k>54.5;
   // volumen del dibujo: el lado del sol se aclara, el otro cae a sombra
   float nx=(u.x-.5)*2.;float li=(.82+nx*so*.75+(.5-u.y)*.35)*mix(.35,1.,lz.r);li=tintas(li,gl_FragCoord.xy);
   vec3 l=alb*(uLz*li+uAm*(.55+.45*lz.g)*(1.-u.y*.25));

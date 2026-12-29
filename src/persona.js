@@ -2,7 +2,7 @@
 import{az,ent,uno,lim,palabra}from'./azar.js';
 import{ix,dist,cuento,agua}from'./mundo.js';
 // Actos que se notan desde una casa. Los que no están aquí y hacen daño cuentan como herida.
-const BUENOS={lluvia:'lluvia',mana:'mana',fertil:'mana',curar:'curar',senal:'senal',luz:'senal',bosque:'bosque',paz:'paz'},MALOS={rayo:'rayo',peste:'dano',fuego:'dano',terremoto:'dano',volcan:'dano',meteoro:'dano',diluvio:'dano',discordia:'dano'};
+const BUENOS={lluvia:'lluvia',mana:'mana',fertil:'mana',curar:'curar',senal:'senal',luz:'senal',bosque:'bosque',paz:'paz',puente:'obra',santuario:'obra',estatua:'obra',faro:'obra'},MALOS={rayo:'rayo',peste:'dano',fuego:'dano',terremoto:'dano',volcan:'dano',meteoro:'dano',diluvio:'dano',discordia:'dano'};
 const nom=(w,v)=>palabra(w.rei[v.r].len);
 export function nacer(w,v,de){
   const r=w.rei[v.r],P={w:w.id,v:v.id,n:nom(w,v)+' '+nom(w,v),esp:v.esp,nac:w.anio,fin:0,t:0,g:0,d:0,h:[],ya:{},ami:'',amor:'',hijo:'',s:ent(9999),r:v.r,ven:v.n,larga:52+ent(38),x:v.x,y:v.y};
@@ -36,6 +36,7 @@ export function vivirAnio(P,w){if(!P||P.fin||P.w!==w.id)return;const e=edad(P,w)
   if(e>=14&&w.calla>60&&az()<.05){P.d+=3;if(una('duda'))return}
   if(P.g>8&&P.g>P.t&&az()<.2&&una('reza'))return;
   if(e>=16&&v.f>66&&az()<.06&&una('fiesta'))return;
+  if(e>=12&&az()<.05&&!P.ya.visita){const o=(w.obr||[]).find(o=>o.n&&dist(o.x,o.y,v.x,v.y)<12);if(o){una('visita',{m:o.n});return}}
   if(e>=30&&az()<.06&&!P.ya.arbol){const i=ix(v.x+2,v.y+1);if(!agua(w,i))w.veg[i]=220;una('arbol');return}
   if(P.ami&&e>40&&az()<.04&&una('pena',{m:P.ami}))return;
   if(e>=62)una('vejez')}

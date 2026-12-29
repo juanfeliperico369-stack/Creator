@@ -10,7 +10,7 @@ Estados: **Completado** · **En proceso** · **No completado** (con motivo) · *
 | Vista cósmica con planetas cercanos que se expanden | Completado | Una sola cámara, del cosmos a la calle |
 | 2D, texto, píxel, vectorial y 3D | Completado | Siete estilos sobre la misma esfera 3D |
 | Estética de novela gráfica | Completado | `docs/ARTE.md` |
-| Sandbox, simulación, gestión, construcción, exploración | En proceso | Las cinco están; la gestión y la construcción son indirectas (los pueblos construyen). Ver `PROPUESTAS.md` |
+| Sandbox, simulación, gestión, construcción, exploración | En proceso | Las cinco están; desde la 1.3.0 también construyes tú; la gestión es indirecta |
 | Historia completa y mundo libre | Completado | Cien niveles, tres finales, modo libre |
 | Contenido procedural para siempre | Completado | Especies, nombres, crónicas y metas sin fin tras el nivel 100 |
 | Cosméticos obtenibles jugando | Completado | Con destellos |
@@ -29,6 +29,7 @@ Estados: **Completado** · **En proceso** · **No completado** (con motivo) · *
 | Revisar los 100 niveles | En proceso | Un jugador automático los recorre (`pruebas/niveles.mjs`); falta jugarlos a mano |
 | Seguir a una persona, ruinas con memoria y planetas por archivo | Completado | Versión 1.1.0 |
 | Recursos de renderizado (28‑dic): luz, materiales, cielo, 3D y acabado sin perder el cómic | Completado | Versión 1.2.0. El detalle, uno por uno, en `ARTE.md`. Falta medirlo en celulares reales |
+| Construir tú: puente, muralla, santuario, estatua y faro, con interpretación de cada reino | Completado | Versión 1.3.0 |
 | Página oficial | Completado | Español e inglés |
 | Documentos pedidos | Completado | Lista en `README.md` |
 | Todo el proyecto en un HTML | Completado | `npm run todo` |

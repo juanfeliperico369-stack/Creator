@@ -25,23 +25,27 @@ Escoges un poder → tocas el mundo → gastas Aliento → el mundo responde →
 | **Colonias** | Un reino en la última época puede llegar a otro mundo tuyo |
 | **Borrón** | Olvido. Solo la Luz lo limpia |
 | **Seguir a una persona** | En la ficha de un pueblo, «Conocer a alguien». Una a la vez. Su vida dura de 52 a 89 años y se escribe con lo que pasa y con lo que haces cerca. Al morir se puede seguir a su descendencia |
+| **Obras** | Cada reino a menos de 11 casillas decide qué es: la adora (fe), la teme (temor, menos ánimo), la usa (crece), la estudia (inventa) o la quiere tumbar. Depende de su carácter, su época y cómo te ve. La lectura puede cambiar con las generaciones |
+| **Tumbar una obra** | Avisan 24 años antes. Un acto tuyo cerca les cambia la idea. Si otro reino la adoraba, se enemistan |
+| **Efectos propios** | El puente deja pasar animales y acerca a los reinos que lo comparten. La muralla defiende y frena animales. El faro saca más barcos |
 | **Ruinas** | Al tocarlas se lee qué pueblo hubo, de quién y qué lo acabó |
 | **Planetas por archivo** | `.planeta`: se guarda desde la ficha del mundo y se abre desde Mundos |
 | **Vista 3D** | Botón 3D: desde arriba, inclinada y a ras de horizonte. Los poderes funcionan igual. No está en Pergamino, Grabado ni Texto |
 | **Día y noche** | Un día dura 110 segundos. Es solo visual; se apaga en Ajustes |
 | **Crónica** | Todo lo importante queda escrito y se exporta como libro |
 
-## Poderes (31)
+## Poderes (36)
 - **Tierra:** subir, bajar, montaña, subir el mar, bajar el mar, terremoto, volcán.
 - **Clima:** lluvia, sol, calor, frío, rayo.
 - **Vida:** bosque, siembra, fertilidad, curar, chispa, peste, extinguir.
 - **Gente:** señal, maná, inspirar, profeta, valor, paz, discordia, luz.
+- **Obras:** puente, muralla, santuario, estatua, faro.
 - **Fin:** fuego, diluvio, meteoro, borrón, grieta.
 
 Costos y radios: `src/poderes.js`. En Mundo libre el Aliento es infinito. Un poder que no afecta a nadie no se cobra.
 
 ## Avance
-Cien niveles en diez temporadas; cada uno entrega algo. Hay 30 hitos. Después del 100 las metas se generan. **Ningún nivel empieza ganado:** si tu mundo ya pasó la meta, la meta crece (`CRECE` en `cosmos.js`); si no puede crecer, se cambia por otra, de preferencia estrenar un poder. Los destellos compran cosméticos o adelantan premios. En web y en la versión de pago todo viene abierto.
+Cien niveles en diez temporadas; cada uno entrega algo. Hay 32 hitos. Las cinco obras se aprenden, además del premio normal, en los niveles 27, 34, 38, 44 y 59 (`EXTRA`). Después del 100 las metas se generan. **Ningún nivel empieza ganado:** si tu mundo ya pasó la meta, la meta crece (`CRECE` en `cosmos.js`); si no puede crecer, se cambia por otra, de preferencia estrenar un poder. Los destellos compran cosméticos o adelantan premios. En web y en la versión de pago todo viene abierto.
 
 ## El código
 
@@ -51,7 +55,8 @@ Cien niveles en diez temporadas; cada uno entrega algo. Hay 30 hitos. Después d
 | `src/mundo.js` | Capas del mapa, clima, biomas, ríos |
 | `src/vida.js` | Animales, genes y especies |
 | `src/pueblos.js` | Aldeas, reinos, épocas, diplomacia y fe |
-| `src/poderes.js` | Los 31 poderes |
+| `src/poderes.js` | Los 36 poderes |
+| `src/obras.js` | Lo que construyes y cómo lo lee cada reino |
 | `src/historia.js` | Niveles, hitos y catálogo de premios |
 | `src/cosmos.js` | El universo, las metas, guardar y abrir |
 | `src/luz.js` | Materiales, cielo, relieve 3D, partículas y acabado |

@@ -31,5 +31,6 @@ export function son(k){if(!A||A.state!=='running'||S.efectos<=0)return;const t=A
     case'volcan':case'terremoto':case'bum':{golpe(t,1.5,1.7,170,efe,.6,'lowpass');n(46,1.2,.7);break}case'meteoro':golpe(t+.95,1.8,2,200,efe,.5,'lowpass');{const o=nota(900,t,1,.12,'sine',efe,.1);o.frequency.exponentialRampToValueAtTime(110,t+1)}break;
     case'mar':case'marbaja':case'diluvio':golpe(t,1.4,.7,500,efe,.5);break;
     case'senal':case'luz':case'curar':case'mana':case'paz':case'inspirar':case'chispa':case'profeta':case'valor':case'gracias':[0,5,9,12].forEach((s,i)=>n(hz(s+12),.8,.1,'sine',i*.06));break;
+    case'puente':case'muralla':case'santuario':case'estatua':case'faro':golpe(t,.14,.7,420);golpe(t+.1,.12,.5,620);if(k!=='muralla')n(hz(k==='faro'?19:14),.7,.1,'triangle',.18);break;
     case'peste':case'borron':case'extinguir':case'discordia':n(110,.7,.28,'sawtooth');n(116,.7,.24,'sawtooth');break;
     case'fuego':case'sol':case'calor':golpe(t,.3,.35,700);break;case'frio':n(1500,.2,.07);n(1900,.25,.05,'sine',.05);break;case'grieta':golpe(t,2.4,2,120,efe,.5,'lowpass');n(38,2,.8);break}}

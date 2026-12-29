@@ -25,6 +25,8 @@ export const tOpt=g=>-22+g[3]*66;
 export function especieDe(w,sem){let s=w.esp.find(e=>e.k===sem&&!e.pad);if(!s){const d=SEMILLAS[sem];s={id:w.esp.length,k:sem,n:'',f:d.f,g:[...d.g],nace:w.anio,pob:0,pico:0,fin:0,pad:0,des:0,mag:d.mag||0};w.esp.push(s)}s.fin=0;return s}
 export function criatura(w,s,x,y,g){const c={x,y,px:x,py:y,e:70+ent(40),a:ent(6),s:s.id,g:g||s.g.map((v,i)=>lim(v+(az()-.5)*.05,0,1)),v:0};w.cri.push(c);s.pob++;return c}
 export const puede=(g,mar)=>mar?g[4]>.25:g[4]<.75;
+// un puente deja pasar a cualquiera; una muralla, a nadie que camine
+const pasa=(w,g,j)=>{const o=w.ob[j];return o===O.MURALLA?false:o===O.PUENTE||o===O.PUENTEV||puede(g,agua(w,j))};
 let cel=null;const CX=32,CY=16;
 export function vecindario(w){cel=Array.from({length:CX*CY},()=>[]);for(const c of w.cri)cel[(c.y>>3)*CX+(((c.x%AN+AN)%AN)>>3)].push(c)}
 const cerca=(x,y)=>cel[(cy(y)>>3)*CX+(((x%AN+AN)%AN)>>3)]||[];
@@ -41,14 +43,14 @@ export function vivir(w){
     if(presa){const d=-m,paso=1+g[1]*1.6;const ux=dx(c.x,presa.x),uy=presa.y-c.y;
       if(d<=paso+.6){if(az()<.42+g[0]*.35+g[1]*.2-presa.g[8]*.35-presa.g[1]*.12){presa.x0=1;c.e=Math.min(190,c.e+45+presa.g[0]*70);bx=presa.x;by=presa.y}}
       else{bx=c.x+Math.round(ux/d*paso);by=cy(c.y+Math.round(uy/d*paso))}
-    }else{m=-1e9;for(let t=0;t<5;t++){const r=1+(g[1]>.6?ent(2):0),x=c.x+ent(3)*r-r,y=c.y+ent(3)*r-r;if(y<1||y>AL-2)continue;const j=ix(x,y);if(!puede(g,agua(w,j)))continue;
+    }else{m=-1e9;for(let t=0;t<5;t++){const r=1+(g[1]>.6?ent(2):0),x=c.x+ent(3)*r-r,y=c.y+ent(3)*r-r;if(y<1||y>AL-2)continue;const j=ix(x,y);if(!pasa(w,g,j))continue;
       const v=(carne?az()*60:w.veg[j]*(1-g[2]*.6))-Math.abs(temp(w,j)-tOpt(g))*3-(w.tin[j]?200:0)-(w.fue[j]?160:0)+az()*30;if(v>m){m=v;bx=x;by=y}}}
-    const j=ix(bx,by);if(puede(g,agua(w,j))||s.f===3){if(bx!==c.x)c.v=bx<c.x?1:0;c.x=((bx%AN)+AN)%AN;c.y=by;i=j}
+    const j=ix(bx,by);if(pasa(w,g,j)||s.f===3){if(bx!==c.x)c.v=bx<c.x?1:0;c.x=((bx%AN)+AN)%AN;c.y=by;i=j}
     // gastar y comer
     const T=Math.abs(temp(w,i)-tOpt(g));c.e-=2.2+g[0]*3+g[1]*1.8+Math.max(0,T-11)*.42;
     if(!carne&&w.veg[i]>12){const t=Math.min(w.veg[i],20+g[0]*26);w.veg[i]-=t*.55;c.e=Math.min(170,c.e+t*.5*(1.1-g[2]*.6))}
     else if(carne&&g[2]<.8&&w.veg[i]>60){c.e=Math.min(120,c.e+3)}
-    if(w.tin[i])c.e-=26;if(w.fue[i])c.e-=30;if(!puede(g,agua(w,i))&&s.f!==3)c.e-=22;
+    if(w.tin[i])c.e-=26;if(w.fue[i])c.e-=30;if(!puede(g,agua(w,i))&&s.f!==3&&w.ob[i]!==O.PUENTE&&w.ob[i]!==O.PUENTEV)c.e-=22;
     if(!L.hambre&&c.e<25)c.e=25;
     if(c.e<=0||(L.muerte&&c.a>32+g[0]*50+(s.mag?120:0))){c.x0=1;if(az()<.05&&!w.ob[i]&&!agua(w,i))w.ob[i]=O.HUESOS;continue}
     // criar
