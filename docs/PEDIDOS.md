@@ -1,6 +1,6 @@
 # Pedidos y estado
 
-Estados: **Completado** · **En proceso** · **No completado** (con motivo) · **Del autor** (solo él puede hacerlo). Corte: 28‑dic‑2026, versión 1.0.0.
+Estados: **Completado** · **En proceso** · **No completado** (con motivo) · **Del autor** (solo él puede hacerlo). Corte: 29‑dic‑2026, versión 1.2.0.
 
 | Pedido | Estado | Dónde o por qué |
 |---|---|---|
@@ -17,15 +17,18 @@ Estados: **Completado** · **En proceso** · **No completado** (con motivo) · *
 | Un anuncio por nivel superado | En proceso | El espacio existe en Android y muestra las apps hermanas. Anuncios reales: **Del autor** (cuenta de AdMob) |
 | Desbloquear todo por US$5 y cosméticos de pago | No completado | Falta la cuenta de Play Console para crear los productos y conectar los cobros |
 | Donación | En proceso | El botón aparece al poner el enlace en `config.json`: **Del autor** |
-| Web gratis con todo desbloqueado | Completado | Falta publicarla: sale al unir a `main` |
+| Web gratis con todo desbloqueado | Completado | Publicada: https://juanfeliperico369-stack.github.io/Creator/ |
 | Descarga para Windows, Mac y Linux | En proceso | Un HTML que abre en cualquier navegador. No hay ejecutable nativo; hace falta para Steam (fase 7) |
-| APK y AAB firmados | Completado | Compilados y con firma verificada. **Sin probar en un celular real** |
+| APK y AAB firmados | Completado | Compilados y con firma verificada. **Sin probar en un celular real.** Falta que el autor suba el APK a Releases |
 | iOS | No completado | Exige un Mac y cuenta de Apple. Hoy: agregar a inicio desde Safari |
 | Versión de pago sin anuncios | En proceso | El canal `premium` existe en el código; falta el empaque de cada tienda |
 | Sin internet y datos del jugador en su equipo | Completado | Android ni siquiera pide internet |
 | Nueve idiomas | En proceso | Completos. Falta la revisión de hablantes nativos |
 | Accesibilidad | En proceso | Texto grande, contraste, menos movimiento, zurdos, teclado, control, lectura en voz alta. Falta probar con lectores de pantalla y con personas |
 | Guiños a otros proyectos del autor | Completado | Cinco, dentro de la crónica |
+| Revisar los 100 niveles | En proceso | Un jugador automático los recorre (`pruebas/niveles.mjs`); falta jugarlos a mano |
+| Seguir a una persona, ruinas con memoria y planetas por archivo | Completado | Versión 1.1.0 |
+| Recursos de renderizado (28‑dic): luz, materiales, cielo, 3D y acabado sin perder el cómic | Completado | Versión 1.2.0. El detalle, uno por uno, en `ARTE.md`. Falta medirlo en celulares reales |
 | Página oficial | Completado | Español e inglés |
 | Documentos pedidos | Completado | Lista en `README.md` |
 | Todo el proyecto en un HTML | Completado | `npm run todo` |

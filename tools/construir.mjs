@@ -17,6 +17,6 @@ pon(D+'God-of-the-Existence.html',await armar('suelto'));
 for(const f of['manifest.webmanifest','icono.svg','icono-192.png','icono-512.png'])if(existsSync(R+'web/'+f))cpSync(R+'web/'+f,D+'jugar/'+f);
 pon(D+'jugar/sw.js',r('web/sw.js').replace('__V__',pkg.version));
 if(existsSync(R+'web/portal.html'))pon(D+'index.html',r('web/portal.html').replaceAll('__VER__',pkg.version).replaceAll('__APK__',cfg.apk).replace('/*LETRAS*/',()=>letras));
-for(const f of['privacidad.html','portada.jpg','cosmos.jpg','ciudad.jpg','estilos.jpg','icono.svg'])if(existsSync(R+'web/'+f))cpSync(R+'web/'+f,D+f);
+for(const f of['privacidad.html','portada.jpg','cosmos.jpg','ciudad.jpg','estilos.jpg','relieve.jpg','icono.svg'])if(existsSync(R+'web/'+f))cpSync(R+'web/'+f,D+f);
 const an=R+'android/app/src/main/assets/';mkdirSync(an,{recursive:true});pon(an+'index.html',await armar('gratis'));
 console.log(`${pkg.nombre} ${pkg.version}: ${(web.length/1024).toFixed(0)} KB`);

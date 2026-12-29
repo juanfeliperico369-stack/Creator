@@ -19,7 +19,7 @@ export const NIVELES=[
  ['crear',1,0,'l:magia'],['ley',2,'magia','l:ciencia'],['ley',1,'ciencia','s:fulgor'],['despiertas',1,0,'t:violeta'],['epoca',5,0,'a:anillo'],['magos',1,0,'s:raiz'],['mandatos',3,0,'t:cristal'],['ambos',1,0,'s:dragon'],['nuevas',8,0,'q:tambor'],['pob',100000,0,'i:6'],
  ['epoca',6,0,'p:fuego'],['verde',45,0,'l:azar'],['calma',5,0,'c:niebla'],['usar',4,'inspirar','e:neon'],['pob',400000,0,'t:volcan'],['epoca',7,0,'q:engranaje'],['calma',3,0,'a:lunas'],['fel',64,0,'l:hambre'],['plegarias',8,0,'m:brocha'],['calla',200,0,'i:7'],
  ['epoca',8,0,'t:roca'],['crear',1,0,'s:litico'],['colonias',1,0,'p:meteoro'],['mundos',2,0,'a:corona'],['usar',1,'meteoro','t:hielo'],['colonias',3,0,'u:magma'],['despiertas',2,0,'s:abisal'],['mundos',3,0,'t:toxico'],['pob',1200000,0,'p:luz'],['mundos',4,0,'e:vector'],
- ['usar',3,'luz','l:muerte'],['tinta',1,0,'p:borron'],['leer',1,0,'q:orbita'],['plegarias',8,0,'a:cinta'],['especies',10,0,'m:aguja'],['tinta',2,0,'l:tinta'],['templos',8,0,'c:pagina'],['mandatos',4,0,'u:abismo'],['paz',150,0,'p:extinguir'],['tinta',3,0,'i:8'],
+ ['usar',3,'luz','l:muerte'],['tinta',1,0,'p:borron'],['leer',1,0,'q:orbita'],['plegarias',8,0,'a:cinta'],['especies',10,0,'m:aguja'],['tinta',2,0,'l:tinta'],['templos',5,0,'c:pagina'],['mandatos',4,0,'u:abismo'],['paz',150,0,'p:extinguir'],['tinta',3,0,'i:8'],
  ['mundos',5,0,'e:texto'],['calla',250,0,'a:ojo'],['despiertas',2,0,'m:lampara'],['fel',68,0,'c:vacio'],['ambos',1,0,'p:diluvio'],['colonias',6,0,'p:grieta'],['nuevas',12,0,'u:oro'],['pob',3000000,0,'q:coro'],['calla',300,0,'m:corona'],['final',1,0,'x:fin']
 ];
 export const CUENTA=new Set(['usar','anios','nuevas','plegarias','mandatos','despiertas','paces','alianzas','templos','crear','colonias','leer']);
