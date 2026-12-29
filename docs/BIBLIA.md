@@ -44,6 +44,13 @@ Nada de lo que ves es adorno. Cada figura representa a un grupo de personas y vi
 - **Guerra:** van los adultos del pueblo, que dejan de trabajar. Gana quien queda en pie.
 - **Tocar a alguien** muestra su nombre, oficio, tarea, carga y salud, y deja seguir su vida.
 
+### Metal, mar y rebaños (1.5)
+- **Metal:** sale de vetas en montes y yermos. Cada una tiene una cantidad fija; al acabarse deja un hueco. Volcanes y meteoros traen más.
+- **Para qué sirve:** cosechar un poco más, construir más rápido y pelear mejor. Desde el bronce, un reino sin metal riñe más con el vecino que sí lo tiene.
+- **Barcos:** un pueblo con costa levanta un muelle. Sus comerciantes llevan lo que sobra y traen lo que falta. Algún barco se hunde; con un faro cerca, no. En un barco también viaja la peste.
+- **Rebaños:** los pastores doman animales mansos, los ordeñan y, si hay hambre, se los comen. Con los años se vuelven más mansos y lentos.
+- **Fieras y manadas:** las fieras siguen el rastro y las presas huyen.
+
 ### Dioses vecinos (1.4)
 Otra voz llega a los mundos poblados y hace milagros a su modo: cuida, juzga, juega o enseña. Se le puede saludar, retar, proponer un pacto o despedir.
 

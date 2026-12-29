@@ -13,7 +13,9 @@ export const ALIM=[.15,.4,.7,.3,1,.8,.65,.6,.12,.5,.2,.02,.2,.03,.55,0,.15,.4,0]
 // lo que se construye o queda encima de una casilla (también es su dibujo en el atlas)
 export const O={RIO:1,LAVA:2,CRATER:3,RUINA:4,CULTIVO:5,HUESOS:6,CRISTAL:7,CAMINO:8,
   CHOZA:24,CHOZA2:25,CASA:26,PIEDRA:27,TORRE:28,ALTAR:29,TEMPLO:30,CASTILLO:31,MOLINO:32,FABRICA:33,EDIFICIO:34,RASCACIELO:35,ANTENA:36,COHETE:37,CUPULA:38,MAGA:39,PORTAL:40,BIBLIO:41,MONUMENTO:42,PUERTO:43,REACTOR:44,JARDIN:45,MONOLITO:46,
-  PUENTE:55,MURALLA:56,SANTUARIO:57,ESTATUA:58,FARO:59,PUENTEV:60,OBRA:61,OBRA2:62,TOCON:63};
+  PUENTE:55,MURALLA:56,SANTUARIO:57,ESTATUA:58,FARO:59,PUENTEV:60,OBRA:61,OBRA2:62,TOCON:63,VETA:64,CORRAL:65};
+// lo que levantó alguien (y por eso se puede tumbar)
+export const hecho=o=>o>=24&&o!==O.TOCON&&o!==O.VETA;
 
 export const TIPOS={
   templado:{mar:112,tem:15,hum:0,tono:0,atm:[.45,.75,1],l:{}},
@@ -33,7 +35,7 @@ export const LEYES0={magia:0,ciencia:2,evo:1,guerra:2,azar:1,muerte:1,hambre:1,v
 let seq=1;export const fijarSeq=n=>{seq=Math.max(seq,n)};
 export function crearMundo(tipo,nombre,sem=ent(1e9),extra={}){
   const T=TIPOS[tipo],w={id:seq++,n:nombre,tipo,sem,mar:extra.mar??T.mar,tem:extra.tem??T.tem,hum:extra.hum??T.hum,leyes:{...LEYES0,...T.l},
-    anio:0,tick:0,esp:[],cri:[],vil:[],gen:[],rei:[],eje:[],not:[],cro:[],ple:[],act:[],nav:[],img:{temor:0,grat:0,duda:0},m:{act:{}},co:0,cal:0,sig:1,calla:0,guerra0:0,luto:0};w.m.verde=w.m.tierra=w.m.tinta=w.m.hielo=0;
+    anio:0,tick:0,esp:[],cri:[],vil:[],gen:[],met:{},rei:[],eje:[],not:[],cro:[],ple:[],act:[],nav:[],img:{temor:0,grat:0,duda:0},m:{act:{}},co:0,cal:0,sig:1,calla:0,guerra0:0,luto:0};w.m.verde=w.m.tierra=w.m.tinta=w.m.hielo=0;
   capas(w);const r=ruido3(sem),g=dado(sem+7),e=(extra.esc??1)*(tipo==='oceano'?2.3:1.7);
   for(let y=0;y<AL;y++){const la=(.5-(y+.5)/AL)*Math.PI,c=Math.cos(la),s=Math.sin(la);
     for(let x=0;x<AN;x++){const lo=x/AN*6.28318,X=Math.cos(lo)*c,Z=Math.sin(lo)*c,i=y*AN+x;
@@ -59,7 +61,13 @@ function rio(w,g){let x,y,i,k=0;do{x=Math.floor(g()*AN);y=8+Math.floor(g()*(AL-1
     if(!p)return;const j=ix(p[0],p[1]);if(w.alt[j]>=w.alt[i])w.alt[j]=Math.max(w.mar,w.alt[i]-1);[x,y]=p}
 }
 export function crater(w,x,y,r){enRadio(x,y,r+1,(i,d)=>{const f=d/r;w.alt[i]=lim(w.alt[i]+(f<.75?-26*(1-f*f):14),2,254);w.veg[i]=0;if(f<.4)w.ob[i]=O.CRATER;else if(w.ob[i]!==O.RIO)w.ob[i]=0})}
-export function volcan(w,x,y,r){enRadio(x,y,r+2,(i,d)=>{const f=1-d/(r+2);w.alt[i]=lim(Math.max(w.alt[i],w.mar+4)+f*70,2,250);if(d<r*.45){w.ob[i]=O.LAVA;w.veg[i]=0}})}
+// ── el metal: vetas contadas, que se acaban ──
+export function veta(w,i,n=18+ent(34)){if(w.ob[i]&&w.ob[i]!==O.CRATER&&w.ob[i]!==O.HUESOS&&w.ob[i]!==O.RUINA||agua(w,i)||(i>>8)<4||(i>>8)>AL-5)return 0;w.ob[i]=O.VETA;(w.met||(w.met={}))[i]=n;return 1}
+const VETAEN=[0,0,0,.02,.02,.03,.03,.06,.12,.05,.14,0,1,.7,0,0,.4,.3,.5];
+export function vetas(w){w.met||(w.met={});let n=0;for(const k in w.met){if(w.ob[k]!==O.VETA)delete w.met[k];else if(agua(w,+k)){w.ob[k]=0;delete w.met[k]}else n++}
+  // cuanta más tierra firme hay, más vetas salen a la luz; después, muy de vez en cuando aparece otra
+  const q=Math.min(64,Math.round((w.m.tierra||0)*150));let f=Math.max(0,q-(w.vtS||0));if(!f&&n<q*.4&&az()<.05)f=1;for(let t=0;t<f*60&&f;t++){const i=ent(NC);if(az()<VETAEN[w.bio[i]]&&!w.due[i]&&veta(w,i)){f--;w.vtS=(w.vtS||0)+1}}}
+export function volcan(w,x,y,r){enRadio(x,y,r+2,(i,d)=>{const f=1-d/(r+2);w.alt[i]=lim(Math.max(w.alt[i],w.mar+4)+f*70,2,250);if(d<r*.45){w.ob[i]=O.LAVA;w.veg[i]=0}});veta(w,ix(x+Math.ceil(r)+1,cy(Math.floor(y))),40)}
 export function enRadio(x,y,r,f){const R=Math.ceil(r),m=(r+.3)*(r+.3);x=Math.floor(x);y=Math.floor(y);for(let b=-R;b<=R;b++){const Y=y+b;if(Y<0||Y>=AL)continue;for(let a=-R;a<=R;a++){const q=a*a+b*b;if(q<=m){const X=((x+a)%AN+AN)%AN;f(Y*AN+X,Math.sqrt(q),X,Y)}}}}
 
 const COSL=new Float32Array(AL);for(let y=0;y<AL;y++)COSL[y]=Math.cos((.5-(y+.5)/AL)*Math.PI);

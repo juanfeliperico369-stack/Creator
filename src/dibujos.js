@@ -46,6 +46,9 @@ export function atlas(){
   D(O.OBRA,r=>{r('#c9b48a',2,17,12,5);r(M,2,11,1,11);r(M,13,11,1,11);r(M,2,14,12,1);r('#c98f4e',5,19,4,2)});
   D(O.OBRA2,r=>{r('#d9c39a',3,13,10,9);r('#c9b48a',3,13,4,2);r(M,1,7,1,15);r(M,14,7,1,15);r(M,1,10,14,1);r(M,1,15,14,1);r(N,7,18,2,4)});
   D(O.TOCON,r=>{r(M,6,18,4,3);r('#e0b27a',6,17,4,1);r('#c98f4e',11,20,2,1)});
+  // veta: roca con brillo de metal. Corral: cerca y paja
+  D(O.VETA,r=>{r('#5a5372',2,14,12,8);r('#6f6889',3,12,9,4);r('#e08a4a',4,14,3,2);r('#ffd9a8',5,14,1,1);r('#e08a4a',9,17,3,2);r('#ffd9a8',10,17,1,1);r('#e08a4a',5,19,2,1);r('#8e88a8',8,12,3,1)});
+  D(O.CORRAL,r=>{r('#d9b45c',3,18,6,3);r('#f0d27a',4,17,4,1);r(M,1,13,14,1);r(M,1,16,14,1);for(let i=0;i<4;i++)r(M,1+i*4+(i===3?1:0),11,1,11);r('#a97b4b',1,20,14,1)});
   D(O.CHOZA,r=>{r('#c98f4e',3,15,10,7);r('#a86f3a',4,12,8,3);r('#a86f3a',6,10,4,2);r(N,7,18,2,4)});
   D(O.CHOZA2,r=>{r('#e0b27a',3,15,10,7);r('#8a5a3a',2,12,12,3);r('#8a5a3a',4,10,8,2);r(N,7,17,3,5);r('#ff8a3c',12,20,2,2)});
   D(O.CASA,r=>{r('#f0d9ae',3,14,10,8);r(T,2,11,12,3);r(t,4,9,8,2);r(N,7,18,2,4);r(A,4,16,2,2);r(A,10,16,2,2)});
@@ -85,7 +88,7 @@ export function letras(){const c=lienzo(1024,32),x=c.getContext('2d');x.font='bo
 export const hsl=(h,s,l)=>`hsl(${(h*360+360)%360|0} ${s}% ${l}%)`;
 // Criaturas: el cuerpo sale de sus genes. 16×16, dos posturas.
 const memo=new Map();
-export function criaturaImg(e,pose){const g=e.g,k=[e.f,g[0]*4|0,g[7]*24|0,g[2]>.62?1:0,g[8]*3|0,g[6]>.7?1:0,e.mag?1:0,pose].join();let c=memo.get(k);if(c)return c;
+export function criaturaImg(e,pose,man=0){const g=e.g,k=[e.f,g[0]*4|0,g[7]*24|0,g[2]>.62?1:0,g[8]*3|0,g[6]>.7?1:0,e.mag?1:0,pose,man].join();let c=memo.get(k);if(c)return c;
   if(memo.size>500)memo.clear();c=lienzo(16,16);const x=c.getContext('2d',{willReadFrequently:true}),h=g[7],a=hsl(h,62,62),b=hsl(h,58,44),d=hsl(h+.08,70,78),r=(q,X,Y,w=1,H=1)=>{x.fillStyle=q;x.fillRect(X,Y,w,H)},ojo=TIN,p=pose,car=g[2]>.62,duro=g[8]>.66;
   switch(e.f){
     case 0:r(b,4,11,1,3-p);r(b,6,11,1,2+p);r(b,10,11,1,3-p);r(b,12,11,1,2+p);r(a,3,7,10,5);r(d,4,10,7,2);r(a,11,4,4,5);r(ojo,13,6);if(car){r('#fff',14,8);r(b,11,3,1,2);r(b,1,6,3,1)}else{r(b,11,3,1,2);r(b,14,3,1,2);r(d,2,7,2,2)}if(duro){r('#fff',14,2,1,2);r(b,4,6,6,1)}break;
@@ -99,18 +102,23 @@ export function criaturaImg(e,pose){const g=e.g,k=[e.f,g[0]*4|0,g[7]*24|0,g[2]>.
     case 8:r(b,5,12,2,3-p);r(b,9,12,2,2+p);r(a,3,6,10,7);r(d,4,6,4,2);r(a,5,2,6,4);r('#59f0e0',6,4);r('#59f0e0',9,4);r(b,2,8,1,4);r(b,13,8,1,4);break;
     case 9:r('#fff7c8',6,5+p,4,5);r(a,5,6+p,6,3);r('#fff',7,6+p,2,2);r(d,3,3+p,1,1);r(d,12,4+p,1,1);r(d,8,12+p,1,1);break;
   }
+  if(man){const Y=e.f===0?8:7;r('#e2574c',e.f===0?10:5,Y,2,1);r('#ffd44d',e.f===0?11:6,Y+1,1,1)}
   contorno(x,0,0,16,16,e.f===9?'#c79a2a':TIN);memo.set(k,c);return c}
 const T0='#e2574c',M0='#8a5a3a';
 // La gente: la piel y la cabeza salen de la especie; la ropa, del reino.
 const memo2=new Map();
-export function genteImg(e,col,ep,pose,mil,ca=0,he=0,ni=0){const k=[e.f,e.g[7]*20|0,col,ep>5?2:ep>2?1:0,pose,mil?1:0,ca,he,ni].join();let c=memo2.get(k);if(c)return c;if(memo2.size>900)memo2.clear();
+export function genteImg(e,col,ep,pose,mil,ca=0,he=0,ni=0){const k=[e.f,e.g[7]*20|0,col,ep>5?2:ep>2?1:0,pose,+mil,ca,he,ni].join();let c=memo2.get(k);if(c)return c;if(memo2.size>900)memo2.clear();
   c=lienzo(12,14);const x=c.getContext('2d',{willReadFrequently:true}),r=(q,X,Y,w=1,H=1)=>{x.fillStyle=q;x.fillRect(X,Y,w,H)},h=e.g[7],a=e.k==='humano'?['#8d5a3b','#c98b60','#f0c39a'][Math.round(h*97)%3]:hsl(h,60,64),b=hsl(h,55,42);
   r(b,4,11,1,2-pose);r(b,7,11,1,1+pose);r(col,3,6,6,5);r(a,3,1,6,5);if(e.f===2||e.f===6)r(b,2,2,1,3);if(e.f===3)r('#ffb23c',9,3,2,1);if(e.f===4){r(b,3,0,1,1);r(b,8,0,1,1)}if(e.f===7)r('#3f9b57',2,0,8,2);if(e.f===8)r(b,3,1,6,1);if(e.f===1)r('#3a2a3a',3,0,6,2);if(e.f===0){r(b,2,0,2,2);r(b,8,0,2,2)}
-  r(TIN,5,3);r(TIN,7,3);r(a,2,7+pose,1,2);r(a,9,8-pose,1,2);if(mil){r('#e8e6f5',10,2,1,7);r('#b9b4cc',3,0,6,1)}
+  r(TIN,5,3);r(TIN,7,3);r(a,2,7+pose,1,2);r(a,9,8-pose,1,2);if(mil>1){r('#f4f1ff',10,1,1,7);r('#ffd44d',9,7,3,1);r('#b9b4cc',3,0,6,2);r('#8e88a8',3,6,6,2)}else if(mil)r('#8a5a3a',10,1,1,9)
   // herramienta (sube y baja con el gesto) y carga
   const y=pose?1:4;if(he===1){r('#8a5a3a',10,y,1,6);r('#d9d3e4',8,y,3,2)}else if(he===2){r('#8a5a3a',10,y,1,6);r('#8e88a8',8,y,4,1)}else if(he===3){r('#8a5a3a',10,y,1,6);r('#cfc8dc',9,y,3,1);r('#ffd44d',2,10,2,2)}else if(he===4){r('#8a5a3a',10,0,1,8);r('#7fd0ff',11,6+pose*2,1,3)}else if(he===5){r('#8a5a3a',10,y,1,6);r('#6b6585',9,y,3,3)}else if(he===6){r('#8a5a3a',10,1,1,9);r('#e8e6f5',10,0,1,2)}else if(he===7)r('#7fd0ff',9,4+pose,3,3);
-  if(ca===1){r('#ffd44d',2,6,8,3);r('#c99a3a',2,8,8,1);r('#fff0b0',3,6,3,1)}else if(ca===2){r('#8a5a3a',0,7,12,2);r('#e0b27a',0,7,1,2);r('#a97b4b',2,7,8,1)}else if(ca===3){r('#8e88a8',3,6,6,4);r('#c9c4d6',3,6,3,1)}else if(ca===4){r('#e2574c',3,6,6,3);r('#f4f1ff',9,7,2,1)}else if(ca===5){r('#8fd4f5',2,7,7,2);r('#8fd4f5',9,6,1,4)}else if(ca===6){r('#c98f4e',2,6,8,5);r('#17132a',5,6,1,5)}
+  if(ca===1){r('#ffd44d',2,6,8,3);r('#c99a3a',2,8,8,1);r('#fff0b0',3,6,3,1)}else if(ca===2){r('#8a5a3a',0,7,12,2);r('#e0b27a',0,7,1,2);r('#a97b4b',2,7,8,1)}else if(ca===3){r('#8e88a8',3,6,6,4);r('#c9c4d6',3,6,3,1)}else if(ca===4){r('#e2574c',3,6,6,3);r('#f4f1ff',9,7,2,1)}else if(ca===5){r('#8fd4f5',2,7,7,2);r('#8fd4f5',9,6,1,4)}else if(ca===6){r('#c98f4e',2,6,8,5);r('#17132a',5,6,1,5)}else if(ca===7){r('#e08a4a',3,7,6,3);r('#ffd9a8',4,7,2,1);r('#a85f2c',3,9,6,1)}else if(ca===8){r('#e8e6f5',4,6,4,5);r('#8e88a8',4,8,4,1);r('#fff',5,5,2,1)}
   if(ni){const q=lienzo(12,14),z=q.getContext('2d',{willReadFrequently:true});z.imageSmoothingEnabled=false;z.drawImage(c,2,5,8,9);contorno(z,0,0,12,14);memo2.set(k,q);return q}
   contorno(x,0,0,12,14);memo2.set(k,c);return c}
+// Un barco con quien lo lleva. La vela es del reino; desde la era de las máquinas, echa humo.
+export function barcoImg(e,col,ep,ca,pose){const k='b'+[e.f,e.g[7]*20|0,col,ep>4?1:0,ca,pose].join();let c=memo2.get(k);if(c)return c;c=lienzo(20,20);const x=c.getContext('2d',{willReadFrequently:true}),r=(q,X,Y,w=1,H=1)=>{x.fillStyle=q;x.fillRect(X,Y,w,H)},a=e.k==='humano'?'#c98b60':hsl(e.g[7],60,64),y=pose;
+  r('#8a5a3a',2,13+y,16,3);r('#6b4a33',4,16+y,12,1);r('#a97b4b',2,13+y,16,1);if(ep>4){r('#cfc8dc',8,9+y,6,4);r(col,10,4+y,3,5);r('#8e88a8',10,1,2,2);r('#cfc8dc',12+y,0,2,1)}else{r('#6b4a33',10,2+y,1,11);r(col,11,3+y,5,7);r('#ffffff55',11,3+y,5,2)}
+  r(a,5,8+y,3,3);r(TIN,7,9+y);r(col,5,11+y,3,2);if(ca)r(['','#ffd44d','#a97b4b','#8e88a8','#e2574c','#8fd4f5','#c98f4e','#e08a4a','#e8e6f5'][ca],ep>4?15:12,10+y,3,3);contorno(x,0,0,20,20);memo2.set(k,c);return c}
 export const PALREI=(()=>{const l=[[0,0,0]];for(let i=0;i<63;i++){const h=(i*.381966+.02)%1,s=.72-(i%3)*.12,v=.62-(i%4)*.07,f=n=>{const k=(n+h*12)%12,a=s*Math.min(v,1-v);return Math.round(255*(v-a*Math.max(-1,Math.min(k-3,9-k,1))))};l.push([f(0),f(8),f(4)])}return l})();
 export const colRei=c=>`rgb(${PALREI[c]})`;

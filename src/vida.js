@@ -23,7 +23,7 @@ export const SEMILLAS={
 export const topeCri=w=>w.ligero?260:560;
 export const tOpt=g=>-22+g[3]*66;
 export function especieDe(w,sem){let s=w.esp.find(e=>e.k===sem&&!e.pad);if(!s){const d=SEMILLAS[sem];s={id:w.esp.length,k:sem,n:'',f:d.f,g:[...d.g],nace:w.anio,pob:0,pico:0,fin:0,pad:0,des:0,mag:d.mag||0};w.esp.push(s)}s.fin=0;return s}
-export function criatura(w,s,x,y,g){const c={x,y,px:x,py:y,e:70+ent(40),a:ent(6),s:s.id,g:g||s.g.map((v,i)=>lim(v+(az()-.5)*.05,0,1)),v:0};w.cri.push(c);s.pob++;return c}
+export function criatura(w,s,x,y,g){const c={x,y,px:x,py:y,e:70+ent(40),a:ent(6),s:s.id,g:g||s.g.map((v,i)=>lim(v+(az()-.5)*.05,0,1)),v:0,d:0,l:0};w.cri.push(c);s.pob++;return c}
 export const puede=(g,mar)=>mar?g[4]>.25:g[4]<.75;
 // un puente deja pasar a cualquiera; una muralla, a nadie que camine
 const pasa=(w,g,j)=>{const o=w.ob[j];return o===O.MURALLA?false:o===O.PUENTE||o===O.PUENTEV||puede(g,agua(w,j))};
@@ -36,38 +36,45 @@ const cerca=(x,y)=>cel[(cy(y)>>3)*CX+(((x%AN+AN)%AN)>>3)]||[];
 export const cercanos=(w,x,y,r)=>{cel=celdasDe.get(w);if(!cel)return[];if(!r)return cerca(x|0,y|0);const o=[];for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++){const Y=(y|0)+b*8;if(Y>=0&&Y<AL)o.push(...cerca((x|0)+a*8,Y))}return o};
 const lejosG=(a,b)=>{let s=0;for(let i=0;i<9;i++)if(i!==6){const d=a[i]-b[i];s+=d*d*(i===7?.35:1)}return Math.sqrt(s)};
 
+// cuántos animales puede cuidar un pueblo
+export const rebano=(w,v)=>w.ligero?3:v.ed.some(i=>w.ob[i]===O.CORRAL)?8:4;
 export function vivir(w){
   const L=w.leyes,n=w.cri.length,P=5,k=w.tick%P;cel=celdasDe.get(w);if(!k||!cel)vecindario(w);
-  const tope=topeCri(w),lleno=n/tope;
+  const tope=topeCri(w),lleno=n/tope;let fieras=0;for(const c of w.cri)if(c.g[2]>.62)fieras++;
   for(let q=k;q<n;q+=P){const c=w.cri[q];if(c.x0)continue;const s=w.esp[c.s],g=c.g;c.px=c.x;c.py=c.y;c.a+=.5;
     let i=ix(c.x,c.y);const carne=g[2]>.62;
+    // un animal de rebaño se queda cerca de su pueblo; si el pueblo falta, vuelve al monte
+    let H=null;if(c.d&&!(H=w._V?.get(c.d)))c.d=0;
     // buscar
     let bx=c.x,by=c.y,m=-1e9,presa=null;
-    if(carne&&c.e<130)for(const o of cerca(c.x,c.y)){if(o===c||o.x0||o.s===c.s||o.g[2]>.62&&o.g[0]>g[0]*.7)continue;const d=Math.hypot(dx(c.x,o.x),o.y-c.y);if(d<9&&-d>m){m=-d;presa=o}}
+    let huyo=null;if(!carne){let D=5;for(const o of cerca(c.x,c.y)){if(o.g[2]<=.62||o.x0||o.e>120||o.s===c.s||o.g[0]*1.5<g[0])continue;const d=Math.hypot(dx(c.x,o.x),o.y-c.y);if(d<D){D=d;huyo=o}}}
+    if(carne&&c.e<118)for(const o of(cerca(c.x,c.y).length>5?cerca(c.x,c.y):cercanos(w,c.x,c.y,1))){if(o===c||o.x0||o.s===c.s||o.g[2]>.62&&o.g[0]>g[0]*.7||s.g[4]>.75&&o.g[4]<.3)continue;const d=Math.hypot(dx(c.x,o.x),o.y-c.y);if(d<13&&-d>m){m=-d;presa=o}}
+    // sin nada a la vista, sigue el rastro de la manada más cercana que recuerde
+    let ras=null;if(carne&&!presa&&c.e<118&&n>9){let D=70;for(let t=0;t<14;t++){const o=w.cri[ent(n)];if(o.x0||o.g[2]>.62||(o.g[4]>.75)!==(g[4]>.75))continue;const d=Math.hypot(dx(c.x,o.x),o.y-c.y);if(d<D){D=d;ras=o}}}
     if(presa){const d=-m,paso=1+g[1]*1.6;const ux=dx(c.x,presa.x),uy=presa.y-c.y;
       if(d<=paso+.6){if(az()<.42+g[0]*.35+g[1]*.2-presa.g[8]*.35-presa.g[1]*.12){presa.x0=1;c.e=Math.min(190,c.e+45+presa.g[0]*70);bx=presa.x;by=presa.y}}
       else{bx=c.x+Math.round(ux/d*paso);by=cy(c.y+Math.round(uy/d*paso))}
     }else{m=-1e9;for(let t=0;t<5;t++){const r=1+(g[1]>.6?ent(2):0),x=c.x+ent(3)*r-r,y=c.y+ent(3)*r-r;if(y<1||y>AL-2)continue;const j=ix(x,y);if(!pasa(w,g,j))continue;
-      const v=(carne?az()*60:w.veg[j]*(1-g[2]*.6))-Math.abs(temp(w,j)-tOpt(g))*3-(w.tin[j]?200:0)-(w.fue[j]?160:0)+az()*30;if(v>m){m=v;bx=x;by=y}}}
+      const v=(carne?az()*30-(ras?(Math.abs(dx(ras.x,x))+Math.abs(ras.y-y))*24:0):w.veg[j]*(1-g[2]*.6))-Math.abs(temp(w,j)-tOpt(g))*3-(w.tin[j]?200:0)-(w.fue[j]?160:0)+(huyo?(Math.abs(dx(huyo.x,x))+Math.abs(huyo.y-y))*45:0)+az()*30-(H?Math.max(0,Math.abs(dx(H.x,x))+Math.abs(H.y-y)-3)*34:0);if(v>m){m=v;bx=x;by=y}}}
     const j=ix(bx,by);if(pasa(w,g,j)||s.f===3){if(bx!==c.x)c.v=bx<c.x?1:0;c.x=((bx%AN)+AN)%AN;c.y=by;i=j}
     // gastar y comer
-    const T=Math.abs(temp(w,i)-tOpt(g));c.e-=2.2+g[0]*3+g[1]*1.8+Math.max(0,T-11)*.42;
+    const T=Math.abs(temp(w,i)-tOpt(g));c.e-=(2.2+g[0]*3+g[1]*1.8)*(carne?.42:1)+Math.max(0,T-11)*.42;
     if(!carne&&w.veg[i]>12){const t=Math.min(w.veg[i],20+g[0]*26);w.veg[i]-=t*.55;c.e=Math.min(170,c.e+t*.5*(1.1-g[2]*.6))}
     else if(carne&&g[2]<.8&&w.veg[i]>60){c.e=Math.min(120,c.e+3)}
     if(w.tin[i])c.e-=26;if(w.fue[i])c.e-=30;if(!puede(g,agua(w,i))&&s.f!==3&&w.ob[i]!==O.PUENTE&&w.ob[i]!==O.PUENTEV)c.e-=22;
     if(!L.hambre&&c.e<25)c.e=25;
     if(c.e<=0||(L.muerte&&c.a>32+g[0]*50+(s.mag?120:0))){c.x0=1;if(az()<.05&&!w.ob[i]&&!agua(w,i))w.ob[i]=O.HUESOS;continue}
     // criar
-    if(c.e>88+g[0]*32&&c.a>4+g[0]*8&&az()<(.16+g[5]*.5)*(1-lleno)*(s.pob>n*.3?.45:s.pob<n*.06?1.7:1)*(cerca(c.x,c.y).length>26?.2:1)){
+    if((!H||(H.ani||0)<rebano(w,H))&&c.e>88+g[0]*32&&c.a>4+g[0]*8&&az()<(.16+g[5]*.5)*(H?Math.max(.15,1-lleno):carne?(fieras<n*.09?fieras<n*.03?1.6:.7:0):1-lleno)*(s.pob>n*.3?.45:s.pob<n*.06?1.7:1)*(cerca(c.x,c.y).length>26?.2:1)){
       c.e*=.52;const z=.028*L.evo,h=g.map((v,t)=>lim(v+(az()-.5)*z*(t===7?2.4:1)+(t===6?.0065*L.evo:0),0,1));
-      let e=s;
+      let e=s;if(H){h[8]=lim(h[8]-.012,0,1);h[1]=lim(h[1]-.008,0,1);H.ani=(H.ani||0)+1}
       // de vez en cuando un hijo sale muy distinto: así se abre una rama
       const salto=az()<.0015*L.evo/(1+w.esp.length/60);if(salto){const t=[0,1,2,3,4,5,8][ent(7)],m=(az()<.5?-1:1)*(.24+az()*.14);h[t]=lim(h[t]+(h[t]+m<0||h[t]+m>1?-m:m),0,1);h[7]=(h[7]+.2+az()*.6)%1}
       if(L.evo&&(salto||lejosG(h,s.g)>.21)&&s.pob>9&&w.esp.length<1500&&w.esp.reduce((a,b)=>a+(b.pob>0),0)<34){
         e={id:w.esp.length,k:'',n:palabra(w.len||(w.len=lengua(w.sem)),2),f:mudar(s.f,h),g:[...h],nace:w.anio,pob:0,pico:0,fin:0,pad:s.id+1,des:0,mag:s.mag};w.esp.push(e);
         for(const o of cerca(c.x,c.y))if(o.s===s.id&&!o.x0&&(salto?e.pob<7&&puede(h,agua(w,ix(o.x,o.y))):lejosG(o.g,h)<.17)){if(salto)o.g=h.map(v=>lim(v+(az()-.5)*.03,0,1));o.s=e.id;s.pob--;e.pob++}
         cuento(w,'especie',{e:'#'+e.id,p:'#'+s.id},2,i);w.m.nuevas=(w.m.nuevas||0)+1}
-      const y=criatura(w,e,c.x,c.y,h);y.a=0;y.e=c.e*.8;y.px=c.x;y.py=c.y;
+      const y=criatura(w,e,c.x,c.y,h);y.a=0;y.d=c.d;y.e=c.e*.8;y.px=c.x;y.py=c.y;
     }
   }
   if(k===P-1)w.cri=w.cri.filter(c=>!c.x0);

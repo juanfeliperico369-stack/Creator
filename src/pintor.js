@@ -3,7 +3,7 @@ import{huella,lim}from'./azar.js';
 import{AN,AL,NC,ix,cy,dx,TIPOS,B,O,CAPV,agua}from'./mundo.js';
 import{donde}from'./persona.js';
 import{dibujoDe}from'./suelo.js';
-import{atlas,letras,criaturaImg,genteImg,PALREI,colRei,DECO}from'./dibujos.js';
+import{atlas,letras,criaturaImg,genteImg,barcoImg,PALREI,colRei,DECO}from'./dibujos.js';
 import{ESTILOS,AROS,CIELOS}from'./historia.js';
 import{vivos,ATIENDE}from'./pueblos.js';
 import*as Z from'./luz.js';
@@ -236,9 +236,11 @@ const ALTO=new Uint8Array(64),EMI=new Float32Array(64);for(const[k,h]of[[11,22],
 const DEPIE=k=>k&&!(k<6||k>7&&k<11||k===21||k===23||k===50||k===51||k===53||k===55||k===60);
 
 // postura de cada persona: [paso, armada, carga, herramienta, niñez, mira a la izquierda]
-const HERR=[0,2,1,2,0,3,6,4,0,0,0,7];
+const HERR=[0,2,1,2,0,3,6,4,0,0,0,7,0,0,0,0,0,0,2];
+// quien va por el agua va en barco
+const flota=(w,b,v)=>(b.k===21&&b.ya||b.eje&&w.esp[v.esp].g[4]<.7)&&agua(w,ix(Math.floor(b.x),cy(Math.floor(b.y))));
 function gesto(w,b,T){const an=Math.abs(b.x-b.px)+Math.abs(b.y-b.py)>.015,q=b.ya||b.gol,h=b.ya||b.k===6||b.k===11?HERR[b.k]||0:0;if(Math.abs(b.x-b.px)>.01)b.mi=b.x<b.px?1:0;
-  return[an||q?(T*(q?6:5)+b.id|0)&1:0,b.eje||b.k===14||b.o===8?1:0,b.c||0,h,w.anio-b.nac<14?1:0,b.mi||0]}
+  return[an||q?(T*(q?6:5)+b.id|0)&1:0,b.eje||b.k===14||b.o===8?b.arm?2:1:0,b.c||0,h,w.anio-b.nac<14?1:0,b.mi||0]}
 export class Pintor{
   constructor(cg,c2){this.cg=cg;this.c2=c2;this.x=c2.getContext('2d');this.cam={x:0,y:0,e:30,lon:0,lat:.25};this.est='tinta';this.cielo='noche';this.cal=1.5;this.lente=0;this.quieto=false;this.t=0;this.fx=[];this.tex=new Map();this.nubes=1;this.luz=0;this.tres=0;this.inc=0;this.giro=0;this.ciclo=1;this.hr=.12;this.pz=0;this.sube=0;
     const g=this.g=cg.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'});if(!g)throw Error('webgl');
@@ -360,8 +362,8 @@ export class Pintor{
   gentio(w,C){const v=this.v,g=this.g,T=this.t,s=C.s,M=1800,a=this.bv||(this.bv=new Float32Array(M*32)),R=(C.D*1.5+16)**2;let n=0;
     const cupo=im=>{let i=v.vm.get(im);if(i!=null)return i;if(v.vm.size>255)v.vm.clear();i=v.vm.size;v.vm.set(im,i);const c=this.lam||(this.lam=document.createElement('canvas'));c.width=c.height=32;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,0,0,32,32);g.activeTexture(g.TEXTURE7);g.bindTexture(g.TEXTURE_2D,v.vt);g.texSubImage2D(g.TEXTURE_2D,0,i%16*32,(i>>4)*32,g.RGBA,g.UNSIGNED_BYTE,c);return i};
     const pon=(x,y,im,W,H,z,f)=>{const X=dx(C.tx,x),Y=y-C.ty;if(n>=M||X*X+Y*Y>R||y<0||y>AL)return;const i=cupo(im);for(let q=0;q<4;q++)a.set([C.tx+X,y,q,i,W,H,z,f?1:0],(n*4+q)*8);n++};
-    for(let q=0;q<w.cri.length;q++){const c=w.cri[q];if(c.x0)continue;const e=w.esp[c.s],ph=((w.tick-q)%5+5)%5,k=lim((ph+(this.frac||0))/4,0,1),t=1.2*(.62+c.g[0]*.95);pon(c.px+dx(c.px,c.x)*k+.5,c.py+(c.y-c.py)*k+.5,criaturaImg(e,((T*3+q)|0)&1),t,t,e.f===3||e.f===9?.6-Math.sin(T*3+q)*.12:-t*.12,c.v)}
-    const f=this.frac||0;for(const b of w.gen){if(b.x0||Math.abs(dx(C.tx,b.x))>70)continue;const v=w._V?.get(b.v);if(!v)continue;const r=w.rei[v.r],q=gesto(w,b,T);pon(b.px+dx(b.px,b.x)*f,b.py+(b.y-b.py)*f,genteImg(w.esp[v.esp],colRei(r.c),r.ep,q[0],q[1],q[2],q[3],q[4]),.66,.77,-.05,q[5])}
+    for(let q=0;q<w.cri.length;q++){const c=w.cri[q];if(c.x0)continue;const e=w.esp[c.s],ph=((w.tick-q)%5+5)%5,k=lim((ph+(this.frac||0))/4,0,1),t=1.2*(.62+c.g[0]*.95);pon(c.px+dx(c.px,c.x)*k+.5,c.py+(c.y-c.py)*k+.5,criaturaImg(e,((T*3+q)|0)&1,c.d?1:0),t,t,e.f===3||e.f===9?.6-Math.sin(T*3+q)*.12:-t*.12,c.v)}
+    const f=this.frac||0;for(const b of w.gen){if(b.x0||Math.abs(dx(C.tx,b.x))>70)continue;const v=w._V?.get(b.v);if(!v)continue;const r=w.rei[v.r],q=gesto(w,b,T);if(flota(w,b,v)){pon(b.px+dx(b.px,b.x)*f,b.py+(b.y-b.py)*f,barcoImg(w.esp[v.esp],colRei(r.c),r.ep,b.c,((T*2+b.id)|0)&1),1.25,1.25,-.12,q[5]);continue}pon(b.px+dx(b.px,b.x)*f,b.py+(b.y-b.py)*f,genteImg(w.esp[v.esp],colRei(r.c),r.ep,q[0],q[1],q[2],q[3],q[4]),.66,.77,-.05,q[5])}
     v.vn=n;g.bindBuffer(g.ARRAY_BUFFER,v.vb);g.bufferData(g.ARRAY_BUFFER,a.subarray(0,n*32),g.DYNAMIC_DRAW)}
   escena3(w,C,rf,W,H){const g=this.g,v=this.v,m=v.m;this.texturas(w);
     g.useProgram(v.T);this.luces(v.T);this.lente3(v.T,C,rf);const u=v.T.u;for(const[n,q]of[['tC',0],['tA',1],['tD',2],['tP',3],['tG',4]])g.uniform1i(u(n),q);const st=C.s<36?1:.5;g.uniform2f(u('uO'),Math.floor(C.tx),Math.floor(C.ty));g.uniform1f(u('uSt'),st);g.uniform1f(u('uFoc'),C.F*this.d);g.uniform2f(u('uDim'),W,H);g.uniform1f(u('uT'),this.t);g.uniform1i(u('uE'),ESTILOS.indexOf(this.est));g.uniform1f(u('uLente'),this.lente===1?1:0);g.uniform1f(u('uBor'),this.lente>1?0:1);g.uniform1f(u('uVivo'),1);g.uniform1f(u('uM'),1);g.uniform1f(u('uNub'),w.tipo==='roca'?0:1);g.uniform3f(u('uAtm'),...TIPOS[w.tipo].atm);g.uniform1f(u('uPl'),rf>0&&v.R?1:0);
@@ -393,10 +395,10 @@ export class Pintor{
     const c3=this.C3,cola=[],sol=this.Hh&&this.lente<2&&['tinta','pixel','vector'].includes(this.est)?this.Hh:null;const x=this.x,s=this.casilla(),T=this.t,fase=(w.tick%5+(this.frac||0))/5,W=this.w,H=this.h,ve=(X,Y,m=40)=>X>-m&&X<W+m&&Y>-m&&Y<H+m,texto=this.est==='texto';
     if(s>4.5&&!texto&&!c3){const z=Math.max(9,s*1.15);
       for(let q=0;q<w.cri.length;q++){const c=w.cri[q];if(c.x0)continue;const e=w.esp[c.s],ph=((w.tick-q)%5+5)%5,k=lim((ph+(this.frac||0))/4,0,1),dX=dx(c.px,c.x);const[X,Y,pr]=this.aPantalla(c.px+dX*k+.5,c.py+(c.y-c.py)*k+.5,1);if(!ve(X,Y))continue;
-        const t=pr*z*(.62+c.g[0]*.95),im=criaturaImg(e,((T*3+q)|0)&1),br=e.f===3||e.f===9?(Math.sin(T*3+q)*s*.12-s*.35)*pr:0;if(t>5)cola.push([pr,im,X,Y,t,t,.7,br,c.v])}
+        const t=pr*z*(.62+c.g[0]*.95),im=criaturaImg(e,((T*3+q)|0)&1,c.d?1:0),br=e.f===3||e.f===9?(Math.sin(T*3+q)*s*.12-s*.35)*pr:0;if(t>5)cola.push([pr,im,X,Y,t,t,.7,br,c.v])}
       // cada quien, donde de verdad está y con lo que lleva
       if(s>7){const f=this.frac||0;for(const b of w.gen){if(b.x0)continue;const[X,Y,pr]=this.aPantalla(b.px+dx(b.px,b.x)*f,b.py+(b.y-b.py)*f);if(!ve(X,Y))continue;const v=w._V?.get(b.v);if(!v)continue;const r=w.rei[v.r],q=gesto(w,b,T),g=s*.66*pr,im=genteImg(w.esp[v.esp],colRei(r.c),r.ep,q[0],q[1],q[2],q[3],q[4]);
-        if(b.eje&&agua(w,ix(Math.floor(b.x),cy(Math.floor(b.y))))&&w.esp[v.esp].g[4]<.7){x.fillStyle='#17132a';x.fillRect(X-g*.6,Y-g*.02,g*1.2,g*.3);x.fillStyle='#8a5a3a';x.fillRect(X-g*.5,Y+g*.03,g,g*.16)}
+        if(flota(w,b,v)){const z=s*1.3*pr;cola.push([pr,barcoImg(w.esp[v.esp],colRei(r.c),r.ep,b.c,((T*2+b.id)|0)&1),X,Y,z,z,.8,0,q[5]]);continue}
         cola.push([pr,im,X,Y,g,g*1.16,.862,0,q[5]])}}
     }
     this.seres(cola,sol);

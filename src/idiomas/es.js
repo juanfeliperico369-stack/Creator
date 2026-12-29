@@ -64,7 +64,7 @@ c_noche:'Noche',c_aurora:'Aurora',c_brasa:'Brasa',c_niebla:'Niebla',c_pagina:'P�
 q_silencio:'Aire',q_cuna:'Cuna',q_tambor:'Tambor',q_engranaje:'Engranaje',q_orbita:'Órbita',q_coro:'Coro',
 a_nada:'Ninguno',a_anillo:'Anillo',a_lunas:'Tres lunas',a_corona:'Corona de sol',a_cinta:'Cinta',a_ojo:'Ojo',
 ti:['Recién llegado','Quien anota','Quien riega','Vecino del fuego','Oído paciente','Mediador','Dos verdades','Jardinero cansado','Farero'],
-ht:['Escultor','Tormenta','Jardinero','Arca llena','Quince formas','Enciclopedia viva','Darwin sonríe','Árbol inmenso','Continente habitado','Sin sitio libre','Torre de Babel','Mosaico','Multitud','Humo y hierro','Viajeros','Muy querido','Casi una certeza','Fiesta larga','Cuatro siglos de paz','Dios discreto','Buen oído','Diez veces dos tablas','Mesa redonda','Diáspora','Jardín completo','Pangea','Esmeralda','Diez miradas','Eternidad corta','Lluvia de piedras','Manos a la obra','Piedra querida','Buenas cercas','Tres a cero'],
+ht:['Escultor','Tormenta','Jardinero','Arca llena','Quince formas','Enciclopedia viva','Darwin sonríe','Árbol inmenso','Continente habitado','Sin sitio libre','Torre de Babel','Mosaico','Multitud','Humo y hierro','Viajeros','Muy querido','Casi una certeza','Fiesta larga','Cuatro siglos de paz','Dios discreto','Buen oído','Diez veces dos tablas','Mesa redonda','Diáspora','Jardín completo','Pangea','Esmeralda','Diez miradas','Eternidad corta','Lluvia de piedras','Manos a la obra','Piedra querida','Buenas cercas','Tres a cero','Arca con cerca','Mil velas'],
 // ajustes
 idioma:'Idioma',texto:'Tamaño del texto',contraste:'Alto contraste',quieto:'Menos movimiento',musica:'Música',efectos:'Efectos',vibrar:'Vibración',calidad:'Dibujo',baja:'Liviano',media:'Medio',alta:'Fino',nombres:'Mostrar nombres',zurdo:'Botones a la izquierda',lento:'Modo tranquilo',lentoD:'Pausa sola cuando pasa algo importante.',lector:'Leer la crónica en voz alta',datos:'Tu partida',exportar:'Guardar copia',importar:'Abrir copia',importado:'Partida abierta',malArchivo:'Ese archivo no es una partida de este juego.',guardado:'Guardado',lentes:'Lentes',le0:'Normal',le1:'Reinos',le2:'Temperatura',le3:'Humedad',menuP:'Volver al inicio',privado:'Todo queda en tu equipo. El juego no recoge nada.',version:'Versión {v}',
 anuncioD:'También lo hacemos nosotros',like:'Like Book|Abres tu libro y la app te lo prepara: cómo se ve, cómo suena y qué lo rodea.',like2:'Like Music|Tu música en tu equipo, con letra, mapa de géneros y estudio.',visitar:'Mirar',donar:'Donar',
@@ -179,11 +179,15 @@ g_ham:'Pasa hambre',
 g_si:'Come todos los días',
 g_son:'Cada figura representa a unas {n} personas.',
 g_gran:'Granero',
-g_mat:'Leña y piedra',
+g_reb:'Rebaño',
+c_guerram:'{r} no tiene metal y {s} sí. Entraron en guerra.',c_vetafin:'Se acabó la veta de {v}. Queda el hueco.',c_doma:'{r} aprendió a vivir con animales: primero, {e}.',c_ruta:'Un barco de {r} llegó por primera vez a {s}.',c_naufragio:'Un barco de {v} no volvió.',c_pestemar:'La peste llegó a {v} en un barco.',
+o_domados:'Doma {n} animales',
+o_viajes:'Completa {n} viajes en barco',
+g_mat:'Leña, piedra y metal',
 g_obra:'En construcción',
 g_vive:'De qué vive',
 h_cae:'Se fue antes de tiempo, a los {n} años. En {v} dejaron su puerta abierta.',
-g_o:['Sin oficio','Siembra','Corta leña','Pica piedra','Construye','Caza','Pesca','Comercia','Vigila','Cuida el templo','En la niñez'],
-g_t:['Está pensando qué hacer.','Trabaja la tierra.','Va por ese árbol.','Saca piedra.','Lleva material a la obra.','Levanta una pared.','Sigue un rastro.','Espera a que piquen.','Vuelve al pueblo.','Va a vender a otro pueblo.','Reza.','¡Apaga el fuego!','¡Huye!','Marcha a la guerra.','Pelea por su vida.','Juega.','Da una vuelta.','Descansa en casa.'],
-g_c:['Nada','Grano','Leña','Piedra','Carne','Pescado','Mercancía']
+g_o:['Sin oficio','Siembra','Corta leña','Pica piedra','Construye','Caza','Pesca','Comercia','Vigila','Cuida el templo','Pastorea','En la niñez'],
+g_t:['Está pensando qué hacer.','Trabaja la tierra.','Va por ese árbol.','Saca piedra.','Lleva material a la obra.','Levanta una pared.','Sigue un rastro.','Espera a que piquen.','Vuelve al pueblo.','Va a vender a otro pueblo.','Reza.','¡Apaga el fuego!','¡Huye!','Marcha a la guerra.','Pelea por su vida.','Juega.','Da una vuelta.','Descansa en casa.','Saca metal de la veta.','Se gana la confianza de un animal.','Ordeña.','Va en barco a otro puerto.'],
+g_c:['Nada','Grano','Leña','Piedra','Carne','Pescado','Mercancía','Metal','Leche']
 };
