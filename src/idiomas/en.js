@@ -119,5 +119,6 @@ o_obras:'{n} works of yours in one world',
 o_adoradas:'Have {n} of your works worshipped',
 h_obra:'Dawn came and there was something nobody in town had built. Touched the stone: it was warm.',
 h_visita:'Walked to {m} and left something small there. Would not say what.',
+llenar:'Full screen',salir:'Quit game',
 obraS:['They worship it','They fear it','They use it','They study it','They want it down']
 };

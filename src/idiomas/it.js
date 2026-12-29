@@ -119,5 +119,6 @@ o_obras:'{n} tue opere in un mondo',
 o_adoradas:'Che adorino {n} tue opere',
 h_obra:'All’alba c’era un’opera che nessuno del villaggio aveva fatto. La pietra era tiepida.',
 h_visita:'Va fino a {m} e lascia una cosa piccola. Non dice quale.',
+llenar:'Schermo intero',salir:'Esci dal gioco',
 obraS:['La adorano','La temono','La usano','La studiano','Vogliono abbatterla']
 };

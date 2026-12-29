@@ -134,5 +134,6 @@ o_obras:'{n} obras tuyas en un mundo',
 o_adoradas:'Que adoren {n} obras tuyas',
 h_obra:'Amaneció y había una obra que nadie del pueblo hizo. Tocó la piedra: estaba tibia.',
 h_visita:'Fue hasta {m} y dejó algo pequeño. No dijo qué.',
+llenar:'Pantalla completa',salir:'Salir del juego',
 obraS:['La adoran','La temen','La usan','La estudian','La quieren tumbar']
 };

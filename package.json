@@ -1,12 +1,13 @@
 {
   "name": "god-of-the-existence",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "nombre": "God of the Existence",
   "private": true,
   "type": "module",
   "description": "Un juego de dioses: dibuja mundos, siembra vida y mira cómo escriben su historia.",
   "scripts": {
     "construir": "node tools/construir.mjs",
+    "escritorio": "node tools/escritorio.mjs",
     "todo": "node tools/todo.mjs",
     "prueba": "node --test pruebas/unidad.mjs"
   },

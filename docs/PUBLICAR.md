@@ -17,4 +17,6 @@
 
 **Donaciones:** solo en la web. Google Play exige su propio sistema de cobro para bienes digitales; por eso el enlace no debe ir en Android.
 
-**Steam:** hace falta un ejecutable (Tauri o Electron alrededor de `God-of-the-Existence.html` con el canal `premium`) y probarlo en Windows. Steam pide declarar el contenido hecho con IA: responde con la verdad.
+**Computador:** `npm i --no-save @electron/packager@20 && npm run escritorio` deja en `dist/` los .zip de Windows, Mac (dos) y Linux. Cada uno trae `LEEME.txt`. Sin firma de pago, Windows y Mac muestran una advertencia: se quita con un certificado de firma en Windows y con la cuenta de Apple en Mac.
+
+**Steam:** ya hay ejecutable; cambia el canal `pc` por `premium` en `tools/escritorio.mjs`, pruébalo en Windows y sube la carpeta. Faltan la cuenta de Steamworks (US$100), los logros y las imágenes de la tienda. Steam pide declarar el contenido hecho con IA: responde con la verdad.

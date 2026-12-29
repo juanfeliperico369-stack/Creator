@@ -119,5 +119,6 @@ o_obras:'{n} obras suas em um mundo',
 o_adoradas:'Que adorem {n} obras suas',
 h_obra:'Amanheceu e havia uma obra que ninguém do povoado fez. Tocou a pedra: estava morna.',
 h_visita:'Foi até {m} e deixou algo pequeno. Não disse o quê.',
+llenar:'Tela cheia',salir:'Sair do jogo',
 obraS:['Adoram','Temem','Usam','Estudam','Querem derrubar']
 };

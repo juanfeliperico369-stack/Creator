@@ -1,4 +1,4 @@
-# Relevo · 29‑dic‑2026 · versión 1.3.0
+# Relevo · 29‑dic‑2026 · versión 1.3.1
 
 ## Prompt maestro (cópialo en la IA que siga)
 
@@ -13,11 +13,13 @@
 > **Trabaja así:** haz el siguiente punto de «Lo que sigue», comprueba con `npm run construir && npm run prueba`, juega lo que tocaste, actualiza `PEDIDOS.md`, `BITACORA.md` y este relevo, y entrega. Investiga antes de diseñar. Di con honestidad lo que no probaste. Si algo depende del autor, déjalo en `PREGUNTAS.md` y sigue con lo demás.
 
 ## Dónde quedó
-El juego está completo de principio a fin, en nueve idiomas, con página, APK y AAB firmados, y todos los documentos. La 1.2.0 está en `main` y en la página pública; la 1.3.0, en la rama `claude/eager-johnson-7e9yev` hasta que el autor apruebe unirla. El botón de Android lleva a Releases, que sigue vacío: lo debe subir el autor.
+El juego está completo de principio a fin, en nueve idiomas, con página, APK y AAB firmados, y todos los documentos. La 1.3.0 está en `main` (PR 3) y en la página pública. La 1.3.1 (versión de computador; el juego es igual) está en la rama `claude/eager-johnson-7e9yev`. El botón de Android lleva a Releases, que sigue vacío: lo debe subir el autor.
 
 **Luz y 3D (1.2.0):** `src/luz.js` tiene los sombreadores y la hora; `src/pintor.js`, la cámara. Tres niveles (`P.luz` 0, 1, 2); con 0 se usa el dibujo clásico y también si un sombreador falla. Si el equipo va lento, baja solo.
 
 **Obras (1.3.0):** `src/obras.js`. `poner` construye, `pulso` corre cada seis años, `leer` decide el significado, `conmover` salva la que iban a tumbar. Cada obra guarda sus casillas y su `ve` (reino → lectura). `sanar` limpia partidas ajenas. Las casillas son 55–60 del atlas.
+
+**Computador (1.3.1):** `escritorio/` y `tools/escritorio.mjs`. El origen `juego://existence` no se cambia nunca: ahí viven las partidas.
 
 **Comprobado:** 33 pruebas (niveles, poderes, mil años en los 11 tipos de mundo, guardar y abrir, idiomas); un recorrido en navegador sin errores; la firma del APK.
 
@@ -27,7 +29,7 @@ El juego está completo de principio a fin, en nueve idiomas, con página, APK y
 1. Instalar el APK en dos celulares, uno modesto. Mirar calor, fluidez, botón atrás, guardar y abrir copia.
 2. Subir el APK a Releases (el autor; desde la nube no se permite).
 3. Jugar los cien niveles a mano. El jugador automático (`node pruebas/niveles.mjs 1 280 t`) ya llegó al 100 en tres partidas distintas, en 25 a 46 minutos a velocidad ×8 (una persona tardará bastante más).
-4. Fase 7: ejecutable de escritorio y Steam (`PUBLICAR.md`).
+4. Abrir los ejecutables en Windows y Mac reales; después, Steam (`PUBLICAR.md`).
 5. Anuncios y compras, cuando existan las cuentas.
 6. La primera propuesta que escoja el autor.
 

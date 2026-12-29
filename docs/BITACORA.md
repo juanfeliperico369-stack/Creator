@@ -6,3 +6,5 @@
 - **29‑dic‑2026 · 1.2.0.** Luz y volumen, día y noche y vista 3D con el mismo dibujo. Nuevo `src/luz.js`. Ajustes «Luz y volumen» y «Día y noche». El dibujo clásico sigue disponible.
 - **29‑dic‑2026.** 1.2.0 unida a `main` (PR 2) y publicada en la página.
 - **29‑dic‑2026 · 1.3.0.** Construyes tú: puente, muralla, santuario, estatua y faro, con 25 lecturas en nueve idiomas. Nuevo `src/obras.js`. La fe que piden los niveles ya no crece hasta un valor casi inalcanzable (atascaba el 40 en una partida).
+- **29‑dic‑2026.** 1.3.0 unida a `main` (PR 3).
+- **29‑dic‑2026 · 1.3.1.** Versión de computador para Windows, Mac y Linux, sin internet y con guardado al cerrar. Probada en Linux.

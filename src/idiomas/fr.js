@@ -119,5 +119,6 @@ o_obras:'{n} de tes ouvrages dans un monde',
 o_adoradas:'Que {n} de tes ouvrages soient adorés',
 h_obra:'Au lever du jour, il y avait un ouvrage que personne du village n’avait fait. La pierre était tiède.',
 h_visita:'Va jusqu’à {m} et y laisse une petite chose. Ne dit pas quoi.',
+llenar:'Plein écran',salir:'Quitter le jeu',
 obraS:['On l’adore','On le craint','On s’en sert','On l’étudie','On veut l’abattre']
 };
