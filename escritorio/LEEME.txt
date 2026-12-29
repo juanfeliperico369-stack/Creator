@@ -1,0 +1,42 @@
+GOD OF THE EXISTENCE
+OneZero (Infinite Tree)
+
+No necesita instalación, internet ni cuenta. Descomprime toda la carpeta antes de abrir el juego.
+
+WINDOWS (10 o más nuevo)
+  Abre «God of the Existence.exe».
+  Si aparece «Windows protegió su PC»: Más información > Ejecutar de todas formas.
+  Sale porque el juego todavía no tiene firma de pago.
+
+MAC
+  AppleSilicon es para M1 o más nuevo; Intel, para los anteriores.
+  Abre el juego una vez. Si macOS lo detiene: Ajustes del Sistema > Privacidad y seguridad > Abrir igualmente.
+
+LINUX (64 bits)
+  Abre «god-of-the-existence».
+  Si no arranca y habla de «sandbox», ejecuta esto dentro de la carpeta:
+    sudo chown root chrome-sandbox && sudo chmod 4755 chrome-sandbox
+
+F11: pantalla completa. La partida se guarda sola, también al cerrar.
+Tus partidas quedan solo en tu computador. Haz copias desde Ajustes > Guardar copia.
+
+---------------------------------------------------------------
+
+No install, internet or account needed. Unzip the whole folder before opening the game.
+
+WINDOWS (10 or newer)
+  Open "God of the Existence.exe".
+  If you see "Windows protected your PC": More info > Run anyway.
+  It shows up because the game does not have a paid signature yet.
+
+MAC
+  AppleSilicon is for M1 or newer; Intel is for older Macs.
+  Open the game once. If macOS stops it: System Settings > Privacy & Security > Open Anyway.
+
+LINUX (64-bit)
+  Open "god-of-the-existence".
+  If it does not start and mentions "sandbox", run this inside the folder:
+    sudo chown root chrome-sandbox && sudo chmod 4755 chrome-sandbox
+
+F11: full screen. The game saves itself, also when you close it.
+Your saves stay on your computer only.

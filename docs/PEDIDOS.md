@@ -18,7 +18,7 @@ Estados: **Completado** · **En proceso** · **No completado** (con motivo) · *
 | Desbloquear todo por US$5 y cosméticos de pago | No completado | Falta la cuenta de Play Console para crear los productos y conectar los cobros |
 | Donación | En proceso | El botón aparece al poner el enlace en `config.json`: **Del autor** |
 | Web gratis con todo desbloqueado | Completado | Publicada: https://juanfeliperico369-stack.github.io/Creator/ |
-| Descarga para Windows, Mac y Linux | En proceso | Un HTML que abre en cualquier navegador. No hay ejecutable nativo; hace falta para Steam (fase 7) |
+| Descarga para Windows, Mac y Linux | En proceso | Ejecutables desde la 1.3.1. Probado en Linux; falta abrirlos en Windows y Mac reales, y que el autor los suba a Releases |
 | APK y AAB firmados | Completado | Compilados y con firma verificada. **Sin probar en un celular real.** Falta que el autor suba el APK a Releases |
 | iOS | No completado | Exige un Mac y cuenta de Apple. Hoy: agregar a inicio desde Safari |
 | Versión de pago sin anuncios | En proceso | El canal `premium` existe en el código; falta el empaque de cada tienda |
@@ -30,6 +30,8 @@ Estados: **Completado** · **En proceso** · **No completado** (con motivo) · *
 | Seguir a una persona, ruinas con memoria y planetas por archivo | Completado | Versión 1.1.0 |
 | Recursos de renderizado (28‑dic): luz, materiales, cielo, 3D y acabado sin perder el cómic | Completado | Versión 1.2.0. El detalle, uno por uno, en `ARTE.md`. Falta medirlo en celulares reales |
 | Construir tú: puente, muralla, santuario, estatua y faro, con interpretación de cada reino | Completado | Versión 1.3.0 |
+| Que la simulación funcione a fondo y no sea un dibujo (29‑dic, con WorldBox como referencia de comportamiento) | Completado | Versión 1.4.0, `src/gente.js`. Todo es código y arte propios. Falta medirlo en celulares |
+| Dioses vecinos y religiones que se dividen | Completado | Versión 1.4.0, `src/vecino.js` |
 | Página oficial | Completado | Español e inglés |
 | Documentos pedidos | Completado | Lista en `README.md` |
 | Todo el proyecto en un HTML | Completado | `npm run todo` |

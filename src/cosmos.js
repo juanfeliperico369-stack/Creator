@@ -4,7 +4,9 @@ import{crearMundo,celdas,capas,CAPAS,NC,ix,agua,TIPOS,cuento,rehacerBiomas,fijar
 import{vivir,censo,especieDe,criatura}from'./vida.js';
 import{anio,mover,nuevoReino,fundar,vivos,terreno,epoca,construir}from'./pueblos.js';
 import{vivirAnio}from'./persona.js';
+import{vivirGente,censoGente,plegar,desplegar}from'./gente.js';
 import{pulso,sanar}from'./obras.js';
+import{vecindad,sanarVec}from'./vecino.js';
 import{caidas,tinta,PODERES}from'./poderes.js';
 import{NIVELES,EXTRA,CUENTA,HITOS,DE_FABRICA,TODO,nivelInfinito,precio}from'./historia.js';
 export const MAXM=9;
@@ -21,8 +23,8 @@ export const tiene=k=>!!U.tengo[k];
 export const aliMax=()=>60+Math.min(100,U.niv)*1.4;
 
 // ── tiempo ──
-function latido(w){w.tick++;celdas(w);vivir(w);if(w.vil.length||w.eje.length||w.nav.length)mover(w);if(w.caen||w._dil)caidas(w);
-  if(w.tick%10===0){w.anio++;censo(w);anio(w,U);pulso(w);if(U.sigo)vivirAnio(U.sigo,w);if(w.leyes.tinta&&az()<.004*w.leyes.tinta)tinta(w,ent(AN),10+ent(AL-20),2);if(w.sal){for(const r of w.sal)zarpar(w,r);w.sal=null}}}
+function latido(w){w.tick++;celdas(w);vivir(w);if(w.vil.length||w.eje.length||w.nav.length)mover(w);if(w.gen.length||w.vil.length)vivirGente(w);if(w.caen||w._dil)caidas(w);
+  if(w.tick%10===0){w.anio++;censo(w);censoGente(w);anio(w,U);pulso(w);vecindad(w,U);if(U.sigo)vivirAnio(U.sigo,w);if(w.leyes.tinta&&az()<.004*w.leyes.tinta)tinta(w,ent(AN),10+ent(AL-20),2);if(w.sal){for(const r of w.sal)zarpar(w,r);w.sal=null}}}
 export function avanzar(n){const f=U.mundos[U.foco];for(let k=0;k<n;k++){if(f)latido(f);U.frac++;const o=U.mundos[U.frac%Math.max(4,U.mundos.length)];if(o&&o!==f){o.ligero=1;latido(o)}}if(f)f.ligero=0;
   for(const w of U.mundos)if(w.roto&&++w.roto>40){U.mundos.splice(U.mundos.indexOf(w),1);U.foco=Math.min(U.foco,U.mundos.length-1);U.ex.push(w.lug);suma('rotos')}}
 export function respirar(s){let g=.9;for(const w of U.mundos)g+=(w.m.fe||0)*.012+Math.min(.5,(w.m.especies||0)*.04);U.al=U.modo==='libre'?aliMax():Math.min(aliMax(),U.al+g*s);U.jug+=s}
@@ -44,7 +46,7 @@ export function cuantoLlevo(k,x){
     case'usar':return sm(w=>w.m.act[x])+(U.c['ido_'+x]||0);
     case'tierra':return mx(w=>w.m.tierra)*100;case'verde':return mx(w=>w.m.verde)*100;
     case'especies':return mx(w=>w.m.especies);case'bichos':return mx(w=>w.m.bichos);
-    case'nuevas':case'plegarias':case'mandatos':case'despiertas':case'paces':case'alianzas':case'templos':case'adoradas':return sm(w=>w.m[k]);
+    case'nuevas':case'plegarias':case'mandatos':case'despiertas':case'paces':case'alianzas':case'templos':case'adoradas':case'pactos':case'retos':return sm(w=>w.m[k]);
     case'obras':return mx(w=>w.obr?.length);case'villas':return mx(w=>w.m.villas);case'reinos':return mx(w=>w.m.reinos);case'pob':return sm(w=>w.m.pob);
     case'epoca':return mx(w=>w.m.epoca);case'fe':return mx(w=>w.m.villas>1?w.m.fe:0);case'fel':return mx(w=>w.m.villas>1?w.m.fel:0);
     case'paz':return mx(w=>w.m.reinos>1?w.m.paz:0);case'calla':return mx(w=>w.m.villas?w.calla:0);
@@ -79,15 +81,15 @@ export function olvidar(w){for(const k in w.m.act)U.c['ido_'+k]=(U.c['ido_'+k]||
 // ── guardar ──
 const b64=a=>{let s='';for(let i=0;i<a.length;i+=8190)s+=String.fromCharCode(...a.subarray(i,i+8190));return btoa(s)};
 const de64=s=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a};
-const NO=new Set(['due','bio','fx','luz','_t','_v','_k','_h','sal','pos','ligero']);
-export function empacar(u=U){return JSON.stringify({...u,fx:undefined,mundos:u.mundos.map(w=>{const o={};for(const k in w)if(!NO.has(k)&&!CAPAS.includes(k))o[k]=w[k];o.cri=w.cri.filter(c=>!c.x0).map(c=>[c.x,c.y,Math.round(c.e),Math.round(c.a),c.s,...c.g.map(v=>Math.round(v*999))]);o.L=CAPAS.map(k=>b64(new Uint8Array(w[k].buffer)));return o})})}
+const NO=new Set(['_V','due','bio','fx','luz','_t','_v','_k','_h','sal','pos','ligero']);
+export function empacar(u=U){return JSON.stringify({...u,fx:undefined,mundos:u.mundos.map(w=>{const o={};for(const k in w)if(!NO.has(k)&&!CAPAS.includes(k))o[k]=w[k];o.cri=w.cri.filter(c=>!c.x0).map(c=>[c.x,c.y,Math.round(c.e),Math.round(c.a),c.s,...c.g.map(v=>Math.round(v*999))]);o.gen=plegar(w);o.L=CAPAS.map(k=>b64(new Uint8Array(w[k].buffer)));return o})})}
 // Una partida puede venir de otra persona: nada de lo que trae puede volverse código en la pantalla.
 const limpia=(k,v)=>typeof v==='string'&&k!=='L'?v.replace(/[<>]/g,'').replace(/"/g,'”'):v;
 // Un solo planeta, para compartirlo.
 export const empacarMundo=w=>empacar({v:1,tengo:{},planeta:1,mundos:[w]});
 export function recibirMundo(t){const u=desempacar(t);if(!u.planeta||!u.mundos[0])throw Error('planeta');if(U.mundos.length>=MAXM)return null;const w=u.mundos[0],us=new Set(U.mundos.map(m=>m.lug));w.id=Math.max(0,...U.mundos.map(m=>m.id),...U.ex)+1+w.id;fijarSeq(w.id+1);let l=0;while(us.has(l))l++;w.lug=l;w.pos=lugar(l);U.mundos.push(w);return w}
 export function desempacar(t){const u=JSON.parse(t,limpia);if(!u||u.v!==1||!Array.isArray(u.mundos)||!u.tengo)throw Error('partida');
-  u.mundos=u.mundos.slice(0,MAXM).map(o=>{const w=o,L=o.L;delete w.L;if(!TIPOS[w.tipo])w.tipo='templado';capas(w);CAPAS.forEach((k,i)=>{new Uint8Array(w[k].buffer).set(de64(L[i]).subarray(0,NC))});w.cri=o.cri.map(c=>({x:c[0],y:c[1],px:c[0],py:c[1],e:c[2],a:c[3],s:c[4],g:c.slice(5).map(v=>v/999),v:0}));w.pos=lugar(w.lug);fijarSeq(w.id+1);sanar(w);rehacerBiomas(w);terreno(w);
+  u.mundos=u.mundos.slice(0,MAXM).map(o=>{const w=o,L=o.L;delete w.L;if(!TIPOS[w.tipo])w.tipo='templado';capas(w);CAPAS.forEach((k,i)=>{new Uint8Array(w[k].buffer).set(de64(L[i]).subarray(0,NC))});w.cri=o.cri.map(c=>({x:c[0],y:c[1],px:c[0],py:c[1],e:c[2],a:c[3],s:c[4],g:c.slice(5).map(v=>v/999),v:0}));w.pos=lugar(w.lug);fijarSeq(w.id+1);desplegar(w);sanar(w);sanarVec(w);rehacerBiomas(w);terreno(w);
     for(const r of w.rei)if(r.lid)r.lid=w.not.find(n=>n.id===r.lid.id&&n.n===r.lid.n)||r.lid;return w});
   // quien ya pasó un nivel que hoy regala una obra, la recibe
   for(const n in EXTRA)if(u.niv>+n||u.tengo['p:grieta']&&u.modo==='libre')u.tengo[EXTRA[n]]=1;return u}

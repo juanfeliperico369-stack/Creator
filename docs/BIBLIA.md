@@ -34,6 +34,19 @@ Escoges un poder → tocas el mundo → gastas Aliento → el mundo responde →
 | **Día y noche** | Un día dura 110 segundos. Es solo visual; se apaga en Ajustes |
 | **Crónica** | Todo lo importante queda escrito y se exporta como libro |
 
+### La gente (1.4)
+Nada de lo que ves es adorno. Cada figura representa a un grupo de personas y vive así:
+- **Oficios:** siembra, corta leña, pica piedra, construye, caza, pesca, comercia, vigila y cuida el templo. Cada pueblo reparte los oficios según lo que le falta.
+- **Comida:** sale de un campo, un animal o la orilla, y llega cargada al granero. Si el granero se vacía, hay hambre y muere gente.
+- **Obras:** primero estacas, luego material cargado a mano, luego martillazos. Sin leña ni piedra no hay casa.
+- **Huellas:** quedan tocones donde talaron, campos donde sembraron y caminos donde pasan mucho.
+- **Peligros:** el fuego quema cosechas y casas de madera, y los vecinos corren a apagarlo. Las fieras con hambre atacan.
+- **Guerra:** van los adultos del pueblo, que dejan de trabajar. Gana quien queda en pie.
+- **Tocar a alguien** muestra su nombre, oficio, tarea, carga y salud, y deja seguir su vida.
+
+### Dioses vecinos (1.4)
+Otra voz llega a los mundos poblados y hace milagros a su modo: cuida, juzga, juega o enseña. Se le puede saludar, retar, proponer un pacto o despedir.
+
 ## Poderes (36)
 - **Tierra:** subir, bajar, montaña, subir el mar, bajar el mar, terremoto, volcán.
 - **Clima:** lluvia, sol, calor, frío, rayo.
@@ -56,6 +69,9 @@ Cien niveles en diez temporadas; cada uno entrega algo. Hay 32 hitos. Las cinco 
 | `src/vida.js` | Animales, genes y especies |
 | `src/pueblos.js` | Aldeas, reinos, épocas, diplomacia y fe |
 | `src/poderes.js` | Los 36 poderes |
+| `src/gente.js` | Cada persona: oficio, tarea, carga, comida, combate |
+| `src/suelo.js` | Qué se ve en cada casilla (árbol, roca, casa) |
+| `src/vecino.js` | El dios vecino y su trato contigo |
 | `src/obras.js` | Lo que construyes y cómo lo lee cada reino |
 | `src/historia.js` | Niveles, hitos y catálogo de premios |
 | `src/cosmos.js` | El universo, las metas, guardar y abrir |

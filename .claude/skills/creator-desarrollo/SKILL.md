@@ -17,3 +17,8 @@ description: Trabajar en God of the Existence (repositorio Creator), el juego de
 
 ## No hacer
 Dependencias en el juego, llamadas a internet, arte ajeno, anuncios fuera del final de nivel, editar `dist/`, guardar secretos.
+
+## La gente (desde la 1.4.0)
+- Nada de lo que se ve puede ser solo dibujo: si una figura carga leña, la leña salió de un árbol y llega a un almacén.
+- `src/gente.js` tiene personas, tareas y combate; `src/suelo.js`, lo que hay en cada casilla. Las personas se crean solo con `cuerpo(...)`, con todos los campos, para no perder velocidad.
+- Después de tocar la economía corre `node pruebas/niveles.mjs 1`, `2` y `3`: los cien niveles deben ganarse sin TOPE.
