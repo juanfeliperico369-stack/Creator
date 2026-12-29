@@ -87,7 +87,7 @@ void main(){
   float luz=a.b;
   if(det>.01&&uE!=6){float mn=uE==5?23.5:1.5;vec2 f=fract(t);vec4 me=ta(t);float k=floor(me.r*255.+.5);
 #ifdef TRES
-    if(!(k<5.5||(k>7.5&&k<10.5)||k==21.||k==23.||k==50.||k==51.||k==53.))k=0.;
+    if(!(k<5.5||(k>7.5&&k<10.5)||k==21.||k==23.||k==50.||k==51.||k==53.||k==55.||k==60.))k=0.;
 #endif
     if(k>mn){float yy=8.+f.y*16.;if(k>20.5&&k<22.5)yy=clamp(yy+floor(sin(uT*1.6+floor(t.x)+floor(t.y)*2.)*1.5),8.,23.9);vec4 d=deco(k,vec2(f.x*16.,yy));float al=k>20.5&&k<21.5?.4:1.;col=mix(col,d.rgb,step(.5,d.a)*det*al);if(d.a>.5)kd=k;}
 #ifndef TRES
@@ -126,10 +126,10 @@ void main(){
   float l=lum(col);
   if(uE==2){vec3 pa=vec3(.93,.83,.63);float ra=ag2&&dm>-24.?step(.62,fract(t.y*(ptx>6.?2.:1.)))*.16*(1.+dm/24.):0.;float mm=ag2?.96:mix(.62,1.05,smoothstep(.15,.8,l));vec3 ti=mix(pa,col,.2);col=ti*mm-ra;col=mix(col,vec3(.34,.2,.12),lin);col*=.94+.1*hs(floor(gl_FragCoord.xy*.5));}
   else if(uE==3){float li=l*(ag2?1.1:.95)*sh;sh=1.;float fr=pow(2.,floor(log2(ptx/4.5)));float s=abs(fract((t.y+sin(t.x*.6)*.25+t.x*(ag2?0.:.35))*fr)-.5)*2.;float v=step(s,li*1.15);col=mix(ink,vec3(.95,.95,.92),v);if(lin>.5)col=ink;}
-  else if(uE==4){float cn=abs(fract(h*(ag2?18.:26.))-.5);float w2=.07+.35/max(ptx,1.);float v=1.-smoothstep(w2*.4,w2,cn);vec3 lz=ag2?vec3(.1,.42,.95):mix(vec3(.1,1.,.75),vec3(1.,.25,.7),clamp(dm/90.,0.,1.));vec3 b=vec3(.02,.015,.07)+col*.13;col=b+lz*v*.85+lz*lin*.8;if(det>.01){float k=floor(ta(t).r*255.+.5);if(k>23.5&&k<46.5)col+=l*vec3(1.,.8,.3)*.8;}if(g>0.)col+=texture2D(tP,vec2((g+.5)/64.,.5)).rgb*.16;}
+  else if(uE==4){float cn=abs(fract(h*(ag2?18.:26.))-.5);float w2=.07+.35/max(ptx,1.);float v=1.-smoothstep(w2*.4,w2,cn);vec3 lz=ag2?vec3(.1,.42,.95):mix(vec3(.1,1.,.75),vec3(1.,.25,.7),clamp(dm/90.,0.,1.));vec3 b=vec3(.02,.015,.07)+col*.13;col=b+lz*v*.85+lz*lin*.8;if(det>.01){float k=floor(ta(t).r*255.+.5);if((k>23.5&&k<46.5||k>54.5))col+=l*vec3(1.,.8,.3)*.8;}if(g>0.)col+=texture2D(tP,vec2((g+.5)/64.,.5)).rgb*.16;}
   else if(uE==5){float bd=floor(dm/9.);vec2 b=t+w*.6-.5-vec2(.3,.42);vec2 f=fract(b);float hh=mix(mix(tc(b).a,tc(b+vec2(1,0)).a,f.x),mix(tc(b+vec2(0,1)).a,tc(b+vec2(1,1)).a,f.x),f.y);
-    float b2=floor((hh-uMar)*255./9.);float k=floor(ta(t).r*255.+.5);if(!(det>.01&&k>23.5&&k<46.5)){col=mix(vec3(lum(col)),col,1.25)*(ag2?1.+max(bd,-9.)*.035:.9+min(bd,9.)*.035);if(b2>bd)col*=.72;}}
-  else if(uE==6){float k=max(1.,ceil(9./ptx));vec2 ce=floor(t/k)*k;vec2 f=fract(t/k);vec4 cc=tc(ce),aa=ta(ce);float gl=floor(aa.a*255.+.5),dk=floor(aa.r*255.+.5);if(dk>23.5&&dk<46.5)gl=dk>30.5&&dk<31.5?20.:19.;if(dk>52.5&&dk<53.5)gl=22.;float gg=floor(aa.g*255.+.5);vec3 co=cc.rgb;co=co*1.05/max(.3,max(co.r,max(co.g,co.b)));if(gl>18.5&&gg>0.)co=mix(texture2D(tP,vec2((gg+.5)/64.,.5)).rgb,vec3(1.),.35);float m=texture2D(tG,vec2((gl*32.+f.x*32.)/1024.,f.y)).a;col=mix(vec3(.035,.03,.07)+cc.rgb*.1,co,m);if(gg>0.&&gl<18.5)col+=texture2D(tP,vec2((gg+.5)/64.,.5)).rgb*.18;}
+    float b2=floor((hh-uMar)*255./9.);float k=floor(ta(t).r*255.+.5);if(!(det>.01&&(k>23.5&&k<46.5||k>54.5))){col=mix(vec3(lum(col)),col,1.25)*(ag2?1.+max(bd,-9.)*.035:.9+min(bd,9.)*.035);if(b2>bd)col*=.72;}}
+  else if(uE==6){float k=max(1.,ceil(9./ptx));vec2 ce=floor(t/k)*k;vec2 f=fract(t/k);vec4 cc=tc(ce),aa=ta(ce);float gl=floor(aa.a*255.+.5),dk=floor(aa.r*255.+.5);if((dk>23.5&&dk<46.5||dk>54.5))gl=dk>30.5&&dk<31.5?20.:19.;if(dk>52.5&&dk<53.5)gl=22.;float gg=floor(aa.g*255.+.5);vec3 co=cc.rgb;co=co*1.05/max(.3,max(co.r,max(co.g,co.b)));if(gl>18.5&&gg>0.)co=mix(texture2D(tP,vec2((gg+.5)/64.,.5)).rgb,vec3(1.),.35);float m=texture2D(tG,vec2((gl*32.+f.x*32.)/1024.,f.y)).a;col=mix(vec3(.035,.03,.07)+cc.rgb*.1,co,m);if(gg>0.&&gl<18.5)col+=texture2D(tP,vec2((gg+.5)/64.,.5)).rgb*.18;}
   col*=mix(vec3(.42,.36,.72),vec3(1.),sh);
   if(ar.a>0.)col=mix(col,ar.rgb,ar.a);
   if(uVivo<1.){float gr=n3(q*4.);col=mix(vec3(1.,.55,.2),col,step(gr*.9,uVivo));if(uVivo<.2&&gr>.4)discard;}
@@ -177,7 +177,7 @@ void main(){
     // lo que da luz propia
     l+=(alb*2.+.06)*vec3(1.35,.72,.26)*lz.b*uNoc*.8;
     if(bio==15.||kd==2.||kd==52.){l=max(l,alb*(1.5+.4*sin(uT*3.+t.x)));em=.75;}
-    if(kd>23.5&&kd<46.5&&col.r>.85&&col.g>.68&&col.b<.55){l=mix(l,vec3(1.9,1.15,.35),uNoc);em=uNoc*.9;}
+    if((kd>23.5&&kd<46.5||kd>54.5)&&col.r>.85&&col.g>.68&&col.b<.55){l=mix(l,vec3(1.9,1.15,.35),uNoc);em=uNoc*.9;}
     if(kd==7.||bio==17.&&!ag2)em=max(em,.16+.2*uNoc);
 #ifdef TRES
     l=niebla(l,vP,V,vW);
@@ -233,8 +233,8 @@ function dibujoDe(w,i,x,y){
     case B.PANTANO:return v>60&&h<.5?DECO.JUNCO:0;case B.CENIZA:return h<.1?DECO.GRIETA:0;case B.CRISTAL:return h<.16?O.CRISTAL:0;case B.YERMO:return h<.05?DECO.ROCA:h>.95?DECO.GRIETA:0}return 0}
 
 // alto de cada dibujo (en puntos de altura) y cuánta luz da
-const ALTO=new Uint8Array(64),EMI=new Float32Array(64);for(const[k,h]of[[11,22],[12,20],[13,26],[14,24],[15,20],[16,14],[48,26],[54,28],[47,8],[18,26],[19,30],[49,20],[20,8],[7,16],[22,14]])ALTO[k]=h;for(let k=24;k<47;k++){ALTO[k]=k===28||k>33&&k<38?30:k===30||k===31||k===39||k===41?26:18;EMI[k]=k===34||k===35||k===31?.8:k===45||k===46||k===42?.1:.5}EMI[52]=1.3;EMI[2]=1.3;EMI[7]=.25;
-const DEPIE=k=>k&&!(k<6||k>7&&k<11||k===21||k===23||k===50||k===51||k===53);
+const ALTO=new Uint8Array(64),EMI=new Float32Array(64);for(const[k,h]of[[11,22],[12,20],[13,26],[14,24],[15,20],[16,14],[48,26],[54,28],[47,8],[18,26],[19,30],[49,20],[20,8],[7,16],[22,14]])ALTO[k]=h;for(let k=24;k<47;k++){ALTO[k]=k===28||k>33&&k<38?30:k===30||k===31||k===39||k===41?26:18;EMI[k]=k===34||k===35||k===31?.8:k===45||k===46||k===42?.1:.5}ALTO[56]=16;ALTO[57]=30;ALTO[58]=ALTO[59]=30;EMI[57]=.45;EMI[59]=1.6;EMI[52]=1.3;EMI[2]=1.3;EMI[7]=.25;
+const DEPIE=k=>k&&!(k<6||k>7&&k<11||k===21||k===23||k===50||k===51||k===53||k===55||k===60);
 
 export class Pintor{
   constructor(cg,c2){this.cg=cg;this.c2=c2;this.x=c2.getContext('2d');this.cam={x:0,y:0,e:30,lon:0,lat:.25};this.est='tinta';this.cielo='noche';this.cal=1.5;this.lente=0;this.quieto=false;this.t=0;this.fx=[];this.tex=new Map();this.nubes=1;this.luz=0;this.tres=0;this.inc=0;this.giro=0;this.ciclo=1;this.hr=.12;this.pz=0;this.sube=0;
@@ -268,7 +268,7 @@ export class Pintor{
       if(L===2){const T=lim((w.tem+w.cal+45*Math.cos((.5-(y+.5)/AL)*Math.PI)-32-Math.max(0,w.alt[i]-w.mar)*.2+w.dt[i]+25)/65,0,1);R=255*Math.min(1,T*1.9);G=255*(1-Math.abs(T-.5)*1.7);Z=255*Math.min(1,(1-T)*1.7)}
       else if(L===3){const h=lim((w.hu[i]+w.hum)/255,0,1);R=230-200*h;G=205-70*h;Z=140+115*h}
       c[q]=lim(R,0,255);c[q+1]=lim(G,0,255);c[q+2]=lim(Z,0,255);c[q+3]=w.alt[i];
-      const o=w.ob[i];t.d[i]=a[q]=dibujoDe(w,i,x,y);a[q+1]=w.due[i];a[q+2]=o>=26&&o<=46?(o>=33?255:120):w.fue[i]?255:0;a[q+3]=w.tin[i]>90?0:b}
+      const o=w.ob[i];t.d[i]=a[q]=dibujoDe(w,i,x,y);a[q+1]=w.due[i];a[q+2]=o===O.FARO||o===O.SANTUARIO?255:o>=26&&o<=46?(o>=33?255:120):w.fue[i]?255:0;a[q+3]=w.tin[i]>90?0:b}
     const g=this.g;g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,t.c);g.texSubImage2D(g.TEXTURE_2D,0,0,y0,AN,H,g.RGBA,g.UNSIGNED_BYTE,c);g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,t.a);g.texSubImage2D(g.TEXTURE_2D,0,0,y0,AN,H,g.RGBA,g.UNSIGNED_BYTE,a);if(t.l)this.alumbrar(w,t,y0,H)}
   // sombra suave del sol, oclusión, resplandor de las casas y altura: una textura pequeña que se rehace por franjas
   alumbrar(w,t,y0,H){const b=this.bl||(this.bl=new Uint8Array(AN*H*4)),A=w.alt,D=t.d,mar=w.mar,S=this.Hh?.s||[.4,-.6,.7],n=Math.hypot(S[0],S[1])||1,ux=S[0]/n,uy=S[1]/n,su=S[2]/n*20,h=i=>(A[i]>mar?A[i]:mar)+ALTO[D[i]];
@@ -399,7 +399,8 @@ export class Pintor{
     for(const e of w.eje){const[X,Y,pr]=this.aPantalla(e.x+.5,e.y+.5,1);if(!ve(X,Y))continue;const r=w.rei[e.r],q=w.esp[r.esp],n=Math.min(6,2+Math.log10(1+e.f)*1.6|0),g=Math.max(8,s*.7*pr);for(let k=0;k<n;k++)x.drawImage(genteImg(q,colRei(r.c),r.ep,(T*5+k|0)&1,1),X+(k%3-1)*g*.55-g/2,Y+(k/3|0)*g*.4-g,g,g*1.16);x.fillStyle='#17132a';x.fillRect(X-1,Y-g*2.1,2,g*1.2);x.fillStyle=colRei(r.c);x.fillRect(X+1,Y-g*2.1,g*.7,g*.45)}
     if(U.sigo&&!U.sigo.fin&&U.sigo.w===w.id&&s>4&&this.nombres!==false){const q=donde(U.sigo,w,this.quieto?0:T);if(q){const[X,Y,pr]=this.aPantalla(q[0],q[1]);if(ve(X,Y,s*3)){const r=w.rei[U.sigo.r],g=Math.max(20,s*.95*pr);x.fillStyle='#ffd44d';x.strokeStyle='#17132a';x.lineWidth=2.5;x.beginPath();x.ellipse(X,Y,g*.5,g*.2,0,0,7);x.fill();x.stroke();x.drawImage(genteImg(w.esp[U.sigo.esp],colRei(r.c),r.ep,(T*4|0)&1,0),X-g/2,Y-g*1.08,g,g*1.16);this.letrero(U.sigo.n.split(' ')[0],X,Y-g*1.16,14,'#ffd44d')}}}
     // nombres y plegarias
-    if(s>5&&this.nombres!==false){const o=[];for(const v of w.vil)if(s>11||w.rei[v.r].cap===v.id){const[X,Y,pr]=this.aPantalla(v.x+.5,v.y+.5,1);if(ve(X,Y)&&pr>.42)o.push([X,Y,v])}o.sort((a,b)=>b[2].p-a[2].p);const oc=[];for(const[X,Y,v]of o){const L=v.n.length*4+16,yy=Y+s*1.2+10;if(oc.some(p=>Math.abs(p[0]-X)<p[2]+L&&Math.abs(p[1]-yy)<15))continue;oc.push([X,yy,L]);const cap=w.rei[v.r].cap===v.id;this.letrero((cap?'★ ':'')+v.n,X,yy,cap?14:12,v.pes?'#b9f06a':'#fff')}}
+    if(s>5&&this.nombres!==false){const o=[];for(const v of w.vil)if(s>11||w.rei[v.r].cap===v.id){const[X,Y,pr]=this.aPantalla(v.x+.5,v.y+.5,1);if(ve(X,Y)&&pr>.42)o.push([X,Y,v])}o.sort((a,b)=>b[2].p-a[2].p);const oc=[];for(const[X,Y,v]of o){const L=v.n.length*4+16,yy=Y+s*1.2+10;if(oc.some(p=>Math.abs(p[0]-X)<p[2]+L&&Math.abs(p[1]-yy)<15))continue;oc.push([X,yy,L]);const cap=w.rei[v.r].cap===v.id;this.letrero((cap?'★ ':'')+v.n,X,yy,cap?14:12,v.pes?'#b9f06a':'#fff')}
+      if(s>11)for(const q of w.obr||[])if(q.n){const[X,Y,pr]=this.aPantalla(q.x+.5,q.y+.5,1),yy=Y+s*.7+8;if(ve(X,Y)&&pr>.42&&!oc.some(p=>Math.abs(p[0]-X)<p[2]+30&&Math.abs(p[1]-yy)<15)){oc.push([X,yy,q.n.length*4+12]);this.letrero(q.n,X,yy,11,'#ffd44d')}}}
     for(const p of w.ple){const v=w.vil.find(v=>v.id===p.v);if(!v)continue;const[X,Y0]=this.aPantalla(v.x+.5,v.y);if(!ve(X,Y0,60))continue;const Y=Y0-s*.7-(this.quieto?0:Math.abs(Math.sin(T*2.4))*4),r=17;x.fillStyle='#17132a';x.beginPath();x.ellipse(X,Y-r,r+3,r+1,0,0,7);x.moveTo(X-8,Y-6);x.lineTo(X+1,Y+8);x.lineTo(X+9,Y-7);x.fill();x.fillStyle='#fff';x.beginPath();x.ellipse(X,Y-r,r,r-2,0,0,7);x.moveTo(X-5,Y-6);x.lineTo(X+1,Y+3);x.lineTo(X+6,Y-7);x.fill();this.icono?.(x,p.k==='mana'?'mana':p.k,X,Y-r,20)}
     if(w.fx){for(const f of w.fx)this.fx.push({...f,t:0});w.fx=null}
     this.efectos(dt,s);

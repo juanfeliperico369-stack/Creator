@@ -54,9 +54,9 @@ h1,h2,h3{font-family:var(--tit);font-weight:900;line-height:1.02;letter-spacing:
 /* abajo */
 .bajo{position:absolute;left:var(--si);right:var(--sd);bottom:0;background:var(--fondo);border-top:3px solid var(--lin);padding:0 6px calc(6px + var(--sb))}
 .sec{display:flex;align-items:stretch;gap:2px;margin:0 -6px;border-bottom:3px solid var(--lin);background:var(--fondo2);overflow-x:auto;scrollbar-width:none}
-.sec button{flex:1;min-width:46px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:5px;font:900 1rem/1 var(--tit);color:var(--ten);padding:0 6px}
+.sec button{flex:1;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:5px;font:900 1rem/1 var(--tit);color:var(--ten);padding:0 6px}
 .sec button[aria-pressed=true]{background:var(--fondo);color:var(--acc)}
-.sec .v{flex:0 0 46px;border-left:3px solid var(--lin)}
+.sec .v{flex:0 0 46px;position:sticky;right:0;background:var(--fondo2);border-left:3px solid var(--lin)}
 .sec .v.on{color:var(--acc)}
 .pods{display:flex;gap:6px;overflow-x:auto;padding:7px 2px 4px;scrollbar-width:thin;scrollbar-color:var(--ten) transparent;overscroll-behavior-x:contain}
 .pod{flex:0 0 74px;min-height:76px;border:3px solid var(--lin);background:var(--fondo2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px;position:relative}

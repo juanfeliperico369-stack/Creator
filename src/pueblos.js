@@ -103,7 +103,7 @@ function caer(w,r){r.vivo=0;for(const o of w.rei){delete o.gue[r.id];delete o.re
 export function arruinar(w,v,k){for(const i of v.ed)w.ob[i]=az()<.6?O.RUINA:0;w.vil=w.vil.filter(o=>o!==v);const r=w.rei[v.r];(w.tum=w.tum||[]).push([Math.round(v.x),Math.round(v.y),v.n,r.n,v.nac,w.anio,k||'abandono',r.ep,r.via]);if(w.tum.length>120)w.tum.shift();if(k)cuento(w,k,{v:v.n,r:r.n},2,ix(v.x,v.y));w.ple=w.ple.filter(p=>p.v!==v.id);
   const q=w.vil.filter(o=>o.r===r.id);if(!q.length){if(r.vivo)caer(w,r)}else if(r.cap===v.id)r.cap=q.reduce((a,b)=>a.p>b.p?a:b).id}
 function colonia(w,v,r){
-  const esp=w.esp[r.esp],lar=r.ep>=2&&az()<.45;let m=lar?2:3.2,p=null;
+  const esp=w.esp[r.esp],lar=v.far?az()<.75:r.ep>=2&&az()<.45;let m=lar?2:3.2,p=null;
   for(let t=0;t<14;t++){const a=az()*6.283,d=lar?14+az()*30:6+az()*8,x=Math.round(v.x+Math.cos(a)*d),y=Math.round(v.y+Math.sin(a)*d);if(y<4||y>AL-5)continue;const i=ix(x,y);if(w.due[i]&&w.due[i]!==r.c)continue;const s=apto(w,x,y,esp);if(s>m){m=s;p=[x,y]}}
   if(!p)return;if(lar){w.nav.push({x:v.x,y:v.y,ax:v.x,ay:v.y,bx:p[0],by:p[1],r:r.id,t:0,d:dist(v.x,v.y,p[0],p[1])/1.6});v.p*=.8;return}
   const n=v.p*.25;v.p-=n;const h=fundar(w,p[0],p[1],r,Math.max(4,n));h.fe=v.fe;if(az()<.3)cuento(w,'funda',{v:h.n,r:r.n},1,ix(h.x,h.y));
@@ -147,7 +147,7 @@ export function mover(w){ // ejércitos y barcos, en cada latido
   if(w.tick%2)return;
   for(const e of w.eje){const v=w.vil.find(o=>o.id===e.v);e.px=e.x;e.py=e.y;if(!v||w.rei[v.r].id!==e.q){e.fin=1;const o=w.vil.find(o=>o.id===e.o);if(o)o.p+=e.f;continue}
     const d=dist(e.x,e.y,v.x,v.y),s=.16+w.rei[e.r].ep*.05;if(d>1.2){e.x+=dx(e.x,v.x)/d*s;e.y+=(v.y-e.y)/d*s;if(e.x<0){e.x+=AN;e.px+=AN}if(e.x>=AN){e.x-=AN;e.px-=AN}continue}
-    e.fin=1;const a=w.rei[e.r],b=w.rei[e.q],A=e.f*(1+a.tec*.035)*(.7+az()*.6)*(a.val?1.6:1),D=(v.p*.34+3)*(1+b.tec*.035)*(.7+az()*.6)*(v.ed.some(i=>w.ob[i]===O.CASTILLO)?1.4:1)*(b.val?1.6:1);
+    e.fin=1;const a=w.rei[e.r],b=w.rei[e.q],A=e.f*(1+a.tec*.035)*(.7+az()*.6)*(a.val?1.6:1),D=(v.p*.34+3)*(1+b.tec*.035)*(.7+az()*.6)*(v.ed.some(i=>w.ob[i]===O.CASTILLO)?1.4:1)*(v.mur?1.5:1)*(b.val?1.6:1);
     (w.fx=w.fx||[]).push({k:'choque',x:v.x,y:v.y});
     if(A>D){v.p=Math.max(2,v.p*.62);if(az()<.8){const era=v.id===b.cap;v.r=a.id;v.f=38;v.p+=e.f*.4;cuento(w,'toma',{r:a.n,v:v.n,s:b.n},2,ix(v.x,v.y));terreno(w);const q=w.vil.filter(o=>o.r===b.id);if(!q.length)caer(w,b);else if(era){b.cap=q.reduce((x,y)=>x.p>y.p?x:y).id}}else arruinar(w,v,'arrasa')}
     else{v.p=Math.max(2,v.p*.88);if(az()<.25)cuento(w,'resiste',{v:v.n,r:a.n},1,ix(v.x,v.y))}}
@@ -156,7 +156,7 @@ export function mover(w){ // ejércitos y barcos, en cada latido
   w.nav=w.nav.filter(n=>!n.fin);
 }
 // Lo que haces se vuelve su religión: cada acto pesa en la imagen que tienen de ti.
-export const MANDATOS={rayo:'m_rayo',lluvia:'m_lluvia',mana:'m_mana',curar:'m_curar',peste:'m_peste',paz:'m_paz',discordia:'m_discordia',meteoro:'m_meteoro',bosque:'m_bosque',senal:'m_senal',terremoto:'m_terremoto',luz:'m_luz',volcan:'m_volcan',calor:'m_calor',frio:'m_frio',chispa:'m_chispa',inspirar:'m_inspirar',silencio:'m_silencio'};
+export const MANDATOS={rayo:'m_rayo',lluvia:'m_lluvia',mana:'m_mana',curar:'m_curar',peste:'m_peste',paz:'m_paz',discordia:'m_discordia',meteoro:'m_meteoro',bosque:'m_bosque',senal:'m_senal',terremoto:'m_terremoto',luz:'m_luz',volcan:'m_volcan',calor:'m_calor',frio:'m_frio',chispa:'m_chispa',inspirar:'m_inspirar',silencio:'m_silencio',puente:'m_puente',muralla:'m_muralla',santuario:'m_santuario',estatua:'m_estatua',faro:'m_faro'};
 export function sentir(w,k,signo,x,y,rad=9){
   if(!w.leyes.voz)return;let q=0;
   for(const v of w.vil){const d=dist(x,y,v.x,v.y);if(d>rad)continue;q++;const f=(1-d/(rad+1))*w.leyes.voz,r=w.rei[v.r];
