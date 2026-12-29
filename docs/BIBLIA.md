@@ -27,6 +27,8 @@ Escoges un poder → tocas el mundo → gastas Aliento → el mundo responde →
 | **Seguir a una persona** | En la ficha de un pueblo, «Conocer a alguien». Una a la vez. Su vida dura de 52 a 89 años y se escribe con lo que pasa y con lo que haces cerca. Al morir se puede seguir a su descendencia |
 | **Ruinas** | Al tocarlas se lee qué pueblo hubo, de quién y qué lo acabó |
 | **Planetas por archivo** | `.planeta`: se guarda desde la ficha del mundo y se abre desde Mundos |
+| **Vista 3D** | Botón 3D: desde arriba, inclinada y a ras de horizonte. Los poderes funcionan igual. No está en Pergamino, Grabado ni Texto |
+| **Día y noche** | Un día dura 110 segundos. Es solo visual; se apaga en Ajustes |
 | **Crónica** | Todo lo importante queda escrito y se exporta como libro |
 
 ## Poderes (31)
@@ -52,6 +54,7 @@ Cien niveles en diez temporadas; cada uno entrega algo. Hay 30 hitos. Después d
 | `src/poderes.js` | Los 31 poderes |
 | `src/historia.js` | Niveles, hitos y catálogo de premios |
 | `src/cosmos.js` | El universo, las metas, guardar y abrir |
+| `src/luz.js` | Materiales, cielo, relieve 3D, partículas y acabado |
 | `src/persona.js` | La vida de la persona que sigues |
 | `src/dibujos.js` · `iconos.js` | Dibujos hechos por código |
 | `src/pintor.js` | WebGL, cámara y estilos |

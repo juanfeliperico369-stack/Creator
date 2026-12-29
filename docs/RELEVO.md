@@ -1,4 +1,4 @@
-# Relevo · 28‑dic‑2026 · versión 1.1.0
+# Relevo · 28‑dic‑2026 · versión 1.2.0
 
 ## Prompt maestro (cópialo en la IA que siga)
 
@@ -15,7 +15,9 @@
 ## Dónde quedó
 El juego está completo de principio a fin, en nueve idiomas, con página, APK y AAB firmados, y todos los documentos. Está en `main` y la página es pública. El botón de Android lleva a Releases, que sigue vacío: lo debe subir el autor.
 
-**Comprobado:** 28 pruebas (niveles, poderes, mil años en los 11 tipos de mundo, guardar y abrir, idiomas); un recorrido en navegador sin errores; la firma del APK.
+**Luz y 3D (1.2.0):** `src/luz.js` tiene los sombreadores y la hora; `src/pintor.js`, la cámara. Tres niveles (`P.luz` 0, 1, 2); con 0 se usa el dibujo clásico y también si un sombreador falla. Si el equipo va lento, baja solo.
+
+**Comprobado:** 30 pruebas (niveles, poderes, mil años en los 11 tipos de mundo, guardar y abrir, idiomas); un recorrido en navegador sin errores; la firma del APK.
 
 **Sin comprobar:** celulares reales, Safari y iPhone, lectores de pantalla, control físico, una partida humana de los cien niveles, y las traducciones con nativos.
 

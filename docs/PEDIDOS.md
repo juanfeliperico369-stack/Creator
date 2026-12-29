@@ -1,6 +1,6 @@
 # Pedidos y estado
 
-Estados: **Completado** · **En proceso** · **No completado** (con motivo) · **Del autor** (solo él puede hacerlo). Corte: 28‑dic‑2026, versión 1.1.0.
+Estados: **Completado** · **En proceso** · **No completado** (con motivo) · **Del autor** (solo él puede hacerlo). Corte: 29‑dic‑2026, versión 1.2.0.
 
 | Pedido | Estado | Dónde o por qué |
 |---|---|---|
@@ -28,6 +28,7 @@ Estados: **Completado** · **En proceso** · **No completado** (con motivo) · *
 | Guiños a otros proyectos del autor | Completado | Cinco, dentro de la crónica |
 | Revisar los 100 niveles | En proceso | Un jugador automático los recorre (`pruebas/niveles.mjs`); falta jugarlos a mano |
 | Seguir a una persona, ruinas con memoria y planetas por archivo | Completado | Versión 1.1.0 |
+| Recursos de renderizado (28‑dic): luz, materiales, cielo, 3D y acabado sin perder el cómic | Completado | Versión 1.2.0. El detalle, uno por uno, en `ARTE.md`. Falta medirlo en celulares reales |
 | Página oficial | Completado | Español e inglés |
 | Documentos pedidos | Completado | Lista en `README.md` |
 | Todo el proyecto en un HTML | Completado | `npm run todo` |
