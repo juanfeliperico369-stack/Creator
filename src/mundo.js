@@ -28,7 +28,7 @@ export const TIPOS={
   roca:{mar:0,tem:-18,hum:-120,tono:0,atm:[.7,.7,.75],muerto:1,l:{}},
   blanco:{mar:128,tem:14,hum:0,tono:0,atm:[.5,.7,1],vacio:1,l:{}}
 };
-export const LEYES0={magia:0,ciencia:2,evo:1,guerra:2,azar:1,muerte:1,hambre:1,voz:1,tinta:0};
+export const LEYES0={magia:0,ciencia:2,evo:1,guerra:2,azar:1,muerte:1,hambre:1,voz:1,tinta:0,vecino:1};
 
 let seq=1;export const fijarSeq=n=>{seq=Math.max(seq,n)};
 export function crearMundo(tipo,nombre,sem=ent(1e9),extra={}){

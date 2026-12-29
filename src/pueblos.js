@@ -164,15 +164,19 @@ export function sentir(w,k,signo,x,y,rad=9){
     else if(signo<0){v.fe=Math.min(100,v.fe+3.5*f);r.img.temor=Math.min(100,r.img.temor+1.3*f);v.f=Math.max(0,v.f-4*f)}
     else v.fe=Math.min(100,v.fe+6*f);r.img.duda=Math.max(0,r.img.duda-.6*f);r.ult=k}
   if(q)w.calla=0;return q}
+// Una religión se parte: la mitad se queda con unas palabras tuyas y la otra mitad con las demás.
+function cisma(w,r){const vs=w.vil.filter(v=>v.r===r.id);if(vs.length<6||r.man.length<3||vivos(w).length>=TOPER||r.cis&&w.anio-r.cis<300)return;const c=vs.find(v=>v.id===r.cap)||vs[0],v=vs.reduce((a,b)=>dist(a.x,a.y,c.x,c.y)>dist(b.x,b.y,c.x,c.y)?a:b);if(v===c)return;
+  const n=nuevoReino(w,w.esp[r.esp],r),h=r.man.length>>1;n.man=r.man.slice(h);r.man=r.man.slice(0,h);r.cis=n.cis=w.anio;n.img={temor:r.img.grat,grat:r.img.temor,duda:r.img.duda};n.eth[0]=lim(1-r.eth[0]+.2,0,1);v.r=n.id;n.cap=v.id;n.lid=persona(w,n,'profeta');for(const o of vs)if(o!==v&&o!==c&&dist(o.x,o.y,v.x,v.y)<dist(o.x,o.y,c.x,c.y)){o.r=n.id;o.fe=Math.min(100,o.fe+15)}v.fe=Math.min(100,v.fe+20);r.rel[n.id]=n.rel[r.id]=-30;terreno(w);
+  cuento(w,'cisma',{r:r.n,n:n.n,m:'@'+MANDATOS[r.man[0]],o:'@'+MANDATOS[n.man[0]]},3,ix(v.x,v.y));w.m.cismas=(w.m.cismas||0)+1}
 function creencias(w){
-  for(const r of vivos(w)){if(w.calla>120)r.img.duda=Math.min(100,r.img.duda+.12);r.img.temor*=.999;r.img.grat*=.9992;
+  for(const r of vivos(w)){if(r.man.length>2&&az()<.0022*w.leyes.voz)cisma(w,r);if(w.calla>120)r.img.duda=Math.min(100,r.img.duda+.12);r.img.temor*=.999;r.img.grat*=.9992;
     const k=w.calla>170?'silencio':r.ult;if(k&&MANDATOS[k]&&!r.man.includes(k)&&r.ep>0&&az()<(r.man.length<5?.05:.012)){if(r.man.length>4)r.man.shift();r.man.push(k);const n=persona(w,r,'profeta');n.h.push(MANDATOS[k]);cuento(w,'mandato',{n:n.n,r:r.n,m:'@'+MANDATOS[k]},3);w.m.mandatos=(w.m.mandatos||0)+1}}}
 function plegarias(w){
-  w.ple=w.ple.filter(p=>{const v=w.vil.find(v=>v.id===p.v);if(!v)return 0;if(w.anio-p.a>70){v.fe=Math.max(0,v.fe-9);w.rei[v.r].img.duda=Math.min(100,w.rei[v.r].img.duda+3);w.m.calladas=(w.m.calladas||0)+1;return 0}return 1});
+  w.ple=w.ple.filter(p=>{const v=w.vil.find(v=>v.id===p.v);if(!v)return 0;if(w.anio-p.a>70){v.fe=Math.max(0,v.fe-9);if(w.vec)v.otra=Math.min(100,(v.otra||0)+20);w.rei[v.r].img.duda=Math.min(100,w.rei[v.r].img.duda+3);w.m.calladas=(w.m.calladas||0)+1;return 0}return 1});
   if(w.ple.length>=4||az()>.09||!w.leyes.voz)return;const v=uno(w.vil),r=w.rei[v.r];if(v.fe<8||w.ple.some(p=>p.v===v.id))return;
   let k=v.pes?'curar':v.ham?(az()<.5?'mana':'lluvia'):Object.keys(r.gue).length?'paz':(v.sec||9)<5?'lluvia':az()<.35?'senal':'';if(k)w.ple.push({v:v.id,k,a:w.anio})}
 export const ATIENDE={lluvia:'lluvia',mana:'mana',fertil:'mana',curar:'curar',paz:'paz',senal:'senal',luz:'senal',bosque:'lluvia'};
-export function atender(w,k,x,y){const q=ATIENDE[k];if(!q)return 0;let n=0;w.ple=w.ple.filter(p=>{const v=w.vil.find(v=>v.id===p.v);if(!v)return 0;if(p.k!==q||dist(x,y,v.x,v.y)>7)return 1;n++;v.fe=Math.min(100,v.fe+22);v.f=Math.min(100,v.f+12);w.rei[v.r].img.grat+=5;cuento(w,'atendida',{v:v.n},2,ix(v.x,v.y));(w.fx=w.fx||[]).push({k:'gracias',x:v.x,y:v.y});return 0});w.m.plegarias=(w.m.plegarias||0)+n;return n}
+export function atender(w,k,x,y){const q=ATIENDE[k];if(!q)return 0;let n=0;w.ple=w.ple.filter(p=>{const v=w.vil.find(v=>v.id===p.v);if(!v)return 0;if(p.k!==q||dist(x,y,v.x,v.y)>7)return 1;n++;if(v.otra)v.otra=Math.max(0,v.otra-22);v.fe=Math.min(100,v.fe+22);v.f=Math.min(100,v.f+12);w.rei[v.r].img.grat+=5;cuento(w,'atendida',{v:v.n},2,ix(v.x,v.y));(w.fx=w.fx||[]).push({k:'gracias',x:v.x,y:v.y});return 0});w.m.plegarias=(w.m.plegarias||0)+n;return n}
 function chispaNatural(w){if(!w.leyes.evo)return;for(const s of w.esp)if(!s.des&&s.pob>7&&s.g[6]>.8&&w.vil.length<TOPEV-4&&vivos(w).length<TOPER&&az()<.12){const c=w.cri.filter(c=>c.s===s.id&&!c.x0);if(!c.length)continue;const o=uno(c);if(despertar(w,s,o.x,o.y))for(const q of c.slice(0,5))q.x0=1}}
 function eventos(w){const L=w.leyes;if(!L.azar||az()>.011*L.azar)return;const k=ent(6),x=ent(AN),y=10+ent(AL-20),v=w.vil.length?uno(w.vil):null;
   if(k===0&&v){v.pes=8+ent(10);cuento(w,'peste',{v:v.n},2,ix(v.x,v.y))}

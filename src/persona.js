@@ -36,6 +36,7 @@ export function vivirAnio(P,w){if(!P||P.fin||P.w!==w.id)return;const e=edad(P,w)
   if(e>=14&&w.calla>60&&az()<.05){P.d+=3;if(una('duda'))return}
   if(P.g>8&&P.g>P.t&&az()<.2&&una('reza'))return;
   if(e>=16&&v.f>66&&az()<.06&&una('fiesta'))return;
+  if(e>=12&&v.sig&&w.vec&&az()<.2&&una('otra',{m:w.vec.n}))return;
   if(e>=12&&az()<.05&&!P.ya.visita){const o=(w.obr||[]).find(o=>o.n&&dist(o.x,o.y,v.x,v.y)<12);if(o){una('visita',{m:o.n});return}}
   if(e>=30&&az()<.06&&!P.ya.arbol){const i=ix(v.x+2,v.y+1);if(!agua(w,i))w.veg[i]=220;una('arbol');return}
   if(P.ami&&e>40&&az()<.04&&una('pena',{m:P.ami}))return;

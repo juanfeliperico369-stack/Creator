@@ -17,6 +17,7 @@ float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
 vec4 tc(vec2 t){return texture2D(tC,(floor(t)+.5)/vec2(256.,128.));}
 vec4 ta(vec2 t){return texture2D(tA,(floor(t)+.5)/vec2(256.,128.));}
+float rv(vec2 t){vec4 v=ta(t);return abs(v.r*255.-1.)<.4||v.a*255.<2.5?1.:0.;}
 vec4 deco(float k,vec2 q){return texture2D(tD,(vec2(mod(k,16.)*16.,floor(k/16.)*24.)+q)/vec2(256.,192.));}
 #if NIV>0
 ${Z.LUZ}${Z.COMUN}
@@ -82,7 +83,11 @@ void main(){
   // ríos: hilos de agua que unen casillas vecinas
   if(ptx>1.2&&uE!=6){vec4 mr=ta(t);if(abs(mr.r*255.-1.)<.4){vec2 f=fract(t)-.5+w*.55;float d=length(f)-.02,nv=0.;
     for(int i=0;i<4;i++){vec2 o=i==0?vec2(1,0):i==1?vec2(-1,0):i==2?vec2(0,1):vec2(0,-1);vec4 v=ta(t+o);if(abs(v.r*255.-1.)<.4||v.a*255.<2.5){float s=clamp(dot(f,o),0.,.8);d=min(d,length(f-o*s));nv+=1.;}}
-    float an=nv>2.5?9.:.2+.04*sin(t.x*5.+t.y*4.);if(d<an)col=d>an-max(.05,1.2/ptx)?ink:mix(som,vec3(1.),step(.86,fract((t.x+t.y)*1.5-uT*.5))*(nv>2.5?.0:.5));}}
+    float an=.2+.04*sin(t.x*5.+t.y*4.);
+    // donde el río se junta hay un lago: su orilla sigue una curva, no la casilla
+    {vec4 r=vec4(rv(t+vec2(1,0)),rv(t-vec2(1,0)),rv(t+vec2(0,1)),rv(t-vec2(0,1))),g4=vec4(rv(t+vec2(1,1)),rv(t+vec2(-1,1)),rv(t+vec2(1,-1)),rv(t+vec2(-1,-1)));vec4 ll4=vec4(r.x*r.z*g4.x,r.y*r.z*g4.y,r.x*r.w*g4.z,r.y*r.w*g4.w);nv=max(max(ll4.x,ll4.y),max(ll4.z,ll4.w))>.5?3.:0.;
+      if(nv>2.5){vec2 h=f;f=fract(t)-.5+w*.2;float ax=f.x>0.?r.x:r.y,ay=f.y>0.?r.z:r.w,ad=f.y>0.?(f.x>0.?g4.x:g4.y):(f.x>0.?g4.z:g4.w);vec2 b=min(abs(f),1.);d=min(d-an,.68-mix(mix(1.,ax,b.x),mix(ay,ad,b.x),b.y));an=0.;f=h;}}
+    if(d<an)col=d>an-max(.05,1.2/ptx)?ink:mix(som,vec3(1.),nv>2.5?.4*step(.92,fract(t.y*.7+sin(t.x*1.5+uT*.3)*.16))*step(.25,sin(t.x*.9+floor(t.y*.7)*2.+uT*.1)):.5*step(.86,fract((t.x+t.y)*1.5-uT*.5)));}}
   // dibujo de la casilla
   float luz=a.b;
   if(det>.01&&uE!=6){float mn=uE==5?23.5:1.5;vec2 f=fract(t);vec4 me=ta(t);float k=floor(me.r*255.+.5);
@@ -399,7 +404,7 @@ export class Pintor{
     for(const e of w.eje){const[X,Y,pr]=this.aPantalla(e.x+.5,e.y+.5,1);if(!ve(X,Y))continue;const r=w.rei[e.r],q=w.esp[r.esp],n=Math.min(6,2+Math.log10(1+e.f)*1.6|0),g=Math.max(8,s*.7*pr);for(let k=0;k<n;k++)x.drawImage(genteImg(q,colRei(r.c),r.ep,(T*5+k|0)&1,1),X+(k%3-1)*g*.55-g/2,Y+(k/3|0)*g*.4-g,g,g*1.16);x.fillStyle='#17132a';x.fillRect(X-1,Y-g*2.1,2,g*1.2);x.fillStyle=colRei(r.c);x.fillRect(X+1,Y-g*2.1,g*.7,g*.45)}
     if(U.sigo&&!U.sigo.fin&&U.sigo.w===w.id&&s>4&&this.nombres!==false){const q=donde(U.sigo,w,this.quieto?0:T);if(q){const[X,Y,pr]=this.aPantalla(q[0],q[1]);if(ve(X,Y,s*3)){const r=w.rei[U.sigo.r],g=Math.max(20,s*.95*pr);x.fillStyle='#ffd44d';x.strokeStyle='#17132a';x.lineWidth=2.5;x.beginPath();x.ellipse(X,Y,g*.5,g*.2,0,0,7);x.fill();x.stroke();x.drawImage(genteImg(w.esp[U.sigo.esp],colRei(r.c),r.ep,(T*4|0)&1,0),X-g/2,Y-g*1.08,g,g*1.16);this.letrero(U.sigo.n.split(' ')[0],X,Y-g*1.16,14,'#ffd44d')}}}
     // nombres y plegarias
-    if(s>5&&this.nombres!==false){const o=[];for(const v of w.vil)if(s>11||w.rei[v.r].cap===v.id){const[X,Y,pr]=this.aPantalla(v.x+.5,v.y+.5,1);if(ve(X,Y)&&pr>.42)o.push([X,Y,v])}o.sort((a,b)=>b[2].p-a[2].p);const oc=[];for(const[X,Y,v]of o){const L=v.n.length*4+16,yy=Y+s*1.2+10;if(oc.some(p=>Math.abs(p[0]-X)<p[2]+L&&Math.abs(p[1]-yy)<15))continue;oc.push([X,yy,L]);const cap=w.rei[v.r].cap===v.id;this.letrero((cap?'★ ':'')+v.n,X,yy,cap?14:12,v.pes?'#b9f06a':'#fff')}
+    if(s>5&&this.nombres!==false){const o=[];for(const v of w.vil)if(s>11||w.rei[v.r].cap===v.id){const[X,Y,pr]=this.aPantalla(v.x+.5,v.y+.5,1);if(ve(X,Y)&&pr>.42)o.push([X,Y,v])}o.sort((a,b)=>b[2].p-a[2].p);const oc=[];for(const[X,Y,v]of o){const L=v.n.length*4+16,yy=Y+s*1.2+10;if(oc.some(p=>Math.abs(p[0]-X)<p[2]+L&&Math.abs(p[1]-yy)<15))continue;oc.push([X,yy,L]);const cap=w.rei[v.r].cap===v.id;this.letrero((cap?'★ ':'')+v.n,X,yy,cap?14:12,v.pes?'#b9f06a':v.sig?'#dcb8ff':'#fff')}
       if(s>11)for(const q of w.obr||[])if(q.n){const[X,Y,pr]=this.aPantalla(q.x+.5,q.y+.5,1),yy=Y+s*.7+8;if(ve(X,Y)&&pr>.42&&!oc.some(p=>Math.abs(p[0]-X)<p[2]+30&&Math.abs(p[1]-yy)<15)){oc.push([X,yy,q.n.length*4+12]);this.letrero(q.n,X,yy,11,'#ffd44d')}}}
     for(const p of w.ple){const v=w.vil.find(v=>v.id===p.v);if(!v)continue;const[X,Y0]=this.aPantalla(v.x+.5,v.y);if(!ve(X,Y0,60))continue;const Y=Y0-s*.7-(this.quieto?0:Math.abs(Math.sin(T*2.4))*4),r=17;x.fillStyle='#17132a';x.beginPath();x.ellipse(X,Y-r,r+3,r+1,0,0,7);x.moveTo(X-8,Y-6);x.lineTo(X+1,Y+8);x.lineTo(X+9,Y-7);x.fill();x.fillStyle='#fff';x.beginPath();x.ellipse(X,Y-r,r,r-2,0,0,7);x.moveTo(X-5,Y-6);x.lineTo(X+1,Y+3);x.lineTo(X+6,Y-7);x.fill();this.icono?.(x,p.k==='mana'?'mana':p.k,X,Y-r,20)}
     if(w.fx){for(const f of w.fx)this.fx.push({...f,t:0});w.fx=null}
@@ -414,7 +419,7 @@ export class Pintor{
   cursor(c){const x=this.x,s=this.casilla(),r=Math.max(9,(c.r||.6)*s);x.lineWidth=5;x.strokeStyle='#17132a';x.beginPath();x.arc(c.x,c.y,r,0,7);x.stroke();x.lineWidth=2;x.strokeStyle=c.no?'#ff5a5a':'#ffd44d';x.setLineDash([7,5]);x.beginPath();x.arc(c.x,c.y,r,0,7);x.stroke();x.setLineDash([])
     if(c.tec){x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.moveTo(c.x-7,c.y);x.lineTo(c.x+7,c.y);x.moveTo(c.x,c.y-7);x.lineTo(c.x,c.y+7);x.stroke()}}
   efectos(dt,s){
-    const x=this.x,DUR={lluvia:.7,sol:.6,calor:.6,frio:.7,rayo:.55,bum:1.3,meteoro:1.05,senal:1.6,gracias:1.2,chispa:1,verde:.7,temblor:.9,marea:1.2,choque:.7,luz:.8,peste:1,polvo:.5,fuego:.5,subir:.3,bajar:.3,borron:1};
+    const x=this.x,DUR={lluvia:.7,sol:.6,calor:.6,frio:.7,rayo:.55,bum:1.3,meteoro:1.05,senal:1.6,otra:1.7,gracias:1.2,chispa:1,verde:.7,temblor:.9,marea:1.2,choque:.7,luz:.8,peste:1,polvo:.5,fuego:.5,subir:.3,bajar:.3,borron:1};
     if(this.fx.length>70)this.fx.splice(0,this.fx.length-70);
     this.fx=this.fx.filter(f=>{f.t+=dt;const d=DUR[f.k]||.6,q=f.t/d;if(q>=1)return 0;const[X,Y,pr]=this.aPantalla(f.x+.5,f.y+.5),R=(f.r||3)*s*pr;if(X<-R-300||X>this.w+R+300||Y<-R-300||Y>this.h+R+300)return 1;x.globalAlpha=q>.6?(1-q)/.4:1;
       const az=k=>huella(k*31+(f.x*7|0),k+(f.y*3|0));
@@ -426,6 +431,7 @@ export class Pintor{
         case'meteoro':{const k=q*q,a=X+(1-k)*this.w*.5,b=Y-(1-k)*this.h*.8;x.strokeStyle='#ff7a3c';x.lineWidth=R*.5;x.lineCap='round';x.beginPath();x.moveTo(a,b);x.lineTo(a+80*(1-k)+20,b-130*(1-k)-30);x.stroke();x.fillStyle='#17132a';x.beginPath();x.arc(a,b,R*.42+4,0,7);x.fill();x.fillStyle='#ffd44d';x.beginPath();x.arc(a,b,R*.38,0,7);x.fill();x.lineCap='butt';break}
         case'bum':{const g=R*(1.1+q*1.6);for(let l=0;l<3;l++){x.fillStyle=['#17132a','#ff5a3c','#ffd44d'][l];const h=g*[1.1,1,.62][l];x.beginPath();for(let k=0;k<22;k++){const a=k*.2856,b=h*(k&1?.66:1+az(k)*.25);x.lineTo(X+Math.cos(a)*b,Y+Math.sin(a)*b)}x.fill()}this.grito('bum',X,Y+10,Math.max(26,Math.min(64,R*.9)),q);break}
         case'senal':case'luz':{for(let k=0;k<5;k++){x.strokeStyle=['#ff5a6e','#ffb23c','#fff08a','#59d6a8','#6aa8ff'][k];x.lineWidth=Math.max(3,s*.3);x.beginPath();x.arc(X,Y+R*.3,R*(1-k*.09),Math.PI,Math.PI+Math.PI*Math.min(1,q*2.4));x.stroke()}break}
+        case'otra':{x.lineWidth=Math.max(3,s*.22);for(let k=0;k<3;k++){const z=(q*1.3+k*.33)%1;x.globalAlpha=1-z;x.strokeStyle=k%2?'#59d6d0':'#c58cff';x.beginPath();for(let a=0;a<=28;a++){const g=a/28*6.2832,l=R*z*(1.2+.16*Math.sin(g*7+k));x[a?'lineTo':'moveTo'](X+Math.cos(g)*l,Y+Math.sin(g)*l*.8)}x.stroke()}x.globalAlpha=1;break}
         case'gracias':case'chispa':case'verde':{const l=f.k==='verde'?'#8be36a':f.k==='chispa'?'#fff08a':'#ff8fb0';for(let k=0;k<9;k++){const a=X+(az(k)*2-1)*R*.8,b=Y+(az(k+7)*2-1)*R*.5-q*26,g=5+az(k+3)*4;x.fillStyle='#17132a';x.beginPath();x.moveTo(a,b-g-2);x.lineTo(a+g*.7+2,b);x.lineTo(a,b+g+2);x.lineTo(a-g*.7-2,b);x.fill();x.fillStyle=l;x.beginPath();x.moveTo(a,b-g);x.lineTo(a+g*.7,b);x.lineTo(a,b+g);x.lineTo(a-g*.7,b);x.fill()}break}
         case'choque':this.grito('choque',X,Y-8,22,q);break;
         case'temblor':if(!this.quieto)this.sacude=.25;this.grito('temblor',X,Y,28,q);break;

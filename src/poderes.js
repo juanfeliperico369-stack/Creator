@@ -2,6 +2,7 @@
 import{az,ent,lim}from'./azar.js';
 import{AN,AL,ix,cy,dist,enRadio,agua,O,B,cuento,crater,volcan,rehacerBiomas}from'./mundo.js';
 import{siembra,SEMILLAS,especieDe}from'./vida.js';
+import{recordar}from'./vecino.js';
 import{poner,conmover,obrasDe}from'./obras.js';
 import{despertar,sentir,atender,persona,declarar,paces,vivos,estallar,rebelar,arruinar}from'./pueblos.js';
 // cat · costo de Aliento · radio base · arrastra (se pinta con el dedo)
@@ -53,7 +54,7 @@ export function obrar(w,k,x,y,ex=0,sem='lanudo',arrastra=false){
     case'borron':tinta(w,x,y,r);fx(w,k,x,y,r);break;
     case'grieta':w.roto=1;fx(w,'temblor',x,y,40);break;
   }
-  if(s)sentir(w,k,s,x,y,rad);if(P[0]!=='obra')conmover(w,s||(k==='senal'?1:0),x,y,Math.min(rad,12));atender(w,k,x,y);w.m.act[k]=(w.m.act[k]||0)+1;w.act.push(k);if(w.act.length>40)w.act.shift();return n0;
+  if(s||k==='senal'||k==='profeta')recordar(w,x,y,Math.max(rad,9),s<0?.6:P[1]<1?.12:1);if(s)sentir(w,k,s,x,y,rad);if(P[0]!=='obra')conmover(w,s||(k==='senal'?1:0),x,y,Math.min(rad,12));atender(w,k,x,y);w.m.act[k]=(w.m.act[k]||0)+1;w.act.push(k);if(w.act.length>40)w.act.shift();return n0;
 }
 export function tinta(w,x,y,r){enRadio(x,y,r,(i,d)=>{w.tin[i]=Math.max(w.tin[i],255-d*18);if(w.ob[i]>=24)w.ob[i]=O.RUINA})}
 export function hundidas(w){for(const v of[...w.vil]){const ma=w.esp[v.esp].g[4]>.7;if(agua(w,ix(v.x,v.y))!==ma)arruinar(w,v,'hundida')}}

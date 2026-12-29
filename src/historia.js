@@ -7,7 +7,7 @@ export const MARCOS=['tinta','papel','selva','magma','abismo','oro'];
 export const CIELOS=['noche','aurora','brasa','niebla','pagina','vacio'];
 export const MUSICAS=['silencio','cuna','tambor','engranaje','orbita','coro'];
 export const AROS=['nada','anillo','lunas','corona','cinta','ojo'];
-export const LEYES={evo:3,voz:3,guerra:3,magia:3,ciencia:3,azar:3,hambre:1,muerte:1,tinta:3};
+export const LEYES={evo:3,voz:3,guerra:3,magia:3,ciencia:3,azar:3,hambre:1,muerte:1,tinta:3,vecino:3};
 export const DE_FABRICA=['p:subir','p:bajar','p:lluvia','p:bosque','p:siembra','s:lanudo','s:aleta','t:blanco','t:templado','e:tinta','m:mano','u:tinta','c:noche','q:silencio','a:nada'];
 // [meta, cantidad, detalle, premio]
 export const NIVELES=[
@@ -23,10 +23,10 @@ export const NIVELES=[
  ['mundos',5,0,'e:texto'],['calla',250,0,'a:ojo'],['despiertas',2,0,'m:lampara'],['fel',68,0,'c:vacio'],['ambos',1,0,'p:diluvio'],['colonias',6,0,'p:grieta'],['nuevas',12,0,'u:oro'],['pob',3000000,0,'q:coro'],['calla',300,0,'m:corona'],['final',1,0,'x:fin']
 ];
 // lo que además se aprende a construir en ciertos niveles
-export const EXTRA={27:'p:puente',34:'p:santuario',38:'p:estatua',44:'p:muralla',59:'p:faro'};
+export const EXTRA={27:'p:puente',34:'p:santuario',38:'p:estatua',44:'p:muralla',59:'p:faro',64:'l:vecino'};
 export const nivelDe=id=>NIVELES.findIndex(q=>q[3]===id)+1||+Object.keys(EXTRA).find(n=>EXTRA[n]===id)||0;
-export const CUENTA=new Set(['adoradas','usar','anios','nuevas','plegarias','mandatos','despiertas','paces','alianzas','templos','crear','colonias','leer']);
-export const HITOS=[['usar',500,'subir'],['usar',100,'rayo'],['usar',60,'siembra'],['bichos',500],['especies',15],['especies',22],['nuevas',50],['nuevas',150],['villas',60],['villas',90],['reinos',12],['reinos',22],['pob',2500000],['epoca',5],['epoca',8],['fe',55],['fe',75],['fel',78],['paz',400],['calla',800],['plegarias',50],['mandatos',20],['alianzas',20],['colonias',20],['mundos',9],['tierra',90],['verde',90],['despiertas',10],['anios',10000],['usar',10,'meteoro'],['obras',25],['adoradas',12]];
+export const CUENTA=new Set(['adoradas','pactos','retos','usar','anios','nuevas','plegarias','mandatos','despiertas','paces','alianzas','templos','crear','colonias','leer']);
+export const HITOS=[['usar',500,'subir'],['usar',100,'rayo'],['usar',60,'siembra'],['bichos',500],['especies',15],['especies',22],['nuevas',50],['nuevas',150],['villas',60],['villas',90],['reinos',12],['reinos',22],['pob',2500000],['epoca',5],['epoca',8],['fe',55],['fe',75],['fel',78],['paz',400],['calla',800],['plegarias',50],['mandatos',20],['alianzas',20],['colonias',20],['mundos',9],['tierra',90],['verde',90],['despiertas',10],['anios',10000],['usar',10,'meteoro'],['obras',25],['adoradas',12],['pactos',1],['retos',3]];
 export const precio=id=>({p:40,s:35,t:45,l:30,e:60,u:40,c:35,q:30,a:45,m:25,i:20,x:0})[id[0]];
 export const TODO=()=>[...DE_FABRICA,...NIVELES.map(n=>n[3]),...Object.values(EXTRA)].filter(x=>x[0]!=='x');
 const MOLDES=[['usar',12,'lluvia'],['usar',5,'chispa'],['usar',6,'mana'],['verde',30],['verde',60],['especies',9],['especies',13],['bichos',350],['nuevas',10],['nuevas',20],['villas',30],['villas',60],['reinos',8],['reinos',12],['pob',300000],['pob',2000000],['epoca',5],['epoca',7],['epoca',8],['fe',40],['fel',66],['paz',150],['plegarias',10],['mandatos',5],['despiertas',2],['alianzas',4],['colonias',4],['mundos',4],['calla',220],['tinta',2],['tinta',3],['magos',1],['ambos',1],['calma',3],['crear',1],['templos',10],['anios',500],['adoradas',3]];
